@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   readAnalyticsConsent,
@@ -18,52 +18,54 @@ export function ConsentManager() {
       return () => {
         window.removeEventListener("storage", onStoreChange);
         window.removeEventListener("korix:consent", onStoreChange);
-      };
+    };
     },
     readAnalyticsConsent,
     () => "unknown",
   ) as AnalyticsConsent;
   const clientRef = useRef<PostHogClient | null>(null);
 
-  const initializeAnalytics = useCallback(async () => {
-    const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-    if (!key) return;
-    if (clientRef.current) {
-      clientRef.current.opt_in_capturing();
-      return;
-    }
-    const { default: posthog } = await import("posthog-js");
-    posthog.init(key, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com",
-      capture_pageview: true,
-      capture_pageleave: true,
-      disable_session_recording: true,
-      person_profiles: "identified_only",
-      persistence: "localStorage+cookie",
-    });
-    posthog.opt_in_capturing();
-    clientRef.current = posthog;
-  }, []);
-
   useEffect(() => {
+    let cancelled = false;
+    const initializeAnalytics = async () => {
+      const key = process.env.NEXT_PUBLIC_POSTHOG_KEY;
+      if (!key || readAnalyticsConsent() !== "accepted") return;
+      if (clientRef.current) {
+        clientRef.current.opt_in_capturing();
+        return;
+      }
+      const { default: posthog } = await import("posthog-js");
+      if (cancelled || readAnalyticsConsent() !== "accepted") return;
+      posthog.init(key, {
+        api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://eu.i.posthog.com",
+        capture_pageview: true,
+        capture_pageleave: true,
+        disable_session_recording: true,
+        person_profiles: "identified_only",
+        persistence: "localStorage+cookie",
+      });
+      posthog.opt_in_capturing();
+      clientRef.current = posthog;
+      };
     if (consent === "accepted") {
-      void initializeAnalytics();
-      return;
-    }
-    if (clientRef.current) {
+      void initializeAnalytics().catch(() => {
+        // Analytics is optional; a loading failure must not affect the site.
+      });
+    } else if (clientRef.current) {
       clientRef.current.opt_out_capturing();
       clientRef.current.reset();
     }
-  }, [consent, initializeAnalytics]);
+    return () => { cancelled = true; };
+  }, [consent]);
 
   useEffect(() => {
     const trackClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>("[data-track]");
-      if (target && clientRef.current) clientRef.current.capture(target.dataset.track || "cta_click");
+      if (target && clientRef.current && readAnalyticsConsent() === "accepted") clientRef.current.capture(target.dataset.track || "cta_click");
     };
     const trackConversion = (event: Event) => {
       const name = (event as CustomEvent<{ event?: string }>).detail?.event;
-      if (name && clientRef.current) clientRef.current.capture(name);
+      if (name && clientRef.current && readAnalyticsConsent() === "accepted") clientRef.current.capture(name);
     };
     document.addEventListener("click", trackClick);
     window.addEventListener("korix:conversion", trackConversion);

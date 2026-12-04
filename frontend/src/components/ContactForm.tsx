@@ -97,18 +97,18 @@ export function ContactForm() {
         body: formSubmitPayload,
         signal: AbortSignal.timeout(15_000),
       });
-      const result = (await response.json().catch(() => ({}))) as {
+      const result = (await response.json().catch(() => null)) as {
         message?: string;
         success?: boolean | string;
-      };
+      } | null;
 
-      if (!response.ok || result.success === false || result.success === "false") {
-        throw new SubmissionError(result.message || "L’envoi n’a pas abouti. Réessayez dans quelques instants.");
+      if (!response.ok || !result || (result.success !== true && result.success !== "true")) {
+        throw new SubmissionError(result?.message || "L’envoi n’a pas abouti. Réessayez dans quelques instants.");
       }
 
       formElement.reset();
       setStatus("success");
-      setMessage("Votre demande est arrivée chez KORIX. Nous reviendrons vers vous avec une réponse personnalisée.");
+      setMessage("Le service d’envoi a accepté votre demande. Nous reviendrons vers vous avec une réponse personnalisée.");
       window.dispatchEvent(new CustomEvent("korix:conversion", { detail: { event: "contact_form_sent" } }));
     } catch (error) {
       setStatus("error");

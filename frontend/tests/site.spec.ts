@@ -1,9 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));
   await page.goto("/");
-  const refuse = page.getByRole("button", { name: "Refuser" });
-  if (await refuse.isVisible()) await refuse.click();
 });
 
 test("la page expose le SEO et une structure sémantique", async ({ page }) => {
@@ -16,6 +15,8 @@ test("la page expose le SEO et une structure sémantique", async ({ page }) => {
 });
 
 test("la navigation, le carrousel et les liens internes fonctionnent", async ({ page, request }) => {
+  // Keep the carousel stable while checking manual navigation.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const desktopServices = page.locator('.desktop-nav a[href="/services"]');
   if (await desktopServices.isVisible()) {
     await desktopServices.click();
@@ -89,14 +90,18 @@ for (const viewport of [
 
 test("le menu mobile est utilisable au clavier", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForLoadState("networkidle");
   await page.getByTestId("menu-open").click();
   await expect(page.getByRole("dialog", { name: "Menu principal" })).toBeVisible();
+  await expect(page.locator("main")).toHaveAttribute("inert", "");
+  await expect(page.locator("footer")).toHaveAttribute("inert", "");
   await expect(page.getByTestId("menu-close")).toBeFocused();
-  await expect(page.getByRole("link", { name: "Instagram de KORIX" })).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "Menu principal" }).getByRole("link", { name: "Instagram de KORIX" })).toBeVisible();
   await page.locator('.mobile-nav a[href="/services"]').click();
   await expect(page.getByRole("dialog", { name: "Menu principal" })).not.toBeVisible();
   await expect(page).toHaveURL(/\/services$/);
 
+  await expect(page.locator("main")).not.toHaveAttribute("inert");
   await page.getByTestId("menu-open").click();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog", { name: "Menu principal" })).not.toBeVisible();

@@ -1,6 +1,6 @@
 # KORIX
 
-Site vitrine de KORIX, agence de création de sites internet sur mesure. La réalisation s’appuie sur Next.js App Router, React et TypeScript, avec rendu statique des pages publiques et une route serveur dédiée au formulaire de contact.
+Site vitrine de KORIX, agence de création de sites internet sur mesure. La réalisation s’appuie sur Next.js App Router, React et TypeScript. Le formulaire transmet les demandes directement à FormSubmit ; la route serveur alternative est désactivée par défaut.
 
 ## Architecture
 
@@ -30,12 +30,12 @@ Le site est alors disponible sur `http://localhost:3000`.
 Renseigner les variables décrites dans [`frontend/.env.example`](frontend/.env.example), en particulier :
 
 - `NEXT_PUBLIC_SITE_URL` : domaine public, utilisé pour les URL canoniques, le sitemap et la validation d’origine ;
-- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` : transport réel du formulaire ;
-- `CONTACT_DELIVERY_MODE=resend` : obligatoire en production ;
+- `NEXT_PUBLIC_CONTACT_EMAIL` : destinataire public du formulaire FormSubmit ; activer cette adresse auprès du prestataire et vérifier la réception depuis le domaine final ;
+- `CONTACT_API_ENABLED=false` : conserver la route serveur alternative fermée ; les variables `CONTACT_DELIVERY_MODE`, `CONTACT_TO_EMAIL`, `RESEND_API_KEY` et `CONTACT_FROM_EMAIL` ne configurent que cette route alternative, pas le formulaire public ;
 - les coordonnées publiques, réseaux sociaux et mentions légales, uniquement après confirmation ;
 - les clés PostHog si la mesure d’audience est souhaitée. PostHog n’est chargé qu’après consentement explicite et l’enregistrement de session est désactivé.
 
-Le mode `CONTACT_DELIVERY_MODE=console` sert uniquement au développement et aux tests : il valide tout le parcours sans envoyer d’e-mail externe.
+Le mode serveur `CONTACT_DELIVERY_MODE=console` sert uniquement au développement de la route alternative. Les tests navigateur interceptent les requêtes FormSubmit : ils vérifient le parcours sans envoyer d’e-mail externe et ne prouvent pas la réception réelle.
 
 ## Contrôles qualité
 
@@ -58,7 +58,7 @@ npm run test:e2e
 ## Publication
 
 1. Confirmer le domaine public et toutes les données légales.
-2. Valider le domaine d’envoi dans Resend et ajouter les variables serveur.
+2. Activer le destinataire FormSubmit et vérifier sa configuration. Resend reste une alternative serveur nécessitant un domaine d’envoi validé et une adaptation du formulaire.
 3. Déployer le dossier `frontend` sur une plateforme compatible Next.js.
 4. Envoyer une demande réelle depuis le domaine final et contrôler sa réception.
 5. Vérifier les URL canoniques et le sitemap sur le domaine publié, puis soumettre ce dernier aux moteurs de recherche.

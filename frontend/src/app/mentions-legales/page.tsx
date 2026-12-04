@@ -14,7 +14,7 @@ export default function LegalPage() {
     <article className="legal-page container">
       <p className="eyebrow"><span /> Informations</p>
       <h1>Mentions légales</h1>
-      <p className="legal-updated">Dernière mise à jour : 19 août 2026.</p>
+      <p className="legal-updated">Dernière mise à jour : 4 décembre 2026.</p>
 
       <section>
         <h2>Éditeur du site</h2>

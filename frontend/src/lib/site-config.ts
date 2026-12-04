@@ -30,7 +30,7 @@ export const siteConfig = {
     address: process.env.NEXT_PUBLIC_LEGAL_ADDRESS || "",
     registration: process.env.NEXT_PUBLIC_LEGAL_REGISTRATION || "",
     publicationDirector: process.env.NEXT_PUBLIC_PUBLICATION_DIRECTOR || "Itiel Apetse",
-    hostName: process.env.NEXT_PUBLIC_HOST_NAME || "",
-    hostAddress: process.env.NEXT_PUBLIC_HOST_ADDRESS || "",
+    hostName: process.env.NEXT_PUBLIC_HOST_NAME || "Vercel Inc.",
+    hostAddress: process.env.NEXT_PUBLIC_HOST_ADDRESS || "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
   },
 } as const;

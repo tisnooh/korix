@@ -28,11 +28,14 @@ export function Header() {
     const previousOverflow = document.body.style.overflow;
     const previousRootOverflow = document.documentElement.style.overflow;
     const previousOverscrollBehavior = document.body.style.overscrollBehavior;
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, footer"));
+    const previousInert = background.map((element) => element.inert);
+    background.forEach((element) => { element.inert = true; });
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "none";
-    // Let the click sequence complete before moving focus into the dialog.
-    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), 50);
+    // Wait for the opening transition and pointer focus sequence to finish.
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), 400);
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeMenu();
       if (event.key === "Tab" && panelRef.current) {
@@ -56,13 +59,14 @@ export function Header() {
       document.body.style.overflow = previousOverflow;
       document.documentElement.style.overflow = previousRootOverflow;
       document.body.style.overscrollBehavior = previousOverscrollBehavior;
+      background.forEach((element, index) => { element.inert = previousInert[index]; });
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [closeMenu, open]);
 
   return (
     <header className="site-header" data-testid="site-header">
-      <div className="container header-inner">
+      <div className="container header-inner" inert={open}>
         <Brand variant="header" />
         <nav className="desktop-nav" aria-label="Navigation principale">
           {navigation.map((item) => (

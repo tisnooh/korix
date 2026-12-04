@@ -8,7 +8,7 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
-    qualities: [75, 82, 88, 90, 94],
+    qualities: [75, 82, 84, 86, 88, 90, 94],
   },
   async headers() {
     const developmentEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
