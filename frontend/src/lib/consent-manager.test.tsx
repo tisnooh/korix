@@ -67,3 +67,15 @@ it("initializes after acceptance and stops tracking immediately on refusal", asy
   expect(state.client.capture).not.toHaveBeenCalled();
   expect(state.client.opt_out_capturing).toHaveBeenCalledOnce();
 });
+
+it("opts out when leaving the shell and resumes after an accepted remount", async () => {
+  const shell = render(<ConsentManager />);
+  await waitFor(() => expect(state.client.opt_in_capturing).toHaveBeenCalledOnce());
+  shell.unmount();
+  expect(state.client.opt_out_capturing).toHaveBeenCalledOnce();
+  state.client.capture.mockClear();
+  window.dispatchEvent(new CustomEvent("korix:conversion", { detail: { event: "demo_submit" } }));
+  expect(state.client.capture).not.toHaveBeenCalled();
+  render(<ConsentManager />);
+  await waitFor(() => expect(state.client.opt_in_capturing).toHaveBeenCalledTimes(2));
+});

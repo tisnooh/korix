@@ -18,7 +18,7 @@ export function ConsentManager() {
       return () => {
         window.removeEventListener("storage", onStoreChange);
         window.removeEventListener("korix:consent", onStoreChange);
-    };
+      };
     },
     readAnalyticsConsent,
     () => "unknown",
@@ -46,16 +46,19 @@ export function ConsentManager() {
       });
       posthog.opt_in_capturing();
       clientRef.current = posthog;
-      };
+    };
     if (consent === "accepted") {
       void initializeAnalytics().catch(() => {
         // Analytics is optional; a loading failure must not affect the site.
       });
     } else if (clientRef.current) {
-      clientRef.current.opt_out_capturing();
       clientRef.current.reset();
     }
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      // Leaving the KORIX shell must also stop SDK-level automatic capture.
+      clientRef.current?.opt_out_capturing();
+    };
   }, [consent]);
 
   useEffect(() => {

@@ -1,0 +1,158 @@
+{
+  "purpose": "Stock imagery illustrating four explicitly fictional portfolio demos, not real businesses or client work.",
+  "provider": "Unsplash",
+  "photos": [
+    {
+      "id": "photo-1414235077428-338989a2e8c0",
+      "source": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1414235077428-338989a2e8c0.webp",
+      "demos": [
+        "AuroraDemo"
+      ]
+    },
+    {
+      "id": "photo-1547592180-85f173990554",
+      "source": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1547592180-85f173990554.webp",
+      "demos": [
+        "AuroraDemo"
+      ]
+    },
+    {
+      "id": "photo-1517248135467-4c7edcad34c4",
+      "source": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1517248135467-4c7edcad34c4.webp",
+      "demos": [
+        "AuroraDemo"
+      ]
+    },
+    {
+      "id": "photo-1556910103-1c02745aae4d",
+      "source": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1556910103-1c02745aae4d.webp",
+      "demos": [
+        "AuroraDemo"
+      ]
+    },
+    {
+      "id": "photo-1488477181946-6428a0291777",
+      "source": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1488477181946-6428a0291777.webp",
+      "demos": [
+        "AuroraDemo"
+      ]
+    },
+    {
+      "id": "photo-1629909613654-28e377c37b09",
+      "source": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1629909613654-28e377c37b09.webp",
+      "demos": [
+        "DentalaDemo"
+      ]
+    },
+    {
+      "id": "photo-1606811971618-4486d14f3f99",
+      "source": "https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1606811971618-4486d14f3f99.webp",
+      "demos": [
+        "DentalaDemo"
+      ]
+    },
+    {
+      "id": "photo-1609840114035-3c981b782dfe",
+      "source": "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1609840114035-3c981b782dfe.webp",
+      "demos": [
+        "DentalaDemo"
+      ]
+    },
+    {
+      "id": "photo-1600596542815-ffad4c1539a9",
+      "source": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600596542815-ffad4c1539a9.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1600210492486-724fe5c67fb0",
+      "source": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600210492486-724fe5c67fb0.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1613490493576-7fde63acd811",
+      "source": "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1613490493576-7fde63acd811.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1600607687920-4e2a09cf159d",
+      "source": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600607687920-4e2a09cf159d.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1600047509807-ba8f99d2cdde",
+      "source": "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600047509807-ba8f99d2cdde.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1600607687939-ce8a6c25118c",
+      "source": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600607687939-ce8a6c25118c.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1600210491892-03d54c0aaf87",
+      "source": "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1600210491892-03d54c0aaf87.webp",
+      "demos": [
+        "NocturneDemo"
+      ]
+    },
+    {
+      "id": "photo-1540555700478-4be289fbecef",
+      "source": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1540555700478-4be289fbecef.webp",
+      "demos": [
+        "LuminanceDemo"
+      ]
+    },
+    {
+      "id": "photo-1570172619644-dfd03ed5d881",
+      "source": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1570172619644-dfd03ed5d881.webp",
+      "demos": [
+        "LuminanceDemo"
+      ]
+    },
+    {
+      "id": "photo-1608571423902-eed4a5ad8108",
+      "source": "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1608571423902-eed4a5ad8108.webp",
+      "demos": [
+        "LuminanceDemo"
+      ]
+    },
+    {
+      "id": "photo-1519823551278-64ac92734fb1",
+      "source": "https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=1600&q=82&fm=webp",
+      "local": "/assets/demos/photo-1519823551278-64ac92734fb1.webp",
+      "demos": [
+        "LuminanceDemo"
+      ]
+    }
+  ]
+}

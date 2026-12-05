@@ -1,0 +1,360 @@
+{
+  "status": "GATE: FAIL 20 (round 2 of 3)",
+  "page": "Aurora Luminance homepage",
+  "scope": "Strict design-taste-frontend kit audit on local Next.js development server, not a functional acceptance test.",
+  "notes": [
+    "No waivers, checker changes or hidden findings.",
+    "The nested App Router and CSS-module shell does not use the kits wrap/section geometry. This produces structural flags and must not be presented as a PASS.",
+    "French headings and spelled-out numbers are not always recognized. The brand wordmark deliberately occupies two lines.",
+    "Focus contrast on actual page controls was corrected. The remaining focus finding names the Next.js development portal, absent in production.",
+    "No kit-specific scrolling moment was added; the demos use restrained entrance/hover motion and honor reduced-motion preferences.",
+    "Screenshots at desktop/mobile sizes were inspected; functional tests are recorded in DEMOS.md."
+  ],
+  "open": [
+    {
+      "check": "nav",
+      "where": "div > div.LuminanceDemo-module__dEmUFq__site > header.LuminanceDemo-module__dEmUFq__header > a.LuminanceDemo-module__dEmUFq__brand \"Aurora LUMINANCE\"",
+      "msg": "nav link wraps to a second line",
+      "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
+      "widths": [
+        1440,
+        390
+      ],
+      "from": "consistency",
+      "ids": [
+        "nav"
+      ],
+      "wheres": [
+        "div > div.LuminanceDemo-module__dEmUFq__site > header.LuminanceDemo-module__dEmUFq__header > a.LuminanceDemo-module__dEmUFq__brand \"Aurora LUMINANCE\""
+      ]
+    },
+    {
+      "check": "copy-fact",
+      "where": "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero > div.LuminanceDemo-module__dEmUFq__heroCopy > h1 \"Votre institut de beauté & bien-être.\"",
+      "msg": "the first screen holds no number, price, date, place, platform or genre",
+      "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "copy-fact"
+      ],
+      "wheres": [
+        "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero > div.LuminanceDemo-module__dEmUFq__heroCopy > h1 \"Votre institut de beauté & bien-être.\""
+      ]
+    },
+    {
+      "check": "copy-headings",
+      "where": "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__sectionHeading > h2 \"À chaque envie, son soin.\"",
+      "msg": "\"À chaque envie, son soin.\" names no product, part, place or section (4 headings like it; at most one brand line per page) (and 3 more like it: \"Le visage ↗\", \"Le corps ↗\", \"Les gestes, les matières\")",
+      "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "copy-headings"
+      ],
+      "wheres": [
+        "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__sectionHeading > h2 \"À chaque envie, son soin.\""
+      ]
+    },
+    {
+      "check": "focus-visible",
+      "where": "script:nth-of-type(9) > nextjs-portal",
+      "msg": "Tab stop 17, nextjs-portal \"\": the focus lands on something you cannot see",
+      "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "focus-visible"
+      ],
+      "wheres": [
+        "script:nth-of-type(9) > nextjs-portal"
+      ]
+    },
+    {
+      "check": "moment-none",
+      "where": "(the page)",
+      "msg": "a place page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+      "fix": "deal one (moments.mjs pick --page place --photo) and mount it in its own section",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "moment-none"
+      ],
+      "wheres": [
+        "(the page)"
+      ]
+    },
+    {
+      "check": "hero-screen",
+      "where": "main#main-content > div \"Concept fictif KORIX · Réservations simu\"",
+      "msg": "the hero ends at 3240px on a 900px screen, 2340px below the fold: it ends at the fold, 1px either way (SR-1)",
+      "fix": "make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "hero-screen"
+      ],
+      "wheres": [
+        "main#main-content > div \"Concept fictif KORIX · Réservations simu\""
+      ]
+    },
+    {
+      "check": "one-section",
+      "where": "main#main-content > div \"Concept fictif KORIX · Réservations simu\"",
+      "msg": "a <div> sits directly in <main>: every part of <main> is a <section> (SR-4)",
+      "fix": "put every block of <main> in a <section>, and give a band its own section instead of a ground inside one",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "one-section"
+      ],
+      "wheres": [
+        "main#main-content > div \"Concept fictif KORIX · Réservations simu\"",
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site \"Concept fictif KORIX · Réservations simu\"",
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > div.LuminanceDemo-module__dEmUFq__demoBar \"Concept fictif KORIX · Réservations simu\""
+      ]
+    },
+    {
+      "check": "one-heading",
+      "where": "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__sectionHeading > h2 \"À chaque envie,son soin.\"",
+      "msg": "the hero holds an h2 (2): its heading is the h1, and an h2 opens the next section (SR-5)",
+      "fix": "give each section one h2, first in its .wrap, and the hero only its h1",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "one-heading"
+      ],
+      "wheres": [
+        "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__sectionHeading > h2 \"À chaque envie,son soin.\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "a.skip-link \"Aller au contenu\"",
+      "msg": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+      "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "a.skip-link \"Aller au contenu\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "main#main-content > div \"Concept fictif KORIX · Réservations simu\"",
+      "msg": "the section needs exactly one in-flow child .wrap (it has 1 in-flow child, 0 .wrap) (SR-6)",
+      "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "main#main-content > div \"Concept fictif KORIX · Réservations simu\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site \"Concept fictif KORIX · Réservations simu\"",
+      "msg": "a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (SR-6)",
+      "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site \"Concept fictif KORIX · Réservations simu\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > div.LuminanceDemo-module__dEmUFq__demoBar \"Concept fictif KORIX · Réservations simu\"",
+      "msg": "a box runs 0-1440px, outside the container lines of section 1 at 80-1360px: full width is for background layers and grounds only (and 2 more like it: \"Votre prochaine parenthè\", \"AuroraLuminanceAccueilLe\") (SR-6)",
+      "fix": "keep it inside the container lines (.wrap): full width is for background layers and grounds only",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > div.LuminanceDemo-module__dEmUFq__demoBar \"Concept fictif KORIX · Réservations simu\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero > div.LuminanceDemo-module__dEmUFq__heroImage > span.LuminanceDemo-module__dEmUFq__photoMark \"A/L\"",
+      "msg": "1 text block starts on a left line at x 1270, 1190px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+      "fix": "start the text on the container's left, or on the one split line every split shares",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero > div.LuminanceDemo-module__dEmUFq__heroImage > span.LuminanceDemo-module__dEmUFq__photoMark \"A/L\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div.LuminanceDemo-module__dEmUFq__selection > a.LuminanceDemo-module__dEmUFq__treatmentCard:nth-of-type(1) > h3 > span \"↗\"",
+      "msg": "1 text block starts on a left line at x 923, 843px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (and 3 more like it: x 590, x 549, x 358) (SR-6)",
+      "fix": "start the text on the container's left, or on the one split line every split shares",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "div.LuminanceDemo-module__dEmUFq__selection > a.LuminanceDemo-module__dEmUFq__treatmentCard:nth-of-type(1) > h3 > span \"↗\""
+      ]
+    },
+    {
+      "check": "container-edges",
+      "where": "div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__statement > p \"Votre prochaine parenthèsecommence par u\"",
+      "msg": "\"Votre prochaine parenthèsecommen\" is set centred across 1392px, over half the 1280px container: text that wide is set left (and 1 more like it: \"Aucune réservation réell\") (SR-6)",
+      "fix": "set the text left (text-align: start)",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "container-edges"
+      ],
+      "wheres": [
+        "div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__statement > p \"Votre prochaine parenthèsecommence par u\""
+      ]
+    },
+    {
+      "check": "row-lines",
+      "where": "div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__selection \"Le visage↗Nettoyer, hydrater, prendre le\"",
+      "msg": "a row of 2 items: its first item starts at 549px, the container's left line at 80px (2px either way) (SR-7)",
+      "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "row-lines"
+      ],
+      "wheres": [
+        "div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature > div.LuminanceDemo-module__dEmUFq__selection \"Le visage↗Nettoyer, hydrater, prendre le\""
+      ]
+    },
+    {
+      "check": "split-pair",
+      "where": "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__split \"L’univers Aurora LuminanceLes gestes,les\"",
+      "msg": "the two columns of the split start 107px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+      "fix": "top-align both columns of the split (align-items: start)",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "split-pair"
+      ],
+      "wheres": [
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__split \"L’univers Aurora LuminanceLes gestes,les\""
+      ]
+    },
+    {
+      "check": "split-pair",
+      "where": "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature \"La carteÀ chaque envie,son soin.Voir tou\"",
+      "msg": "the two columns of the split start 21px apart at the top: a split's columns are top-aligned, 8px either way (SR-8)",
+      "fix": "top-align both columns of the split (align-items: start)",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "split-pair"
+      ],
+      "wheres": [
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__signature \"La carteÀ chaque envie,son soin.Voir tou\""
+      ]
+    },
+    {
+      "check": "split-pair",
+      "where": "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero \"Institut de beauté & bien-êtreVotre inst\"",
+      "msg": "the two columns of the split start 12px apart at the top (centred on each other): a split's columns are top-aligned, 8px either way (SR-8)",
+      "fix": "top-align both columns of the split (align-items: start)",
+      "widths": [
+        1440
+      ],
+      "from": "consistency",
+      "ids": [
+        "split-pair"
+      ],
+      "wheres": [
+        "main#main-content > div > div.LuminanceDemo-module__dEmUFq__site > section.LuminanceDemo-module__dEmUFq__hero \"Institut de beauté & bien-êtreVotre inst\""
+      ]
+    },
+    {
+      "check": "container",
+      "where": "page",
+      "msg": "no .wrap",
+      "fix": "put the content in one .wrap",
+      "widths": [
+        1440,
+        390
+      ],
+      "from": "layout",
+      "ids": [
+        "container"
+      ],
+      "wheres": [
+        "page"
+      ]
+    }
+  ],
+  "warnCount": 12,
+  "history": [
+    {
+      "at": "2026-12-05T11:06:26.631Z",
+      "mode": "manual",
+      "status": "fail",
+      "fails": 23,
+      "round": 1,
+      "reused": false,
+      "stopHookActive": false
+    },
+    {
+      "at": "2026-12-05T11:35:32.803Z",
+      "mode": "manual",
+      "status": "fail",
+      "fails": 20,
+      "round": 2,
+      "reused": false,
+      "stopHookActive": false
+    }
+  ]
+}

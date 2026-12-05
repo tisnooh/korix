@@ -6,6 +6,7 @@ import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { getProjectDemo } from "@/lib/demos";
 
 export function Portfolio() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false });
@@ -74,10 +75,10 @@ export function Portfolio() {
           <p>Ces projets sont des démonstrations créatives réalisées par KORIX. Ils ne sont associés à aucun client.</p>
         </div>
         <div className="carousel-controls" aria-label="Contrôles du carrousel">
-          <button type="button" onClick={() => emblaApi?.scrollPrev()} aria-label="Réalisation précédente" data-testid="portfolio-prev">
+          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollPrev()} aria-label="Réalisation précédente" data-testid="portfolio-prev">
             <ArrowLeft aria-hidden="true" />
           </button>
-          <button type="button" onClick={() => emblaApi?.scrollNext()} aria-label="Réalisation suivante" data-testid="portfolio-next">
+          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollNext()} aria-label="Réalisation suivante" data-testid="portfolio-next">
             <ArrowRight aria-hidden="true" />
           </button>
         </div>
@@ -111,8 +112,8 @@ export function Portfolio() {
                 <div className="project-copy">
                   <h3>{project.title}</h3>
                   <p>{project.summary}</p>
-                  <Link href={`/realisations/${project.slug}`} data-track={`project_${project.slug}`}>
-                    Découvrir le concept <ArrowUpRight aria-hidden="true" size={17} />
+                  <Link href={`/demo/${getProjectDemo(project.slug)?.site}`} data-track={`project_${project.slug}`}>
+                    Visiter le site <ArrowUpRight aria-hidden="true" size={17} />
                   </Link>
                 </div>
               </article>
@@ -127,6 +128,7 @@ export function Portfolio() {
             <button
               key={project.slug}
               type="button"
+              disabled={!emblaApi}
               className={selected === index ? "is-active" : ""}
               aria-label={`Afficher ${project.title}`}
               aria-current={selected === index ? "true" : undefined}

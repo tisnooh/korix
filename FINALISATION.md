@@ -30,3 +30,7 @@
 - Activation FormSubmit et réception réelle dans `korixagency@gmail.com`. Les simulations prouvent le parcours logiciel, pas la livraison en boîte. La connexion Gmail disponible ne donne pas accès à cette boîte.
 
 Le site reste publié sous son domaine Vercel existant. Aucun domaine payant n'a été acheté.
+
+## Suite du 5 décembre 2026
+
+Les quatre sites de démonstration ont été créés, testés et publiés dans KORIX. Le test réel du formulaire a été accepté par FormSubmit ; la réception en boîte reste à confirmer. Les informations légales sont expressément reportées à la fin par le propriétaire. Voir [le bilan des démos](docs/DEMOS.md) pour les liens et les vérifications actuelles.

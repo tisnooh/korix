@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/manrope";
 import "@/app/globals.css";
-import { ConsentManager } from "@/components/ConsentManager";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteChrome } from "@/components/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -56,10 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr">
       <body>
         <a className="skip-link" href="#main-content">Aller au contenu</a>
-        <Header />
-        <main id="main-content">{children}</main>
-        <Footer />
-        <ConsentManager />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

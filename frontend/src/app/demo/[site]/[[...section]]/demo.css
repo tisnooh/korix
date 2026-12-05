@@ -1,0 +1,13 @@
+body:has([data-demo-site]) { background: #f7f4ed; }
+html:has([data-demo-site]) { color-scheme: light; scroll-behavior: auto; }
+body:has([data-demo-site])::before { display: none; }
+[data-demo-site] { color-scheme: light; min-height: 100svh; }
+[data-demo-site] :focus-visible { outline: 3px solid #124fa6; outline-offset: 4px; box-shadow: 0 0 0 6px #fff; }
+body:has([data-demo-site]) .skip-link:focus { color: #173a35; background: #fff; outline: 3px solid #124fa6; z-index: 1000; }
+[data-demo-site] img { max-width: 100%; }
+[data-demo-site] button, [data-demo-site] a, [data-demo-site] input, [data-demo-site] select, [data-demo-site] textarea { scroll-margin-block: 100px; }
+[data-demo-site] em { color: inherit; font-style: italic; }
+[data-demo-site] section[id] { scroll-margin-top: 24px; }
+@media (prefers-reduced-motion: reduce) {
+  [data-demo-site] *, [data-demo-site] *::before, [data-demo-site] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

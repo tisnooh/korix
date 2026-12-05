@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { getProject, projects } from "@/lib/projects";
+import { getProjectDemo } from "@/lib/demos";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,6 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+  const demo = getProjectDemo(project.slug);
 
   return (
     <article className="case-page">
@@ -38,6 +40,9 @@ export default async function ProjectPage({ params }: Props) {
           <span className="concept-badge">Concept KORIX · projet démonstratif</span>
         </div>
         <p className="case-lead">{project.summary}</p>
+        {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
+          Visiter le site de démonstration <ArrowRight aria-hidden="true" size={18} />
+        </Link>}
       </div>
 
       <div className="container case-visual">

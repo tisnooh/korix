@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
+import { getProjectDemo } from "@/lib/demos";
 
 export const metadata: Metadata = {
   title: "Réalisations et concepts de sites internet",
@@ -33,6 +34,7 @@ export default function ProjectsPage() {
                 <div><span>{project.sector}</span><span>Concept KORIX</span></div>
                 <h2>{project.title}</h2>
                 <p>{project.summary}</p>
+                <Link className="text-link" href={`/demo/${getProjectDemo(project.slug)?.site}`}>Visiter le site <ArrowUpRight aria-hidden="true" size={17} /></Link>
                 <Link className="text-link" href={`/realisations/${project.slug}`}>Voir le concept <ArrowUpRight aria-hidden="true" size={17} /></Link>
               </div>
             </article>
