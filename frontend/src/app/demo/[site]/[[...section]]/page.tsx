@@ -6,6 +6,7 @@ import DentalaDemo from "@/components/demos/DentalaDemo";
 import NocturneDemo from "@/components/demos/NocturneDemo";
 import LuminanceDemo from "@/components/demos/LuminanceDemo";
 import "./demo.css";
+import "./fonts.css";
 
 type Props = { params: Promise<{ site: string; section?: string[] }> };
 export const dynamicParams = false;

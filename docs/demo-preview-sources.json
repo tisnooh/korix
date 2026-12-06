@@ -1,0 +1,53 @@
+{
+  "method": "Unmodified browser viewport screenshots of the local production build",
+  "captures": [
+    {
+      "site": "aurora",
+      "route": "/demo/aurora",
+      "image": "/assets/previews/aurora-011c3b9878d1.jpg",
+      "sha256": "011c3b9878d119c68ea496821e5f3165f70567fe84de7536814f975a96851d7f",
+      "width": 1440,
+      "height": 900,
+      "fonts": [
+        "Manrope Variable",
+        "Korix Fraunces",
+        "Korix Fraunces"
+      ]
+    },
+    {
+      "site": "dentala",
+      "route": "/demo/dentala",
+      "image": "/assets/previews/dentala-3ef10c6dab17.jpg",
+      "sha256": "3ef10c6dab177507d1f986748b4fb7e0798f2a7531fd838c6b1824746138b71c",
+      "width": 1440,
+      "height": 900,
+      "fonts": [
+        "Manrope Variable"
+      ]
+    },
+    {
+      "site": "nocturne",
+      "route": "/demo/nocturne",
+      "image": "/assets/previews/nocturne-e844632fb396.jpg",
+      "sha256": "e844632fb3965b0706ef3b172a3697760bd3728d0a22715291fc7f7143e51bd0",
+      "width": 1440,
+      "height": 900,
+      "fonts": [
+        "Manrope Variable",
+        "Korix Bodoni"
+      ]
+    },
+    {
+      "site": "aurora-luminance",
+      "route": "/demo/aurora-luminance",
+      "image": "/assets/previews/aurora-luminance-c1cafdb8f924.jpg",
+      "sha256": "c1cafdb8f9244bf339278fb964e16b5827ad775ac4f7390b83e246a8f67d13e0",
+      "width": 1440,
+      "height": 900,
+      "fonts": [
+        "Manrope Variable",
+        "Korix Cormorant"
+      ]
+    }
+  ]
+}

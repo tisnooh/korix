@@ -15,8 +15,8 @@ export const projects: readonly Project[] = [
     slug: "restaurant-aurora",
     title: "Aurora",
     sector: "Restaurant",
-    image: "/assets/portfolio-restaurant.webp",
-    alt: "Concept de site gastronomique Aurora, présenté sur un ordinateur dans une ambiance sombre",
+    image: "/assets/previews/aurora-011c3b9878d1.jpg",
+    alt: "Capture du site de démonstration Aurora, page d’accueil",
     summary: "Une expérience éditoriale qui place la cuisine, l’atmosphère et la réservation au premier plan.",
     brief:
       "Imaginer la présence numérique d’un restaurant gastronomique avec une navigation courte et une prise de réservation immédiatement identifiable.",
@@ -28,8 +28,8 @@ export const projects: readonly Project[] = [
     slug: "clinique-dentala",
     title: "Dentala",
     sector: "Santé",
-    image: "/assets/portfolio-dentaire.webp",
-    alt: "Concept de site pour la clinique Dentala affiché sur un ordinateur dans un cabinet sombre",
+    image: "/assets/previews/dentala-3ef10c6dab17.jpg",
+    alt: "Capture du site de démonstration Dentala, page d’accueil",
     summary: "Une interface rassurante qui rend l’expertise, les soins et la prise de rendez-vous faciles à comprendre.",
     brief:
       "Concevoir un univers numérique soigné pour un cabinet dentaire fictif sans sacrifier la clarté attendue dans le secteur de la santé.",
@@ -41,8 +41,8 @@ export const projects: readonly Project[] = [
     slug: "immobilier-nocturne",
     title: "Nocturne",
     sector: "Immobilier",
-    image: "/assets/portfolio-immobilier.webp",
-    alt: "Concept de site immobilier Nocturne présentant une villa contemporaine de nuit",
+    image: "/assets/previews/nocturne-e844632fb396.jpg",
+    alt: "Capture du site de démonstration Nocturne, page d’accueil",
     summary: "Une vitrine immobilière cinématographique pensée pour valoriser chaque bien sans ralentir la consultation.",
     brief:
       "Créer un concept capable de présenter une opération immobilière haut de gamme avec suffisamment d’émotion et de précision.",
@@ -54,8 +54,8 @@ export const projects: readonly Project[] = [
     slug: "beaute-aurora-luminance",
     title: "Aurora Luminance",
     sector: "Beauté",
-    image: "/assets/portfolio-beaute.webp",
-    alt: "Concept de site Aurora Luminance pour un institut de beauté",
+    image: "/assets/previews/aurora-luminance-c1cafdb8f924.jpg",
+    alt: "Capture du site de démonstration Aurora Luminance, page d’accueil",
     summary: "Un langage de marque minimal et sensoriel, conçu pour faire ressentir la qualité avant le premier rendez-vous.",
     brief:
       "Définir une expérience en ligne soignée pour un institut de beauté fictif, avec une découverte simple des prestations.",

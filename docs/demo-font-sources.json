@@ -1,0 +1,23 @@
+[
+  {
+    "family": "Fraunces",
+    "displayName": "Korix Fraunces",
+    "files": 2,
+    "source": "https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&display=swap",
+    "license": "fraunces-OFL.txt"
+  },
+  {
+    "family": "Bodoni Moda",
+    "displayName": "Korix Bodoni",
+    "files": 2,
+    "source": "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&display=swap",
+    "license": "bodonimoda-OFL.txt"
+  },
+  {
+    "family": "Cormorant Garamond",
+    "displayName": "Korix Cormorant",
+    "files": 2,
+    "source": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap",
+    "license": "cormorantgaramond-OFL.txt"
+  }
+]

@@ -1,0 +1,45 @@
+@font-face {
+  font-family: 'Korix Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/fraunces-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Korix Fraunces';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/fraunces-1.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Korix Bodoni';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/bodonimoda-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Korix Bodoni';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/bodonimoda-1.ttf) format('truetype');
+}
+
+@font-face {
+  font-family: 'Korix Cormorant';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/cormorantgaramond-0.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Korix Cormorant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/demos/fonts/cormorantgaramond-1.ttf) format('truetype');
+}
+

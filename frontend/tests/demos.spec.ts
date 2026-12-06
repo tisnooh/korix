@@ -37,6 +37,7 @@ for (const demo of demos) {
     test.setTimeout(60_000);
     await page.goto(`/demo/${demo.site}`);
     const images = page.locator("[data-demo-site] img");
+    await expect(images.first()).toBeVisible();
     expect(await images.count()).toBeGreaterThan(0);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();
