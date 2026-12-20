@@ -17,7 +17,7 @@ export const projects: readonly Project[] = [
     sector: "Restaurant",
     image: "/assets/previews/aurora-011c3b9878d1.jpg",
     alt: "Capture du site de démonstration Aurora, page d’accueil",
-    summary: "Une expérience éditoriale qui place la cuisine, l’atmosphère et la réservation au premier plan.",
+    summary: "Carte de saison, prix visibles et réservation simulée pour le déjeuner ou le dîner.",
     brief:
       "Imaginer la présence numérique d’un restaurant gastronomique avec une navigation courte et une prise de réservation immédiatement identifiable.",
     solution:
@@ -30,7 +30,7 @@ export const projects: readonly Project[] = [
     sector: "Santé",
     image: "/assets/previews/dentala-3ef10c6dab17.jpg",
     alt: "Capture du site de démonstration Dentala, page d’accueil",
-    summary: "Une interface rassurante qui rend l’expertise, les soins et la prise de rendez-vous faciles à comprendre.",
+    summary: "Les soins et le déroulé d’une première visite, jusqu’à une demande de rendez-vous simulée.",
     brief:
       "Concevoir un univers numérique soigné pour un cabinet dentaire fictif sans sacrifier la clarté attendue dans le secteur de la santé.",
     solution:
@@ -43,7 +43,7 @@ export const projects: readonly Project[] = [
     sector: "Immobilier",
     image: "/assets/previews/nocturne-e844632fb396.jpg",
     alt: "Capture du site de démonstration Nocturne, page d’accueil",
-    summary: "Une vitrine immobilière cinématographique pensée pour valoriser chaque bien sans ralentir la consultation.",
+    summary: "Cinq biens fictifs à filtrer par ville et type, avec surfaces et prix sur chaque fiche.",
     brief:
       "Créer un concept capable de présenter une opération immobilière haut de gamme avec suffisamment d’émotion et de précision.",
     solution:
@@ -56,7 +56,7 @@ export const projects: readonly Project[] = [
     sector: "Beauté",
     image: "/assets/previews/aurora-luminance-c1cafdb8f924.jpg",
     alt: "Capture du site de démonstration Aurora Luminance, page d’accueil",
-    summary: "Un langage de marque minimal et sensoriel, conçu pour faire ressentir la qualité avant le premier rendez-vous.",
+    summary: "Des soins classés par catégorie, avec leur durée, leur prix et un choix de créneau simulé.",
     brief:
       "Définir une expérience en ligne soignée pour un institut de beauté fictif, avec une découverte simple des prestations.",
     solution:

@@ -88,10 +88,10 @@ export function ConsentManager() {
   return (
     <aside className="consent-banner" aria-labelledby="consent-title" data-testid="consent-banner" tabIndex={-1}>
       <div>
-        <strong id="consent-title">Mesure d’audience respectueuse</strong>
+        <strong id="consent-title">Mesure d’audience</strong>
         <p>
-          Avec votre accord, des statistiques de fréquentation nous aident à améliorer ce site. Aucun enregistrement de session
-          n’est activé. <Link href="/politique-confidentialite">En savoir plus</Link>
+          Avec votre accord, nous mesurons la fréquentation du site sans enregistrer vos sessions.{" "}
+          <Link href="/politique-confidentialite">En savoir plus</Link>
         </p>
       </div>
       <div className="consent-actions">

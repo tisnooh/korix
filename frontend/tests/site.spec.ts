@@ -29,6 +29,8 @@ test("la navigation, le carrousel et les liens internes fonctionnent", async ({ 
 
   const activeBefore = page.locator('.carousel-dots button[aria-current="true"]');
   await expect(activeBefore).toHaveAttribute("aria-label", /Aurora/);
+  const activeImage = page.locator(".project-slide:not([inert]) .project-frame img");
+  await expect.poll(() => activeImage.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".project-slide").nth(1)).toHaveAttribute("inert", "");
   await page.getByTestId("portfolio-next").click();
   await expect(page.locator('.carousel-dots button[aria-current="true"]')).toHaveAttribute("aria-label", /Dentala/);

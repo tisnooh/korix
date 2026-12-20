@@ -70,9 +70,8 @@ export function Portfolio() {
     <section ref={sectionRef} className="section section--border portfolio-section" id="realisations" aria-labelledby="portfolio-title">
       <div className="container portfolio-heading">
         <div className="section-intro">
-          <p className="eyebrow"><span /> Nos réalisations</p>
-          <h2 id="portfolio-title">Des concepts pour montrer notre <em>approche.</em></h2>
-          <p>Ces projets sont des démonstrations créatives réalisées par KORIX. Ils ne sont associés à aucun client.</p>
+          <h2 id="portfolio-title">Quatre concepts à explorer.</h2>
+          <p>Une carte de restaurant, un cabinet, des annonces immobilières et un institut. Quatre démonstrations fictives conçues par KORIX.</p>
         </div>
         <div className="carousel-controls" aria-label="Contrôles du carrousel">
           <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollPrev()} aria-label="Réalisation précédente" data-testid="portfolio-prev">
@@ -96,22 +95,25 @@ export function Portfolio() {
                 aria-hidden={!isSelected}
                 inert={!isSelected}
               >
-                <Image
-                  src={project.image}
-                  alt={project.alt}
-                  fill
-                  loading={isSelected ? "eager" : "lazy"}
-                  quality={82}
-                  sizes="(max-width: 640px) 88vw, (max-width: 1024px) 72vw, 58vw"
-                />
-                <div className="project-shade" />
-                <div className="project-topline">
-                  <span>{project.sector}</span>
-                  <span className="concept-badge">Concept KORIX</span>
+                <div className="project-frame">
+                  <Image
+                    src={project.image}
+                    alt={project.alt}
+                    fill
+                    loading={isSelected ? "eager" : "lazy"}
+                    quality={82}
+                    sizes="(max-width: 380px) 91vw, (max-width: 640px) 88vw, (max-width: 899px) 76vw, (max-width: 1322px) 62vw, 820px"
+                  />
                 </div>
                 <div className="project-copy">
-                  <h3>{project.title}</h3>
-                  <p>{project.summary}</p>
+                  <div className="project-topline">
+                    <span>{project.sector}</span>
+                    <span>Concept fictif</span>
+                  </div>
+                  <div>
+                    <h3>{project.title}</h3>
+                    <p>{project.summary}</p>
+                  </div>
                   <Link href={`/demo/${getProjectDemo(project.slug)?.site}`} data-track={`project_${project.slug}`}>
                     Visiter le site <ArrowUpRight aria-hidden="true" size={17} />
                   </Link>
