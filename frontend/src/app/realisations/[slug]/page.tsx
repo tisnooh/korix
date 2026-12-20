@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, projects } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
 
@@ -31,13 +31,13 @@ export default async function ProjectPage({ params }: Props) {
   const demo = getProjectDemo(project.slug);
 
   return (
-    <article className="case-page">
+    <article className="case-page studio-page">
       <div className="container case-heading">
         <Link className="back-link" href="/realisations"><ArrowLeft aria-hidden="true" size={17} /> Toutes les réalisations</Link>
-        <p className="eyebrow"><span /> {project.sector}</p>
+        <p className="studio-label">{project.sector}</p>
         <div className="case-title-row">
           <h1>{project.title}</h1>
-          <span className="concept-badge">Concept KORIX · projet démonstratif</span>
+          <span className="studio-case-status">Concept fictif</span>
         </div>
         <p className="case-lead">{project.summary}</p>
         {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
@@ -45,31 +45,31 @@ export default async function ProjectPage({ params }: Props) {
         </Link>}
       </div>
 
-      <div className="container case-visual">
-        <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 1200px) 100vw, 1200px" />
-      </div>
+      <figure className="container studio-case-figure">
+        <div className="case-visual">
+          <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 640px) 100vw, (max-width: 1520px) calc(100vw - 80px), 1440px" />
+        </div>
+        <figcaption>Page d’accueil de {project.title}</figcaption>
+      </figure>
 
       <div className="container case-details">
         <section>
-          <p className="eyebrow"><span /> Le brief</p>
-          <h2>Le besoin exploré</h2>
+          <h2>Le brief</h2>
           <p>{project.brief}</p>
         </section>
         <section>
-          <p className="eyebrow"><span /> La réponse</p>
-          <h2>La solution imaginée</h2>
+          <h2>Les choix de conception</h2>
           <p>{project.solution}</p>
         </section>
         <aside>
-          <h2>Points de conception</h2>
-          <ul>{project.focus.map((item) => <li key={item}><Check aria-hidden="true" /> {item}</li>)}</ul>
+          <h2>Points travaillés</h2>
+          <ul>{project.focus.map((item) => <li key={item}>{item}</li>)}</ul>
         </aside>
       </div>
 
       <section className="container case-cta">
         <div>
-          <p className="eyebrow"><span /> Votre projet</p>
-          <h2>Présentez-nous votre activité et le site dont vous avez besoin.</h2>
+          <h2>Parlons du site dont vous avez besoin.</h2>
         </div>
         <Link className="button button--primary" href="/contact" data-track={`cta_case_${project.slug}`}>
           Démarrer un projet <ArrowRight aria-hidden="true" size={18} />

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "À propos de KORIX",
@@ -25,48 +25,44 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <div className="content-page about-page">
+    <div className="content-page studio-page about-page">
       <header className="container content-hero">
-        <p className="eyebrow"><span /> À propos</p>
-        <h1>KORIX conçoit des sites qui rendent une activité <em>plus simple à comprendre.</em></h1>
+        <p className="studio-label">À propos de KORIX</p>
+        <h1>Votre métier guide nos choix de design.</h1>
         <p className="content-lead">
-          Nous accompagnons les entreprises qui veulent une présence en ligne plus claire et plus professionnelle, sans discours opaque ni fonctionnalités ajoutées par habitude.
+          Avant la première maquette, nous cherchons à comprendre ce que vos clients viennent chercher et ce dont ils ont besoin pour prendre une décision.
         </p>
         <Link className="button button--primary" href="/contact">Nous parler de votre activité <ArrowRight aria-hidden="true" size={18} /></Link>
       </header>
 
       <section className="container content-section" aria-labelledby="principles-title">
         <div className="content-section-heading">
-          <p className="eyebrow"><span /> Notre manière de travailler</p>
-          <h2 id="principles-title">Une méthode lisible du premier échange à la mise en ligne.</h2>
+          <h2 id="principles-title">Du premier échange à la livraison</h2>
         </div>
-        <div className="about-principles">
-          {principles.map((principle, index) => (
-            <article key={principle.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
+        <ol className="studio-method">
+          {principles.map((principle) => (
+            <li key={principle.title}>
               <h3>{principle.title}</h3>
               <p>{principle.text}</p>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </section>
 
       <section className="container about-commitment">
         <div>
-          <p className="eyebrow"><span /> Ce que vous pouvez attendre</p>
-          <h2>Des échanges concrets et un périmètre expliqué.</h2>
+          <h2>Ce que vous pouvez attendre du projet</h2>
         </div>
         <ul className="bullet-list">
-          <li><Check aria-hidden="true" /><span>Des contenus et des parcours pensés pour de vraies personnes.</span></li>
-          <li><Check aria-hidden="true" /><span>Un affichage contrôlé sur ordinateur, tablette et mobile.</span></li>
-          <li><Check aria-hidden="true" /><span>Des bases propres pour l’accessibilité, le référencement et la vitesse.</span></li>
-          <li><Check aria-hidden="true" /><span>Des décisions expliquées, sans promesse impossible à vérifier.</span></li>
+          <li>Des contenus et des parcours pensés pour vos visiteurs.</li>
+          <li>Un affichage contrôlé sur ordinateur, tablette et mobile.</li>
+          <li>Des bases propres pour l’accessibilité, le référencement et la vitesse.</li>
+          <li>Des décisions de conception expliquées.</li>
         </ul>
       </section>
 
       <section className="container case-cta content-cta">
         <div>
-          <p className="eyebrow"><span /> Faisons connaissance</p>
           <h2>Parlez-nous de votre activité et de ce qui doit changer.</h2>
         </div>
         <Link className="button button--primary" href="/contact">Démarrer la discussion <ArrowRight aria-hidden="true" size={18} /></Link>

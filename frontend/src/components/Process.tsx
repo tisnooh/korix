@@ -38,9 +38,23 @@ export function Process() {
 
   return (
     <section className="section section--border" id="processus" aria-labelledby="process-title">
+      <noscript>
+        <style>{`
+          #processus .process-steps .process-node,
+          #processus .process-steps h3,
+          #processus .process-steps p {
+            opacity: 1;
+            transform: none;
+          }
+        `}</style>
+      </noscript>
       <div className="container process-layout">
         <div>
-          <SectionIntro eyebrow="Notre processus" title={<>De la première discussion à la <em>mise en ligne.</em></>} />
+          <SectionIntro
+            id="process-title"
+            eyebrow="Notre processus"
+            title="De la première discussion à la mise en ligne."
+          />
           <Link className="text-link process-link" href="/contact" data-track="cta_process">
             Décrire votre projet <ArrowRight aria-hidden="true" size={18} />
           </Link>
