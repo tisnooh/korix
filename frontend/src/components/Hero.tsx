@@ -30,7 +30,13 @@ export function Hero() {
             <span className="studio-view-open" aria-hidden="true"><ArrowUpRight size={22} /></span>
           </Link>
         </figure>
-        <div className="studio-scene-caption" aria-hidden="true"><span>Nocturne</span><span>Site de démonstration</span></div>
+        <div className="studio-scene-caption">
+          <span>Nocturne <span className="studio-scene-kind">· Site de démonstration</span></span>
+          <label className="studio-motion-control">
+            <input type="checkbox" />
+            Pause des animations
+          </label>
+        </div>
       </div>
     </section>
   );

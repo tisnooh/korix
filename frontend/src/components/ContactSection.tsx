@@ -34,7 +34,13 @@ export function ContactSection() {
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" /> Écrire sur WhatsApp</a>
           </div>
         </div>
-        <ContactForm />
+        <div>
+          <noscript>
+            <p className="studio-contact-fallback">Le formulaire nécessite JavaScript. Vous pouvez nous écrire à <a href={`mailto:${siteConfig.publicEmail}`}>{siteConfig.publicEmail}</a>.</p>
+            <style>{".studio-contact-page .contact-form { display: none; }"}</style>
+          </noscript>
+          <ContactForm />
+        </div>
       </div>
     </section>
   );

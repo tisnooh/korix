@@ -39,6 +39,24 @@ test.describe("gabarits de la vitrine", () => {
     await expect(page.locator("#contact .contact-planet")).toBeAttached();
   });
 
+  test("la pause immobilise la Terre et la fenêtre Nocturne", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const scene = page.locator(".studio-observatory");
+    const pause = scene.getByRole("checkbox", { name: "Pause des animations" });
+    const earth = scene.locator(".hero-planet");
+    const window = scene.locator(".studio-view-front");
+    await expect(earth).toHaveCSS("animation-play-state", "running");
+    await pause.focus();
+    await pause.press("Space");
+    await expect(earth).toHaveCSS("animation-play-state", "paused");
+    await expect(window).toHaveCSS("animation-play-state", "paused");
+    await pause.press("Space");
+    await expect(earth).toHaveCSS("animation-play-state", "running");
+  });
+
   for (const width of [390, 768, 1440]) {
     test(`les halos restent dans la page à ${width} px`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "chromium-desktop", "Les trois largeurs sont couvertes dans Chromium.");
