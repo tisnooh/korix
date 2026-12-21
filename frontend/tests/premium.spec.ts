@@ -11,6 +11,34 @@ const pagesWithHalo = [
 ];
 
 test.describe("gabarits de la vitrine", () => {
+  test("la scène encadre les démos sans repousser le premier titre", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const hero = page.getByRole("region", { name: /des sites qui donnent envie/i });
+    const scene = hero.locator(".studio-observatory");
+    const copy = hero.locator(".hero-copy");
+    const earth = scene.locator(".hero-planet");
+    await expect(hero.getByRole("link", { name: /visiter nocturne/i })).toHaveAttribute("href", "/demo/nocturne");
+    await expect(earth).toHaveCSS("animation-name", "none");
+
+    const sceneBox = await scene.boundingBox();
+    const copyBox = await copy.boundingBox();
+    expect(sceneBox).not.toBeNull();
+    expect(copyBox).not.toBeNull();
+    expect(copyBox!.y).toBeLessThan(260);
+    if (page.viewportSize()!.width > 899) {
+      expect(sceneBox!.x).toBeGreaterThanOrEqual(copyBox!.x + copyBox!.width - 1);
+    } else {
+      expect(sceneBox!.y).toBeGreaterThanOrEqual(copyBox!.y + copyBox!.height - 1);
+    }
+
+    const gallery = page.locator("#realisations");
+    expect(await gallery.evaluate((section) => section.previousElementSibling?.id)).toBe("top");
+    await expect(page.locator("#contact .contact-planet")).toBeAttached();
+  });
+
   for (const width of [390, 768, 1440]) {
     test(`les halos restent dans la page à ${width} px`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "chromium-desktop", "Les trois largeurs sont couvertes dans Chromium.");
@@ -33,9 +61,9 @@ test.describe("gabarits de la vitrine", () => {
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: testInfo.project.use.viewport });
     try {
       await page.goto(baseURL!, { waitUntil: "domcontentloaded" });
-      const process = page.getByRole("region", { name: /première discussion/i });
+      const process = page.getByRole("region", { name: /de l’idée au site/i });
       await expect(process.getByRole("listitem")).toHaveCount(4);
-      const textAndNodes = await process.locator(".process-node, h3, li p").all();
+      const textAndNodes = await process.locator(".studio-step-number, h3, li p").all();
       expect(textAndNodes).toHaveLength(12);
       for (const element of textAndNodes) {
         await expect(element).toHaveCSS("opacity", "1");

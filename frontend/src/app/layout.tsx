@@ -3,6 +3,8 @@ import "@fontsource-variable/manrope";
 import "@/app/globals.css";
 import "@/app/studio-home.css";
 import "@/app/studio-pages.css";
+import "@/app/refonte-home.css";
+import "@/app/refonte-chrome.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 

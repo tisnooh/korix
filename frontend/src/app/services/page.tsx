@@ -12,26 +12,19 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="content-page studio-page services-page">
-      <header className="container content-hero">
-        <p className="studio-label">Services</p>
+      <header className="container studio-services-intro">
         <h1>Quel site pour votre activité&nbsp;?</h1>
-        <p className="content-lead">
-          Présenter vos prestations, vendre en ligne, lancer une offre ou reprendre un site existant. Chaque objectif appelle un format différent.
-        </p>
-        <Link className="button button--primary" href="/contact">Décrire votre projet <ArrowRight aria-hidden="true" size={18} /></Link>
+        <p className="content-lead">Présenter votre métier, vendre en ligne, lancer une offre ou reprendre un site qui a vieilli. Retrouvez le format qui répond à votre besoin.</p>
       </header>
 
       <section className="container content-section" aria-labelledby="service-list-title">
-        <div className="content-section-heading">
-          <h2 id="service-list-title">Les quatre formats</h2>
-        </div>
-        <div className="route-grid studio-service-catalog">
-          {services.map((service, index) => (
+        <h2 className="sr-only" id="service-list-title">Les quatre formats</h2>
+        <div className="studio-service-catalog">
+          {services.map((service) => (
             <Link className="studio-service-entry" href={`/services/${service.slug}`} key={service.slug}>
-              <span className="studio-service-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{service.title}</h3>
               <p>{service.summary}</p>
-              <span className="studio-service-link">Découvrir ce service <ArrowRight aria-hidden="true" size={17} /></span>
+              <ArrowRight aria-hidden="true" size={26} />
             </Link>
           ))}
         </div>

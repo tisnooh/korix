@@ -28,11 +28,13 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <article className="content-page studio-page service-page">
-      <header className="container content-hero">
+      <header className="container studio-service-intro">
         <Link className="back-link" href="/services"><ArrowLeft aria-hidden="true" size={17} /> Tous les services</Link>
         <h1>{service.title}</h1>
-        <p className="content-lead">{service.lead}</p>
-        <Link className="button button--primary" href="/contact">Parler de ce projet <ArrowRight aria-hidden="true" size={18} /></Link>
+        <div>
+          <p className="content-lead">{service.lead}</p>
+          <Link className="button button--primary" href="/contact">Parler de ce projet <ArrowRight aria-hidden="true" size={18} /></Link>
+        </div>
       </header>
 
       <div className="container service-detail-grid">
