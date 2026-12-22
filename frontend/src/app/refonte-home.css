@@ -415,9 +415,9 @@
     .studio-horizon-surface::before,
     .studio-horizon-surface::after { position: absolute; inset: 0; content: ""; }
     .studio-horizon-surface::before {
-      background: url("/assets/korix-hero-planet-transparent.png") 53% 46% / 146% auto no-repeat;
-      filter: brightness(1.45);
-      animation: studio-horizon-rotation 32s linear infinite paused;
+      background: url("/assets/korix-horizon-blue-marble.avif") center / 138% auto no-repeat;
+      filter: grayscale(1) sepia(1) hue-rotate(168deg) saturate(2.2) brightness(0.38);
+      animation: studio-horizon-rotation 100s linear infinite paused;
     }
     .studio-horizon-surface::after {
       background: linear-gradient(180deg, transparent 2%, #02071390 10%, #020713 21%);
