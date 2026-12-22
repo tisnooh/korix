@@ -4,6 +4,7 @@ import "@/app/globals.css";
 import "@/app/studio-pages.css";
 import "@/app/refonte-home.css";
 import "@/app/refonte-chrome.css";
+import "@/app/studio-theme.css";
 import { SiteChrome } from "@/components/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 

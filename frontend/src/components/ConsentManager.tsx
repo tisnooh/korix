@@ -96,7 +96,7 @@ export function ConsentManager() {
       </div>
       <div className="consent-actions">
         <button type="button" className="button button--ghost" onClick={() => choose("refused")}>Refuser</button>
-        <button type="button" className="button button--primary" onClick={() => choose("accepted")}>Accepter</button>
+        <button type="button" className="button button--ghost" onClick={() => choose("accepted")}>Accepter</button>
       </div>
     </aside>
   );

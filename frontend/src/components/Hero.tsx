@@ -13,7 +13,7 @@ export function Hero() {
         <h1 id="hero-title">Des sites qui donnent envie d’entrer.</h1>
         <p>Design et développement de sites internet pour les entreprises et les indépendants. De la première page à la mise en ligne.</p>
         <div className="hero-actions">
-          <Link className="studio-button" href="/contact" data-track="cta_hero_primary">Démarrer un projet <ArrowUpRight aria-hidden="true" size={19} /></Link>
+          <Link className="button button--primary" href="/contact" data-track="cta_hero_primary">Démarrer un projet <ArrowUpRight aria-hidden="true" size={19} /></Link>
           <Link className="studio-index-link" href="/realisations" data-track="cta_hero_projects">Voir les réalisations <ArrowDownRight aria-hidden="true" size={17} /></Link>
         </div>
       </div>

@@ -91,7 +91,7 @@ export function Header() {
           >
             <Instagram aria-hidden="true" size={19} />
           </a>
-          <Link className="header-cta" href="/contact" data-track="cta_header">
+          <Link className="header-cta button button--primary" href="/contact" data-track="cta_header">
             Démarrer un projet
             <ArrowUpRight aria-hidden="true" size={17} />
           </Link>

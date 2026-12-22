@@ -1,12 +1,8 @@
 .site-header {
-  --chrome-paper: #e8e9e3;
-  --chrome-ink: #141714;
-  --chrome-accent: #2338d0;
-  --chrome-rule: #c3c6bd;
-  color: var(--chrome-ink);
-  color-scheme: light;
-  border-color: var(--chrome-rule);
-  background: var(--chrome-paper);
+  color: var(--studio-text);
+  color-scheme: dark;
+  border-color: var(--studio-line);
+  background: var(--studio-deep);
 }
 
 .site-header::before,
@@ -21,26 +17,24 @@
 
 .site-header .brand-logo {
   height: 36px;
-  filter: brightness(0);
 }
 
 .site-header .desktop-nav {
   gap: clamp(20px, 3.2vw, 52px);
 }
 
-.site-header .desktop-nav a,
-.site-header .header-cta {
+.site-header .desktop-nav a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: var(--chrome-ink);
+  color: var(--studio-text);
   font-size: 0.875rem;
   font-weight: 720;
 }
 
 .site-header .desktop-nav a:is(:hover, :focus-visible),
 .site-header .mobile-nav a:is(:hover, :focus-visible) {
-  color: var(--chrome-accent);
+  color: var(--studio-accent);
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
@@ -49,28 +43,18 @@
   gap: 12px;
 }
 
-.site-header .header-cta {
-  gap: 9px;
-  padding-inline: 16px;
-  background: var(--chrome-ink);
-  color: var(--chrome-paper);
-}
-
-.site-header .header-cta:hover {
-  background: var(--chrome-accent);
-}
 
 .site-header .header-instagram,
 .site-header .menu-trigger {
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--chrome-ink);
+  color: var(--studio-text);
 }
 
 .site-header .header-instagram:is(:hover, :focus-visible),
 .site-header .menu-trigger:is(:hover, :focus-visible) {
-  color: var(--chrome-accent);
+  color: var(--studio-accent);
   background: transparent;
   transform: none;
 }
@@ -92,8 +76,8 @@
 
 .site-header .menu-panel {
   padding: 14px max(24px, 6vw) 24px;
-  border-color: var(--chrome-rule);
-  background: var(--chrome-paper);
+  border-color: var(--studio-line);
+  background: var(--studio-deep);
   box-shadow: none;
   transform: none;
   transition: none;
@@ -101,14 +85,14 @@
 
 .site-header .mobile-nav {
   margin: clamp(30px, 8vh, 68px) 0 24px;
-  border-block-start: 1px solid var(--chrome-rule);
+  border-block-start: 1px solid var(--studio-line);
 }
 
 .site-header .mobile-nav a {
   grid-template-columns: minmax(0, 1fr);
   min-height: clamp(52px, 8vh, 74px);
-  border-color: var(--chrome-rule);
-  color: var(--chrome-ink);
+  border-color: var(--studio-line);
+  color: var(--studio-text);
   font-family: var(--studio-display, inherit);
   font-size: clamp(24px, 8vw, 40px);
   font-weight: 680;
@@ -117,14 +101,14 @@
 
 .site-header .menu-instagram,
 .site-header .menu-instagram svg {
-  color: var(--chrome-accent);
+  color: var(--studio-accent);
 }
 
 .site-footer {
   border-top: 0;
   padding: clamp(44px, 7vw, 102px) 0 18px;
   color: #fff;
-  background: #2338d0;
+  background: var(--studio-deep);
 }
 
 .site-footer .footer-signature {
@@ -133,7 +117,7 @@
   align-items: end;
   gap: 28px;
   padding-bottom: clamp(26px, 5vw, 68px);
-  border-bottom: 1px solid rgb(255 255 255 / 54%);
+  border-bottom: 1px solid var(--studio-line);
 }
 
 .site-footer .brand--footer {
@@ -206,7 +190,7 @@
   gap: 4px 24px;
   margin-top: clamp(24px, 4vw, 50px);
   padding-top: 18px;
-  border-color: rgb(255 255 255 / 54%);
+  border-color: var(--studio-line);
 }
 
 @media (max-width: 899px) {

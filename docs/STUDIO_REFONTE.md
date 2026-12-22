@@ -19,9 +19,11 @@ L’ouverture faisait se succéder un surtitre, quatre lignes de titre, deux bou
 
 ## Système retenu
 
-Barlow Condensed porte les titres courts et Manrope les textes et commandes. Le papier minéral `#e8e9e3`, l’encre `#141714`, l’ultramarine `#2338d0` et la nuit `#080d1a` ont des rôles distincts. La scène présente les captures de Nocturne et Aurora sur deux plans inclinés autour de la Terre. Le premier plan mène à la démo. Le mobile place le texte avant la scène et maîtrise la sortie du cadre. La Terre et la planète de conclusion gardent leurs ressources d’origine.
+Barlow Condensed porte les titres courts et Manrope les textes et commandes. Après retour du fondateur, les surfaces papier du premier diptyque ont laissé place au bleu nuit `#070d1a`, aux panneaux `#111d34` et à l’accent bleu clair `#9db8ff`. Le bleu d’action `#3155d8` identifie les boutons principaux de la vitrine. Les actions secondaires emploient un contour ou un lien.
 
-Les réalisations passent juste après l’ouverture. Embla reste pilotable par glissement, boutons et sélecteurs, avec des déplacements immédiats en mode mouvement réduit. Les services forment un sommaire de prestations. Le processus s’appuie sur un parcours réellement essayable. La conclusion ouvre le formulaire de devis dédié. Les formulaires sur les démos gardent leur fonctionnement local.
+La scène présente les captures de Nocturne et Aurora sur deux plans inclinés autour de la Terre. Le premier plan mène à la démo. Le mobile place le texte avant la scène. La Terre et la planète de conclusion gardent leurs ressources d’origine. Les démos conservent leurs palettes propres.
+
+Les réalisations passent juste après l’ouverture. Embla reste pilotable par glissement, boutons et sélecteurs, avec des déplacements immédiats en mode mouvement réduit. Les fiches de services renvoient à un exemple lié au parcours décrit. Dans la méthode, la capture montre le catalogue Nocturne réellement filtré sur Paris. La conclusion ouvre le formulaire de devis dédié. Les formulaires sur les démos gardent leur fonctionnement local.
 
 ## Outils
 

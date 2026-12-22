@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { getProject } from "@/lib/projects";
 
 const steps = [
   ["Cadrer", "Définir l’action que vos visiteurs doivent pouvoir accomplir et les contenus dont ils ont besoin."],
@@ -11,16 +10,14 @@ const steps = [
 ] as const;
 
 export function Process() {
-  const nocturne = getProject("immobilier-nocturne")!;
-
   return (
     <section className="studio-process" id="processus" aria-labelledby="process-title">
       <div className="container studio-process-layout">
         <div className="studio-process-example">
           <h2 id="process-title">De l’idée au site.</h2>
           <Link href="/demo/nocturne/biens" className="studio-process-figure">
-            <Image src={nocturne.image} alt={nocturne.alt} width={1408} height={768} sizes="(max-width: 899px) 90vw, 46vw" />
-            <span>Dans Nocturne, essayez les filtres de recherche <ArrowUpRight aria-hidden="true" size={19} /></span>
+            <Image src="/assets/previews/nocturne-filtre-paris.jpg" alt="Nocturne affiche un seul bien après sélection de Paris dans le filtre Ville" width={544} height={510} sizes="(max-width: 640px) 90vw, 44vw" />
+            <span>Essayer les filtres de Nocturne <ArrowUpRight aria-hidden="true" size={19} /></span>
           </Link>
         </div>
         <ol className="studio-process-list">

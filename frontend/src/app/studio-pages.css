@@ -1,14 +1,11 @@
 .studio-page {
-  --studio-paper: #e8e9e3;
-  --studio-blue: #2338d0;
-  --studio-rule: #a4a8a0;
-  --muted: #484e48;
-  --line: var(--studio-rule);
-  --line-strong: #666d66;
+  --muted: var(--studio-muted);
+  --line: var(--studio-line);
+  --line-strong: var(--studio-line);
   padding: clamp(100px, 11vw, 170px) 0 clamp(56px, 9vw, 128px);
-  color: #141714;
-  background: var(--studio-paper);
-  color-scheme: light;
+  color: var(--studio-text);
+  background: var(--studio-night);
+  color-scheme: dark;
 }
 
 .studio-page h1 {
@@ -26,30 +23,12 @@
   outline-offset: 4px;
 }
 
-.studio-page .button--primary {
-  min-height: 48px;
-  border: 0;
-  border-radius: 0;
-  color: white;
-  background: var(--studio-blue);
-  box-shadow: none;
-  white-space: normal;
-}
-
-.studio-page .button--primary:is(:hover, :focus-visible) {
-  color: white;
-  background: #1929a6;
-}
-
-.studio-page .button--primary:focus-visible {
-  outline-color: #141714;
-}
 
 .studio-page .back-link {
   min-height: 44px;
   width: fit-content;
   margin: 0;
-  color: var(--studio-blue);
+  color: var(--studio-accent);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -72,7 +51,7 @@
   padding: clamp(28px, 5vw, 72px);
   border: none;
   border-radius: 0;
-  background: #d7dad3;
+  background: var(--studio-panel);
 }
 
 .studio-page .case-cta h2 {
@@ -83,6 +62,21 @@
 .studio-page .case-cta .button {
   flex-shrink: 0;
 }
+
+.studio-service-example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 26px;
+  padding-block: 22px;
+  margin-bottom: clamp(32px, 5vw, 76px);
+  border-block: 1px solid var(--studio-line);
+}
+
+.studio-service-example h2 { margin: 0; font-size: clamp(1.25rem, 3vw, 2.25rem); }
+.studio-service-example a { color: var(--studio-accent); }
+.studio-service-example svg { flex: 0 0 auto; }
 
 .studio-services-intro,
 .studio-service-intro,
@@ -95,7 +89,7 @@
 
 .studio-services-intro h1 {
   max-width: 12ch;
-  color: var(--studio-blue);
+  color: var(--studio-accent);
   text-wrap: wrap;
 }
 
@@ -104,7 +98,7 @@
 }
 
 .studio-service-catalog {
-  border-top: 2px solid #141714;
+  border-top: 2px solid var(--studio-text);
 }
 
 .studio-service-entry {
@@ -113,7 +107,7 @@
   align-items: center;
   gap: clamp(14px, 4vw, 52px);
   padding: clamp(24px, 5vw, 58px) 0;
-  border-bottom: 1px solid var(--studio-rule);
+  border-bottom: 1px solid var(--studio-line);
 }
 
 .studio-service-entry h3 {
@@ -133,7 +127,7 @@
 
 .studio-service-entry:is(:hover, :focus-visible) h3,
 .studio-service-entry svg {
-  color: var(--studio-blue);
+  color: var(--studio-accent);
 }
 
 .studio-service-intro {
@@ -146,7 +140,7 @@
 
 .studio-service-intro > div {
   padding: 18px 0 0;
-  border-top: 2px solid var(--studio-blue);
+  border-top: 2px solid var(--studio-accent);
 }
 
 .studio-service-intro .button {
@@ -227,7 +221,7 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-bottom: 8px;
-  color: var(--studio-blue);
+  color: var(--studio-accent);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -256,7 +250,7 @@
 
 .studio-project-links .text-link {
   min-height: 44px;
-  color: var(--studio-blue);
+  color: var(--studio-accent);
   letter-spacing: normal;
   text-transform: none;
 }
@@ -328,7 +322,7 @@
 
 .studio-project-detail .case-details li {
   padding-left: 12px;
-  border-left: 2px solid var(--studio-blue);
+  border-left: 2px solid var(--studio-accent);
 }
 
 .studio-about-intro {
@@ -340,7 +334,7 @@
 
 .studio-about-intro h1 {
   max-width: 12ch;
-  color: var(--studio-blue);
+  color: var(--studio-accent);
 }
 
 .studio-about-intro .content-lead {
@@ -366,11 +360,11 @@
 
 .studio-method li {
   padding: 22px 0 30px;
-  border-top: 1px solid var(--studio-rule);
+  border-top: 1px solid var(--studio-line);
 }
 
 .studio-method li::marker {
-  color: var(--studio-blue);
+  color: var(--studio-accent);
   font-size: 0.875rem;
   font-weight: 700;
 }
@@ -392,9 +386,9 @@
 
 .studio-about-band {
   margin-bottom: clamp(52px, 7vw, 94px);
-  --line: #7685ec;
+  --line: var(--studio-line);
   color: white;
-  background: var(--studio-blue);
+  background: var(--studio-panel);
 }
 
 .studio-about-band .about-commitment {

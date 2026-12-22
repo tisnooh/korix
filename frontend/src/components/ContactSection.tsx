@@ -10,7 +10,7 @@ export function ContactOutro() {
       <div className="container">
         <h2 id="contact-title">Quel site avez-vous en tête&nbsp;?</h2>
         <p>Un nouveau projet, une boutique à ouvrir ou un site à remettre à niveau. Racontez-nous ce que vous voulez faire.</p>
-        <Link className="studio-button" href="/contact" data-track="cta_contact_outro">
+        <Link className="button button--primary" href="/contact" data-track="cta_contact_outro">
           Présenter votre projet <ArrowUpRight aria-hidden="true" size={20} />
         </Link>
       </div>
