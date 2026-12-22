@@ -4,7 +4,10 @@
   --line-strong: var(--studio-line);
   padding: clamp(100px, 11vw, 170px) 0 clamp(56px, 9vw, 128px);
   color: var(--studio-text);
-  background: var(--studio-night);
+  background:
+    radial-gradient(ellipse at 86% -16%, transparent 58%, rgb(148 176 246 / 14%) 58.2%, transparent 58.5%) top / 100% clamp(240px, 34vw, 520px) no-repeat,
+    radial-gradient(ellipse at 102% -15%, #192b5480, transparent 62%) top / 100% 420px no-repeat,
+    var(--studio-night);
   color-scheme: dark;
 }
 

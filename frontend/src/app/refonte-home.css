@@ -169,14 +169,18 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
+  display: inline-flex;
+  gap: 7px;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 11px;
   background: var(--studio-action);
   color: #fff;
   border-top-left-radius: var(--studio-button-radius);
+  font-size: 0.75rem;
+  font-weight: 750;
 }
+.studio-view-front:is(:hover, :focus-visible) .studio-view-open { background: var(--studio-action-hover); }
 
 @keyframes studio-window-float {
   0%, 100% { transform: translateY(0) rotateY(-12deg) rotateZ(-10deg); }
@@ -195,7 +199,8 @@
   font-size: 0.8rem;
   font-weight: 650;
 }
-.studio-scene-kind { color: #b7c5df; font-weight: 500; }
+.studio-scene-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+.studio-scene-kind { color: var(--studio-muted); font-weight: 500; }
 .studio-motion-control {
   display: inline-flex;
   align-items: center;
@@ -377,7 +382,7 @@
   .studio-hero h1 { font-size: clamp(51px, 15vw, 80px); }
   .studio-hero .hero-actions { gap: 0 14px; }
   .studio-scene-caption { align-items: end; padding-bottom: 12px; }
-  .studio-scene-kind { display: block; }
+  .studio-scene-name { flex-direction: column; }
   .studio-index-link { gap: 6px; font-size: 0.81rem; }
   .studio-portfolio .portfolio-heading { gap: 8px; }
   .studio-portfolio .section-intro { display: contents; }

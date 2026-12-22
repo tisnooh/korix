@@ -27,11 +27,11 @@ export function Hero() {
           </div>
           <Link className="studio-view-front" href="/demo/nocturne" data-track="cta_hero_demo" aria-label="Visiter Nocturne, site de démonstration">
             <Image src={nocturne.image} alt={nocturne.alt} width={1408} height={768} sizes="(max-width: 899px) 69vw, 39vw" quality={82} priority />
-            <span className="studio-view-open" aria-hidden="true"><ArrowUpRight size={22} /></span>
+            <span className="studio-view-open" aria-hidden="true">Ouvrir la démo <ArrowUpRight size={17} /></span>
           </Link>
         </figure>
         <div className="studio-scene-caption">
-          <span>Nocturne <span className="studio-scene-kind">· Site de démonstration</span></span>
+          <span className="studio-scene-name">Nocturne <span className="studio-scene-kind">Site de démonstration</span></span>
           <label className="studio-motion-control">
             <input type="checkbox" />
             Pause des animations
