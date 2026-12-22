@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
@@ -11,7 +11,6 @@ import { getProjectDemo } from "@/lib/demos";
 export function Portfolio() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: "center", loop: true, skipSnaps: false });
   const [selected, setSelected] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
 
   const updateSelected = useCallback(() => {
     if (emblaApi) setSelected(emblaApi.selectedScrollSnap());
@@ -27,57 +26,20 @@ export function Portfolio() {
     };
   }, [emblaApi, updateSelected]);
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!emblaApi || !section) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number | undefined;
-
-    const stop = () => {
-      if (timer !== undefined) window.clearInterval(timer);
-      timer = undefined;
-    };
-
-    const start = () => {
-      stop();
-      if (reducedMotion.matches || document.hidden) return;
-      timer = window.setInterval(() => emblaApi.scrollNext(), 5200);
-    };
-
-    const handleFocusOut = (event: FocusEvent) => {
-      if (!section.contains(event.relatedTarget as Node | null)) start();
-    };
-    const handleVisibility = () => (document.hidden ? stop() : start());
-    const handleMotionPreference = () => (reducedMotion.matches ? stop() : start());
-
-    section.addEventListener("focusin", stop);
-    section.addEventListener("focusout", handleFocusOut);
-    document.addEventListener("visibilitychange", handleVisibility);
-    reducedMotion.addEventListener("change", handleMotionPreference);
-    start();
-
-    return () => {
-      stop();
-      section.removeEventListener("focusin", stop);
-      section.removeEventListener("focusout", handleFocusOut);
-      document.removeEventListener("visibilitychange", handleVisibility);
-      reducedMotion.removeEventListener("change", handleMotionPreference);
-    };
-  }, [emblaApi]);
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <section ref={sectionRef} className="section section--border portfolio-section" id="realisations" aria-labelledby="portfolio-title">
+    <section className="section studio-portfolio portfolio-section" id="realisations" aria-labelledby="portfolio-title">
       <div className="container portfolio-heading">
         <div className="section-intro">
-          <h2 id="portfolio-title">Quatre concepts à explorer.</h2>
-          <p>Une carte de restaurant, un cabinet, des annonces immobilières et un institut. Quatre démonstrations fictives conçues par KORIX.</p>
+          <h2 id="portfolio-title">Les sites à l’essai.</h2>
+          <p>Parcourez une carte, filtrez des biens, choisissez un soin ou un créneau. Quatre sites fictifs, conçus pour être explorés.</p>
         </div>
         <div className="carousel-controls" aria-label="Contrôles du carrousel">
-          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollPrev()} aria-label="Réalisation précédente" data-testid="portfolio-prev">
+          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollPrev(reduceMotion())} aria-label="Réalisation précédente" data-testid="portfolio-prev">
             <ArrowLeft aria-hidden="true" />
           </button>
-          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollNext()} aria-label="Réalisation suivante" data-testid="portfolio-next">
+          <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollNext(reduceMotion())} aria-label="Réalisation suivante" data-testid="portfolio-next">
             <ArrowRight aria-hidden="true" />
           </button>
         </div>
@@ -100,9 +62,8 @@ export function Portfolio() {
                     src={project.image}
                     alt={project.alt}
                     fill
-                    loading={isSelected ? "eager" : "lazy"}
                     quality={82}
-                    sizes="(max-width: 380px) 91vw, (max-width: 640px) 88vw, (max-width: 899px) 76vw, (max-width: 1322px) 62vw, 820px"
+                    sizes="(max-width: 640px) 87vw, (max-width: 1100px) 75vw, (max-width: 1540px) 70vw, 1080px"
                   />
                 </div>
                 <div className="project-copy">
@@ -134,8 +95,8 @@ export function Portfolio() {
               className={selected === index ? "is-active" : ""}
               aria-label={`Afficher ${project.title}`}
               aria-current={selected === index ? "true" : undefined}
-              onClick={() => emblaApi?.scrollTo(index)}
-            />
+                onClick={() => emblaApi?.scrollTo(index, reduceMotion())}
+              >{`0${index + 1}`}</button>
           ))}
         </div>
         <Link className="text-link" href="/realisations" data-track="cta_portfolio">

@@ -1,4 +1,4 @@
-import { ContactSection } from "@/components/ContactSection";
+import { ContactOutro } from "@/components/ContactSection";
 import { Hero } from "@/components/Hero";
 import { Mission } from "@/components/Mission";
 import { Portfolio } from "@/components/Portfolio";
@@ -27,11 +27,11 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Hero />
-      <Mission />
-      <Services />
       <Portfolio />
+      <Services />
+      <Mission />
       <Process />
-      <ContactSection />
+      <ContactOutro />
     </>
   );
 }

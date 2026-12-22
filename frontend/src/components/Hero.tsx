@@ -1,97 +1,43 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gauge, KeyRound, ShieldCheck } from "lucide-react";
-
-const promises = [
-  { icon: Gauge, title: "Rapides", text: "Pensés pour la fluidité" },
-  { icon: ShieldCheck, title: "Fiables", text: "Développés avec soin" },
-  { icon: KeyRound, title: "À vous", text: "Accès et propriété transmis" },
-] as const;
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { getProject } from "@/lib/projects";
 
 export function Hero() {
-  return (
-    <section
-      className="hero"
-      id="top"
-      aria-labelledby="hero-title"
-    >
-      <Image
-        className="hero-background"
-        src="/assets/korix-hero-space-clean.png"
-        alt=""
-        fill
-        priority
-        quality={84}
-        sizes="100vw"
-      />
-      <Image
-        className="hero-planet"
-        src="/assets/korix-hero-planet-transparent.png"
-        alt=""
-        width={1302}
-        height={1208}
-        priority
-        quality={86}
-        sizes="(max-width: 899px) 140vw, min(76vw, 1450px)"
-      />
-      <div className="hero-overlay" aria-hidden="true" />
-      <div className="hero-device-stage">
-        <Image
-          className="hero-device"
-          src="/assets/korix-laptop-rock-transparent-1920.png"
-          alt="Ordinateur KORIX présentant une sélection de créations de sites, posé sur une roche éclairée en bleu"
-          width={1920}
-          height={1080}
-          priority
-          quality={94}
-          sizes="(max-width: 899px) 118vw, min(68vw, 1280px)"
-        />
-        <div className="hero-device-energy" aria-hidden="true">
-          <span className="hero-device-crack-dimmer" />
-          <span className="hero-device-crack-flow" />
-        </div>
-      </div>
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow"><span /> Création de sites internet</p>
-          <h1 id="hero-title">
-            <span className="hero-title-line">Des sites internet</span>
-            <span className="hero-title-line">conçus pour</span>
-            <span className="hero-title-line"><em>développer</em> votre</span>
-            <span className="hero-title-line">activité.</span>
-          </h1>
-          <p className="hero-lead">
-            Des sites rapides et clairs, conçus pour présenter votre activité et faciliter les prises de contact.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button--primary" href="/contact" data-track="cta_hero_primary">
-              Démarrer un projet <ArrowRight aria-hidden="true" size={18} />
-            </Link>
-            <Link className="button button--ghost" href="/realisations" data-track="cta_hero_projects">
-              Voir nos réalisations <ArrowRight aria-hidden="true" size={18} />
-            </Link>
-          </div>
-        </div>
+  const nocturne = getProject("immobilier-nocturne")!;
+  const aurora = getProject("restaurant-aurora")!;
 
-        <div className="hero-promises" aria-label="Engagements KORIX">
-          {promises.map(({ icon: Icon, title, text }) => (
-            <div className="hero-promise" key={title}>
-              <Icon aria-hidden="true" />
-              <span><strong>{title}</strong><small>{text}</small></span>
-            </div>
-          ))}
+  return (
+    <section className="hero studio-hero" id="top" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <h1 id="hero-title">Des sites qui donnent envie d’entrer.</h1>
+        <p>Design et développement de sites internet pour les entreprises et les indépendants. De la première page à la mise en ligne.</p>
+        <div className="hero-actions">
+          <Link className="button button--primary" href="/contact" data-track="cta_hero_primary">Démarrer un projet <ArrowUpRight aria-hidden="true" size={19} /></Link>
+          <Link className="studio-index-link" href="/realisations" data-track="cta_hero_projects">Voir les réalisations <ArrowDownRight aria-hidden="true" size={17} /></Link>
         </div>
       </div>
-      <div className="quality-seal" aria-hidden="true">
-        <svg viewBox="0 0 100 100">
-          <defs><path id="seal-path" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" /></defs>
-          <text><textPath href="#seal-path">KORIX · DESIGN · DÉVELOPPEMENT · </textPath></text>
-        </svg>
-        <span>✦</span>
+      <div className="studio-observatory">
+        <Image className="hero-background" src="/assets/korix-hero-space-clean.png" alt="" fill sizes="(max-width: 899px) 100vw, 58vw" quality={75} />
+        <Image className="hero-planet" src="/assets/korix-hero-planet-transparent.png" alt="" width={1302} height={1208} sizes="(max-width: 899px) 84vw, 44vw" quality={82} priority />
+        <div className="studio-orbit" aria-hidden="true" />
+        <figure className="studio-views">
+          <div className="studio-view-behind" aria-hidden="true">
+            <Image src={aurora.image} alt="" width={1408} height={768} sizes="(max-width: 899px) 50vw, 30vw" quality={75} />
+          </div>
+          <Link className="studio-view-front" href="/demo/nocturne" data-track="cta_hero_demo" aria-label="Ouvrir la démo de Nocturne">
+            <Image src={nocturne.image} alt={nocturne.alt} width={1408} height={768} sizes="(max-width: 899px) 69vw, 39vw" quality={82} priority />
+            <span className="studio-view-open" aria-hidden="true">Ouvrir la démo <ArrowUpRight size={17} /></span>
+          </Link>
+        </figure>
+        <div className="studio-scene-caption">
+          <span className="studio-scene-name">Nocturne <span className="studio-scene-kind">Site de démonstration</span></span>
+          <label className="studio-motion-control">
+            <input type="checkbox" />
+            Pause des animations
+          </label>
+        </div>
       </div>
-      <div className="hero-transition" aria-hidden="true" />
     </section>
   );
 }

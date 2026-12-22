@@ -35,7 +35,11 @@ export function Header() {
     document.documentElement.style.overflow = "hidden";
     document.body.style.overscrollBehavior = "none";
     // Wait for the opening transition and pointer focus sequence to finish.
-    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), 400);
+    const focusTimer = window.setTimeout(() => closeButtonRef.current?.focus({ preventScroll: true }), 190);
+    const desktop = window.matchMedia("(min-width: 900px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) closeMenu(false);
+    };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") closeMenu();
       if (event.key === "Tab" && panelRef.current) {
@@ -54,6 +58,7 @@ export function Header() {
       }
     };
     window.addEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
       window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
@@ -61,6 +66,7 @@ export function Header() {
       document.body.style.overscrollBehavior = previousOverscrollBehavior;
       background.forEach((element, index) => { element.inert = previousInert[index]; });
       window.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", closeOnDesktop);
     };
   }, [closeMenu, open]);
 
@@ -69,7 +75,7 @@ export function Header() {
       <div className="container header-inner" inert={open}>
         <Brand variant="header" />
         <nav className="desktop-nav" aria-label="Navigation principale">
-          {navigation.map((item) => (
+          {navigation.filter((item) => item.href !== "/contact").map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -85,7 +91,7 @@ export function Header() {
           >
             <Instagram aria-hidden="true" size={19} />
           </a>
-          <Link className="button button--outline header-cta" href="/contact" data-track="cta_header">
+          <Link className="header-cta button button--primary" href="/contact" data-track="cta_header">
             Démarrer un projet
             <ArrowUpRight aria-hidden="true" size={17} />
           </Link>
@@ -100,12 +106,13 @@ export function Header() {
             data-testid="menu-open"
           >
             <Menu aria-hidden="true" size={21} />
+            <span>Menu</span>
           </button>
         </div>
       </div>
 
       <div className={`menu-layer${open ? " is-open" : ""}`} aria-hidden={!open}>
-        <button className="menu-backdrop" aria-label="Fermer le menu" onClick={() => closeMenu()} />
+        <button className="menu-backdrop" aria-label="Fermer le menu" tabIndex={-1} onClick={() => closeMenu()} />
         <div ref={panelRef} className="menu-panel" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu principal">
           <div className="menu-panel-head">
             <Brand variant="menu" />
@@ -121,11 +128,9 @@ export function Header() {
             </button>
           </div>
           <nav className="mobile-nav" aria-label="Navigation mobile">
-            {navigation.map((item, index) => (
-              <Link key={item.href} href={item.href} onClick={() => closeMenu(false)}>
-                <span>0{index + 1}</span>
+            {navigation.map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => closeMenu(false)} data-track={item.href === "/contact" ? "cta_menu" : undefined}>
                 {item.label}
-                <ArrowUpRight aria-hidden="true" size={20} />
               </Link>
             ))}
           </nav>
@@ -139,10 +144,6 @@ export function Header() {
             <Instagram aria-hidden="true" size={19} />
             Instagram <span aria-hidden="true">↗</span>
           </a>
-          <Link className="button button--primary menu-cta" href="/contact" onClick={() => closeMenu(false)} data-track="cta_menu">
-            Parler de votre projet
-            <ArrowUpRight aria-hidden="true" size={18} />
-          </Link>
         </div>
       </div>
     </header>
