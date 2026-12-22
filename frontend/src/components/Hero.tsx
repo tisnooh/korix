@@ -25,7 +25,7 @@ export function Hero() {
           <div className="studio-view-behind" aria-hidden="true">
             <Image src={aurora.image} alt="" width={1408} height={768} sizes="(max-width: 899px) 50vw, 30vw" quality={75} />
           </div>
-          <Link className="studio-view-front" href="/demo/nocturne" data-track="cta_hero_demo" aria-label="Visiter Nocturne, site de démonstration">
+          <Link className="studio-view-front" href="/demo/nocturne" data-track="cta_hero_demo" aria-label="Ouvrir la démo de Nocturne">
             <Image src={nocturne.image} alt={nocturne.alt} width={1408} height={768} sizes="(max-width: 899px) 69vw, 39vw" quality={82} priority />
             <span className="studio-view-open" aria-hidden="true">Ouvrir la démo <ArrowUpRight size={17} /></span>
           </Link>

@@ -20,7 +20,7 @@ test.describe("gabarits de la vitrine", () => {
     const scene = hero.locator(".studio-observatory");
     const copy = hero.locator(".hero-copy");
     const earth = scene.locator(".hero-planet");
-    await expect(hero.getByRole("link", { name: /visiter nocturne/i })).toHaveAttribute("href", "/demo/nocturne");
+    await expect(hero.getByRole("link", { name: "Ouvrir la démo de Nocturne" })).toHaveAttribute("href", "/demo/nocturne");
     await expect(earth).toHaveCSS("animation-name", "none");
 
     const sceneBox = await scene.boundingBox();
