@@ -40,6 +40,7 @@ test.describe("gabarits de la vitrine", () => {
     await horizon.scrollIntoViewIfNeeded();
     await expect(horizon).toHaveCSS("transform", "none");
     await expect(horizon).toHaveCSS("transition-property", "all");
+    await expect(horizon.locator(".studio-horizon-surface")).toHaveCSS("display", "none");
   });
 
   test("l’horizon se lève une seule fois à l’approche du pied de page", async ({ page }) => {
@@ -48,12 +49,17 @@ test.describe("gabarits de la vitrine", () => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
 
     const horizon = page.locator(".studio-contact-outro .contact-planet");
+    const surface = horizon.locator(".studio-horizon-surface");
     await expect(horizon).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 18)");
     await page.locator(".studio-horizon-trigger").scrollIntoViewIfNeeded();
     await expect(horizon).toHaveCSS("transition-property", "transform, opacity");
     await expect(horizon).toHaveCSS("transform", "none");
+    const rotation = () => surface.evaluate((element) => getComputedStyle(element, "::before").transform);
+    const firstFrame = await rotation();
+    await expect.poll(rotation).not.toBe(firstFrame);
 
     await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+    await expect(horizon).not.toHaveAttribute("data-horizon-visible", "");
     await horizon.scrollIntoViewIfNeeded();
     await expect(horizon).toHaveCSS("transform", "none");
   });
@@ -77,6 +83,8 @@ test.describe("gabarits de la vitrine", () => {
     await expect(horizon).toHaveAttribute("data-horizon", "revealed");
     await expect(horizon).toHaveCSS("transform", "none");
     await expect(horizon).toHaveCSS("transition-duration", "0s");
+    const surface = horizon.locator(".studio-horizon-surface");
+    expect(await surface.evaluate((element) => getComputedStyle(element, "::before").animationPlayState)).toBe("paused");
     await pause.press("Space");
     await expect(earth).toHaveCSS("animation-play-state", "running");
   });

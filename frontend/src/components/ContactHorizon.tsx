@@ -12,9 +12,8 @@ export function ContactHorizon() {
     if (!horizon || !trigger || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      horizon.dataset.horizon = "revealed";
-      observer.disconnect();
+      horizon.toggleAttribute("data-horizon-visible", entry.isIntersecting);
+      if (entry.isIntersecting) horizon.dataset.horizon = "revealed";
     });
 
     horizon.dataset.horizon = "waiting";
@@ -24,7 +23,9 @@ export function ContactHorizon() {
 
   return (
     <>
-      <div ref={horizonRef} className="contact-planet" aria-hidden="true" />
+      <div ref={horizonRef} className="contact-planet" aria-hidden="true">
+        <div className="studio-horizon-surface" />
+      </div>
       <div ref={triggerRef} className="studio-horizon-trigger" aria-hidden="true" />
     </>
   );
