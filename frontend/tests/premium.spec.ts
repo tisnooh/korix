@@ -36,10 +36,29 @@ test.describe("gabarits de la vitrine", () => {
 
     const gallery = page.locator("#realisations");
     expect(await gallery.evaluate((section) => section.previousElementSibling?.id)).toBe("top");
-    await expect(page.locator("#contact .contact-planet")).toBeAttached();
+    const horizon = page.locator("#contact .contact-planet");
+    await horizon.scrollIntoViewIfNeeded();
+    await expect(horizon).toHaveCSS("transform", "none");
+    await expect(horizon).toHaveCSS("transition-property", "all");
   });
 
-  test("la pause immobilise la Terre et la fenêtre Nocturne", async ({ page }) => {
+  test("l’horizon se lève une seule fois à l’approche du pied de page", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+
+    const horizon = page.locator(".studio-contact-outro .contact-planet");
+    await expect(horizon).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 18)");
+    await page.locator(".studio-horizon-trigger").scrollIntoViewIfNeeded();
+    await expect(horizon).toHaveCSS("transition-property", "transform, opacity");
+    await expect(horizon).toHaveCSS("transform", "none");
+
+    await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+    await horizon.scrollIntoViewIfNeeded();
+    await expect(horizon).toHaveCSS("transform", "none");
+  });
+
+  test("la pause immobilise la Terre, la fenêtre Nocturne et l’horizon", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -53,6 +72,11 @@ test.describe("gabarits de la vitrine", () => {
     await pause.press("Space");
     await expect(earth).toHaveCSS("animation-play-state", "paused");
     await expect(window).toHaveCSS("animation-play-state", "paused");
+    const horizon = page.locator(".studio-contact-outro .contact-planet");
+    await page.locator(".studio-horizon-trigger").scrollIntoViewIfNeeded();
+    await expect(horizon).toHaveAttribute("data-horizon", "revealed");
+    await expect(horizon).toHaveCSS("transform", "none");
+    await expect(horizon).toHaveCSS("transition-duration", "0s");
     await pause.press("Space");
     await expect(earth).toHaveCSS("animation-play-state", "running");
   });

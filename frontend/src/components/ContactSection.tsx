@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { ContactHorizon } from "@/components/ContactHorizon";
 import { siteConfig, whatsappUrl } from "@/lib/site-config";
 
 export function ContactOutro() {
   return (
     <section className="contact-section studio-contact-outro" id="contact" aria-labelledby="contact-title">
-      <div className="contact-planet" aria-hidden="true" />
+      <ContactHorizon />
       <div className="container">
         <h2 id="contact-title">Quel site avez-vous en tête&nbsp;?</h2>
         <p>Un nouveau projet, une boutique à ouvrir ou un site à remettre à niveau. Racontez-nous ce que vous voulez faire.</p>
