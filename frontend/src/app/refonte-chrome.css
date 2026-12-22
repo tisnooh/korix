@@ -11,6 +11,10 @@
   display: none;
 }
 
+body:has(.studio-hero) .site-header {
+  border-bottom-color: transparent;
+}
+
 .site-header .header-inner {
   height: 72px;
 }
