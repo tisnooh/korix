@@ -11,7 +11,9 @@ export function ContactHorizon() {
     const trigger = triggerRef.current;
     if (!horizon || !trigger || !("IntersectionObserver" in window)) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      if (!entry) return;
       horizon.toggleAttribute("data-horizon-visible", entry.isIntersecting);
       if (entry.isIntersecting) horizon.dataset.horizon = "revealed";
     });
