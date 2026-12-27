@@ -42,7 +42,7 @@ export default function LegalPage() {
           Toute reproduction ou adaptation de ces créations sans autorisation écrite préalable est interdite.
         </p>
         <p>
-          La surface animée de la planète est une adaptation de <a href="https://science.nasa.gov/svs/npp-blue-marble-2/">Blue Marble 2012</a>, une image composite du satellite Suomi NPP. Crédit NASA, NOAA et Norman Kuring (NASA Goddard).
+          La planète animée utilise la carte <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Blue Marble</a> de Reto Stöckli et Robert Simmon, NASA Earth Observatory.
         </p>
       </section>
 

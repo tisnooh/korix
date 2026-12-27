@@ -54,7 +54,9 @@ test.describe("gabarits de la vitrine", () => {
     await page.locator(".studio-horizon-trigger").scrollIntoViewIfNeeded();
     await expect(horizon).toHaveCSS("transition-property", "transform, opacity");
     await expect(horizon).toHaveCSS("transform", "none");
-    const rotation = () => surface.evaluate((element) => getComputedStyle(element, "::before").transform);
+    await expect(surface).toHaveAttribute("data-ready", "");
+    await expect(surface).toHaveAttribute("data-running", "");
+    const rotation = async () => (await page.locator(".studio-horizon-trigger").screenshot()).toString("base64");
     const firstFrame = await rotation();
     await expect.poll(rotation).not.toBe(firstFrame);
 
@@ -84,7 +86,8 @@ test.describe("gabarits de la vitrine", () => {
     await expect(horizon).toHaveCSS("transform", "none");
     await expect(horizon).toHaveCSS("transition-duration", "0s");
     const surface = horizon.locator(".studio-horizon-surface");
-    expect(await surface.evaluate((element) => getComputedStyle(element, "::before").animationPlayState)).toBe("paused");
+    await expect(surface).toHaveAttribute("data-ready", "");
+    await expect(surface).not.toHaveAttribute("data-running", "");
     await pause.press("Space");
     await expect(earth).toHaveCSS("animation-play-state", "running");
   });
