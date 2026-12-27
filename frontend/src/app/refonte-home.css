@@ -483,3 +483,16 @@
   .studio-view-front { animation: none; }
   .studio-motion-control { display: none; }
 }
+
+.studio-portfolio .carousel-dots { max-width: 100%; gap: clamp(1px, .7vw, 10px); }
+.studio-portfolio .carousel-dots button { width: clamp(24px, 7.7vw, 44px); min-width: 24px; padding-inline: 0; }
+.service-samples { margin-block: clamp(60px, 8vw, 120px); }
+.service-samples > div { display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 32px; }
+.service-samples h2 { font-size: clamp(32px, 4vw, 60px); margin-bottom: 32px; }
+.service-samples img { width: 100%; height: auto; display: block; }
+.service-samples h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; font-size: clamp(28px, 3vw, 46px); }
+.service-samples h3 svg { flex: none; }
+.service-samples p { margin-block: 12px 20px; color: #c4cfe4; }
+@media (max-width: 760px) {
+  .service-samples > div { grid-auto-flow: row; gap: 48px; }
+}

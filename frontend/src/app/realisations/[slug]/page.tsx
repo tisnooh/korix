@@ -1,9 +1,10 @@
+import { CompareProject } from "@/components/CompareProject";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, projects, typeLabels } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -35,7 +36,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="container case-heading">
         <Link className="back-link" href="/realisations"><ArrowLeft aria-hidden="true" size={17} /> Toutes les réalisations</Link>
         <div className="studio-case-title">
-          <p className="studio-project-meta"><span>{project.sector}</span><span>Concept fictif</span></p>
+          <p className="studio-project-meta"><span>{project.sector} · {typeLabels[project.service]}</span><span>Concept fictif</span></p>
           <h1>{project.title}</h1>
         </div>
         <div className="studio-case-deck">
@@ -46,12 +47,14 @@ export default async function ProjectPage({ params }: Props) {
         </div>
       </div>
 
-      <figure className="container studio-case-figure">
+      {project.service === "refonte-strategique" ? (
+        <CompareProject project={project} />
+      ) : <figure className="container studio-case-figure">
         <div className="case-visual">
           <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 640px) 100vw, (max-width: 1520px) calc(100vw - 80px), 1440px" />
         </div>
         <figcaption>Page d’accueil de {project.title}</figcaption>
-      </figure>
+      </figure>}
 
       <div className="container case-details">
         <section>

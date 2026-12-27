@@ -7,10 +7,8 @@ import path from "node:path";
 
 const root = process.env.DEMO_ASSET_ROOT || fileURLToPath(new URL("../", import.meta.url));
 const baseURL = process.env.DEMO_CAPTURE_URL || "http://127.0.0.1:3100";
+// Active concepts use capture-portfolio.mjs. Only refresh the archived concept here.
 const sites = [
-  ["aurora", "restaurant-aurora", "Aurora"],
-  ["dentala", "clinique-dentala", "Dentala"],
-  ["nocturne", "immobilier-nocturne", "Nocturne"],
   ["aurora-luminance", "beaute-aurora-luminance", "Aurora Luminance"],
 ];
 const directory = path.join(root, "public/assets/previews");
@@ -39,4 +37,4 @@ try {
   }
 } finally { await browser.close(); }
 await writeFile(path.join(root, "src/lib/projects.ts"), projects);
-await writeFile(path.join(root, "../docs/demo-preview-sources.json"), JSON.stringify({ method: "Unmodified browser viewport screenshots of the local production build", captures }, null, 2));
+await writeFile(path.join(root, "../docs/demo-preview-luminance.json"), JSON.stringify({ method: "Unmodified browser viewport screenshots of the local production build", captures }, null, 2));

@@ -1,0 +1,77 @@
+.site{background:#fffae9;color:#1b2143;font:16px/1.5 "Manrope Variable",Arial,sans-serif;--ink:#243ac8;overflow:clip}
+.site button,.site a,.site summary{cursor:pointer}
+.site button{border:0;background:none;padding:0}
+.site a:hover{text-decoration:underline;text-underline-offset:5px}
+.notice,.site nav,.rail,.prices button,.site .cta,.site .move{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notice{padding:9px 5%;font-size:13px;background:#ffe74c}
+.site nav{margin:0 5%;padding:22px 0;gap:3vw;font-weight:700;border-bottom:1px solid}
+.logo{margin-right:auto;display:flex;align-items:center;gap:9px;font-size:32px;letter-spacing:-.07em;color:var(--ink);font-weight:850}
+.hero,.offers{display:grid;grid-template-columns:42fr 55fr;align-items:center;gap:5%;padding:4vw 5%}
+.hero h1,.site h2{font:400 clamp(58px,7vw,138px)/.94 "Korix Fraunces",Georgia,serif;letter-spacing:-.075em;margin:0;color:var(--ink)}
+.hero p,.offers p{font-size:clamp(17px,1.35vw,23px);max-width:39ch;margin:28px 0}
+.site .cta,.site .move{font-weight:800;background:var(--ink);color:white;padding:16px 21px;width:fit-content;gap:24px}
+.site .cta:hover,.site .move:hover{background:#171948}
+.planner{background:#eeeddc;border:2px solid;box-shadow:6px 6px 0 #1b2143;transform:rotate(1.5deg);container-type:inline-size}
+.rail{padding:4px 4%;background:#fffef6;border-bottom:1px solid;font:15px monospace}
+.rail button{text-decoration:underline;min-height:44px}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);padding:4% 2%}
+.jobs button{padding:5%;min-width:0;font:clamp(12px,3cqw,17px) monospace}
+.jobs button[aria-pressed=true]{background:white;outline:2px dashed var(--ink);color:var(--ink)}
+.jobs button:focus-visible{outline:3px solid #171948;outline-offset:1px}
+.jobs button>span:first-child{display:block;font:bold clamp(17px,3.8cqw,26px)/1.2 monospace}
+.jobs button[aria-pressed=true]{position:relative;z-index:1}
+.jobs strong{display:block;font:700 clamp(12px,2.4cqw,17px) "Manrope Variable",sans-serif}
+.sheet{display:block;position:relative;overflow:hidden;aspect-ratio:3/4;background:#ff7454;color:#1429a8;margin:9px 0;box-shadow:1px 3px 4px #22143133;transition:transform .28s}
+.jobs button:hover .sheet,.jobs button[aria-pressed=true] .sheet{transform:translateY(-4px) rotate(-4deg)}
+.sheet b,.sheet i{position:absolute;inset:5% auto auto 6%;font:900 8cqw/.83 Arial,sans-serif;letter-spacing:-.1em}
+.sheet i{font-size:36cqw;top:15%;left:0;transform:rotate(20deg)}
+.sheet[data-print="1"]{background:#ffe437;color:#242222}
+.sheet[data-print="1"] b{font:400 7cqw/.8 "Korix Fraunces",serif}
+.sheet[data-print="1"] i{top:43%;left:-9%;font-size:31cqw}
+.sheet[data-print="2"]{background:#ff98cc;color:#561157}
+.sheet[data-print="2"] b{font:italic 700 10cqw/.76 Georgia,serif}
+.sheet[data-print="2"] i{top:43%;left:16%;font-size:28cqw}
+.sheet:after{content:"";position:absolute;inset:0;background:radial-gradient(#0003 .6px,transparent 1px) 0 0/3px 3px}
+.ticket{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 6px;background:#fffef6;border-block:1px dashed;padding:3% 4%;font-size:clamp(14px,2.7cqw,18px)}
+.ticket h3{margin:0;font-size:1.2em}
+.ticket strong{white-space:nowrap;color:var(--ink);font:bold clamp(16px,3.6cqw,23px) monospace}
+.ticket span{grid-column:1/-1}
+.moves{display:grid;grid-template-columns:3fr 2fr}
+.site .move{width:100%;padding:14px 3cqw;gap:4px;font-size:clamp(14px,3cqw,18px);justify-content:center}
+.site .move+button{background:#ffe74c;color:#171948}
+.site .move+button:hover{background:#ffd032}
+.hero .hint{font-size:clamp(14px,2.7cqw,17px);margin:3% 4% 0;max-width:none}
+.offers{background:#ffbdcb;padding-block:8vw}
+.site h2{font-size:clamp(44px,5vw,97px)}
+.prices{padding:7%;background:#fffae9}
+.prices button{width:100%;text-align:left;border-top:1px solid;padding:16px;font-weight:800;font-size:21px}
+.prices button[aria-pressed=true]{background:#ffe74c}
+.prices small{font-weight:500;display:block;font-size:15px}
+.prices .cta,.prices [role=status]{margin-top:24px;font-size:17px}
+.prices a{text-decoration:underline}
+.questions{padding:8vw 5%;max-width:1000px;margin:auto}
+.questions h2{margin-bottom:40px}
+.questions details{padding:21px 0;border-top:1px solid}
+.questions summary{font-weight:700;font-size:20px}
+.questions details[open] summary{margin-bottom:12px}
+.questions>a{display:inline-block;margin-top:40px}
+@media(max-width:850px){
+.hero,.offers{grid-template-columns:1fr;gap:44px;padding-block:52px}
+.hero h1{font-size:clamp(52px,12.8vw,95px)}
+.hero h1 br{display:none}
+.hero h1 br:after{content:" "}
+.planner{transform:none}
+.site nav{font-size:14px}
+.logo{font-size:23px}
+.logo img{width:24px;height:24px}
+.notice{font-size:12px}.notice span{display:none}
+.rail{font-size:13px;gap:5px}
+.prices{padding:20px}
+.questions{padding-block:52px}
+}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+
+@media(max-width:600px){
+  .planner .rail { flex-wrap:wrap; gap:4px; }
+  .planner .jobs strong { font-size:13px; }
+}

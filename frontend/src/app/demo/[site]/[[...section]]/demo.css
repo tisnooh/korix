@@ -11,3 +11,8 @@ body:has([data-demo-site]) .skip-link:focus { color: #173a35; background: #fff; 
 @media (prefers-reduced-motion: reduce) {
   [data-demo-site] *, [data-demo-site] *::before, [data-demo-site] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Never submit a simulation as a native GET before React is ready. */
+@media (scripting: none) {
+  [data-demo-site] form { display: none !important; }
+}

@@ -5,11 +5,11 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("la page expose le SEO et une structure sémantique", async ({ page }) => {
+test("la page expose le SEO et une structure sémantique", async ({ page, baseURL }) => {
   await expect(page).toHaveTitle(/KORIX/);
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /sites internet/i);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /127\.0\.0\.1:3100/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", baseURL!);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
 });

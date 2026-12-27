@@ -1,5 +1,7 @@
 "use client";
 
+import { SimulationForm } from "./SimulationForm";
+
 /* eslint-disable @next/next/no-img-element */
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import styles from "./NocturneDemo.module.css";
 
 const base = "/demo/nocturne";
 const photo = (id: string) => `/assets/demos/${id}.webp`;
+const thumbnail = (url: string) => url.replace("/assets/demos/", "/assets/demos/nocturne/");
 const properties = [
   { id: "n01", name: "Maison avec piscine", city: "Bordeaux", type: "Maison", area: 186, rooms: 6, price: "895 000 €", image: photo("photo-1600596542815-ffad4c1539a9"), alt: "Maison contemporaine blanche avec piscine et larges baies vitrées", description: "Une façade blanche, de grandes baies et une piscine extérieure. Cette fiche fictive associe les photographies aux surfaces et aux pièces à examiner avant une visite.", features: ["4 chambres", "Piscine extérieure", "Terrasse"] },
   { id: "n02", name: "L’appartement atelier", city: "Paris", type: "Appartement", area: 92, rooms: 4, price: "1 120 000 €", image: photo("photo-1600210492486-724fe5c67fb0"), alt: "Salon lumineux aux tons clairs avec grandes fenêtres", description: "Un espace de vie traversant, deux chambres et un bureau. Les matières naturelles et les volumes ouverts donnent le ton de ce projet fictif.", features: ["2 chambres", "Bureau séparé", "Lumière traversante"] },
@@ -16,10 +19,27 @@ const properties = [
   { id: "n05", name: "La maison jardin", city: "Lyon", type: "Maison", area: 148, rooms: 5, price: "745 000 €", image: photo("photo-1600047509807-ba8f99d2cdde"), alt: "Maison contemporaine entourée de végétation", description: "Une maison avec trois chambres, un espace de travail et un jardin. Les photographies et caractéristiques sont utilisées uniquement pour cette démonstration.", features: ["3 chambres", "Espace de travail", "Jardin privé"] },
 ];
 
+const interiors: Record<string, [string, string]> = {
+  n01: ["photo-1600566753086-00f18fb6b3ea", "Salon ouvert sur un escalier en bois"],
+  n02: ["photo-1615874959474-d609969a20ed", "Chambre aux murs sauge"],
+  n03: ["photo-1616486338812-3dadae4b4ace", "Séjour aux tons de lin"],
+  n04: ["photo-1600210491892-03d54c0aaf87", "Salon avec poutres et fenêtres cintrées"],
+  n05: ["photo-1600607687939-ce8a6c25118c", "Séjour avec baie sur le jardin"],
+};
+
 function PropertyCard({ property }: { property: (typeof properties)[number] }) {
+  const [detail, setDetail] = useState(false);
+  const [id, description] = interiors[property.id];
   return (
     <article className={styles.property}>
-      <div className={styles.propertyImage}><img src={property.image} alt={property.alt} width={900} height={680} loading="lazy" data-source="stand-in" data-subject="architecture résidentielle" /></div>
+      <div className={styles.propertyImage}>
+        <img key={String(detail)} src={detail ? photo(id) : thumbnail(property.image)} alt={detail ? description : property.alt}
+          width={900} height={680} loading="lazy" decoding="async" />
+        <button type="button" className={styles.switchView} onClick={() => setDetail(!detail)}
+          aria-label={`${detail ? "02" : "01"} / 02 · Photo suivante de ${property.name}, ${detail ? "2" : "1"} sur 2`}>
+          {detail ? "02" : "01"} / 02 <ArrowRight size={18} aria-hidden="true" />
+        </button>
+      </div>
       <div className={styles.propertyBody}>
         <p className={styles.propertyLocation}>{property.city} <span>{property.type}</span></p>
         <h3>{property.name}</h3>
@@ -37,10 +57,13 @@ function PropertyCard({ property }: { property: (typeof properties)[number] }) {
 }
 
 export default function NocturneDemo({ section }: { section: string }) {
+  const [edition, setEdition] = useState(0);
+  const [query, setQuery] = useState("");
   const [city, setCity] = useState("");
   const [type, setType] = useState("");
   const [submitted, setSubmitted] = useState(false);
-  const filtered = properties.filter((property) => (!city || property.city === city) && (!type || property.type === type));
+  const filtered = properties.filter((property) => [property.city, property.name, ...property.features].join(" ").toLocaleLowerCase("fr").includes(query.trim().toLocaleLowerCase("fr")) &&
+    (!city || property.city === city) && (!type || property.type === type));
   const nav = [{ label: "Accueil", slug: "" }, { label: "Les biens", slug: "biens" }, { label: "L’agence", slug: "agence" }, { label: "Votre projet", slug: "contact" }];
 
   function submitContact(event: FormEvent<HTMLFormElement>) {
@@ -50,28 +73,33 @@ export default function NocturneDemo({ section }: { section: string }) {
 
   return (
     <div className={styles.site} data-demo="nocturne">
-      <div className={styles.demoBar}><span>Concept fictif par KORIX · Aucun bien réellement en vente</span><Link href="/realisations/immobilier-nocturne">Revenir à KORIX <ArrowUpRight aria-hidden="true" size={15} /></Link></div>
+      <div className={styles.demoBar}><span>Agence fictive · Biens et prix fictifs</span><Link href="/realisations/immobilier-nocturne">Revenir à KORIX <ArrowUpRight aria-hidden="true" size={15} /></Link></div>
       <header className={styles.header}>
-        <Link className={styles.brand} href={base} aria-label="Nocturne — accueil">nocturne<span>Immobilier</span></Link>
+        <Link className={styles.brand} href={base}>nocturne <span>Immobilier</span></Link>
         <nav className={styles.nav} aria-label="Navigation Nocturne">{nav.map((item) => <Link key={item.slug} href={item.slug ? `${base}/${item.slug}` : base} aria-current={section === item.slug ? "page" : undefined}>{item.label}{item.slug === "contact" && <ArrowUpRight aria-hidden="true" size={16} />}</Link>)}</nav>
       </header>
 
       {section === "" && <>
         <section className={styles.hero}>
           <div className={styles.heroCopy} data-enter>
-            <h1>Maisons et appartements.</h1>
-            <p className={styles.lead}>Consultez les surfaces, les prix et les détails de cinq biens fictifs à Paris, Lyon, Bordeaux et Nice.</p>
+            <h1>Habiter <br />la lumière.</h1>
+            <p className={styles.lead}>Cinq lieux choisis pour leurs ouvertures, du salon traversant à la maison de verre.</p>
             <Link className={styles.button} href={`${base}/biens`}>Voir les biens <ArrowUpRight aria-hidden="true" size={17} /></Link>
-            <p className={styles.heroNote}>5 biens · Prix et surfaces illustratifs</p>
           </div>
-          <div className={styles.heroImage}><img src={photo("photo-1600607687939-ce8a6c25118c")} alt="Pièce de vie lumineuse, matières naturelles et ouverture sur l’extérieur" width={1300} height={1500} fetchPriority="high" data-source="stand-in" data-subject="intérieur résidentiel" /></div>
+          <div className={styles.heroImage}>
+            <img key={edition} src={edition === 0 ? photo("photo-1600585154340-be6161a56a0c") : properties[edition].image} alt={edition === 0 ? "Maison de verre au crépuscule" : properties[edition].alt} fetchPriority="high" />
+            <div className={styles.editions}>
+              <span aria-live="polite">{["À la tombée du jour", "Lumière traversante", "Plein sud"][edition]}</span>
+              <button type="button" aria-label={`Cadrage suivant · 0${edition+1} / 03`} onClick={() => setEdition((edition + 1) % 3)}>0{edition+1} / 03 <ArrowRight size={18} aria-hidden="true" /></button>
+            </div>
+          </div>
         </section>
         <section className={styles.selection} aria-labelledby="nocturne-selection">
           <div className={styles.sectionHeading}><h2 id="nocturne-selection">La sélection</h2><Link className={styles.textLink} href={`${base}/biens`}>Voir les 5 biens <ArrowUpRight aria-hidden="true" size={17} /></Link></div>
           <div className={styles.propertyGrid}>{properties.slice(0, 3).map((property) => <PropertyCard key={property.id} property={property} />)}</div>
         </section>
         <section className={styles.agencySplit}>
-          <div className={styles.agencyImage}><img src={photo("photo-1600210491892-03d54c0aaf87")} alt="Salon sobre et ouvert sur une salle à manger" width={1100} height={1200} loading="lazy" data-source="stand-in" data-subject="aménagement intérieur" /></div>
+          <div className={styles.agencyImage}><img src={thumbnail(photo("photo-1600210491892-03d54c0aaf87"))} alt="Salon sobre et ouvert sur une salle à manger" width={1100} height={1200} loading="lazy" data-source="stand-in" data-subject="aménagement intérieur" /></div>
           <div className={styles.agencyCopy}><h2>Avant de choisir un bien</h2><p>Surface, nombre de pièces, extérieurs et budget : les fiches rassemblent les premiers critères d’une recherche. Ouvrez les détails pour préparer les questions d’une visite.</p><Link className={styles.textLink} href={`${base}/agence`}>Voir le parcours de recherche <ArrowUpRight aria-hidden="true" size={17} /></Link></div>
         </section>
         <section className={styles.closing}><div><h2>Votre recherche</h2><p>Ville, budget, type de bien : préparez une première demande.</p></div><Link className={styles.button} href={`${base}/contact`}>Présenter mon projet <ArrowUpRight aria-hidden="true" size={17} /></Link></section>
@@ -81,12 +109,13 @@ export default function NocturneDemo({ section }: { section: string }) {
         <section className={styles.pageHeading}><h1>Les biens</h1><p>Cinq annonces fictives. Filtrez par ville et type de bien, puis ouvrez une fiche pour consulter ses caractéristiques. Les prix sont illustratifs.</p></section>
         <section className={styles.listings} aria-label="Sélection de biens">
           <div className={styles.filters}>
+            <label>Rechercher<input type="search" placeholder="Jardin, atelier…" value={query} onChange={event => setQuery(event.target.value)} /></label>
             <label>Ville<select value={city} onChange={(event) => setCity(event.target.value)}><option value="">Toutes les villes</option>{["Bordeaux", "Lyon", "Nice", "Paris"].map((value) => <option key={value}>{value}</option>)}</select></label>
             <label>Type de bien<select value={type} onChange={(event) => setType(event.target.value)}><option value="">Tous les biens</option><option>Maison</option><option>Appartement</option></select></label>
-            <button type="button" className={styles.reset} onClick={() => { setCity(""); setType(""); }}>Réinitialiser les filtres <RotateCcw aria-hidden="true" size={16} /></button>
+            <button type="button" className={styles.reset} onClick={() => { setCity(""); setType(""); setQuery(""); }}>Réinitialiser les filtres <RotateCcw aria-hidden="true" size={16} /></button>
           </div>
           <p className={styles.resultCount} role="status">{filtered.length} bien{filtered.length > 1 ? "s" : ""} dans cette sélection</p>
-          {filtered.length ? <div className={styles.listingGrid}>{filtered.map((property) => <PropertyCard key={property.id} property={property} />)}</div> : <div className={styles.empty}><h2>Aucun bien dans cette sélection.</h2><p>Essayez une autre ville ou un autre type de bien.</p><button className={styles.button} type="button" onClick={() => { setCity(""); setType(""); }}>Voir tous les biens <ArrowUpRight aria-hidden="true" size={17} /></button></div>}
+          {filtered.length ? <div className={styles.listingGrid}>{filtered.map((property) => <PropertyCard key={property.id} property={property} />)}</div> : <div className={styles.empty}><h2>Aucun bien dans cette sélection.</h2><p>Essayez une autre ville ou un autre type de bien.</p><button className={styles.button} type="button" onClick={() => { setCity(""); setType(""); setQuery(""); }}>Voir tous les biens <ArrowUpRight aria-hidden="true" size={17} /></button></div>}
         </section>
       </>}
 
@@ -99,15 +128,15 @@ export default function NocturneDemo({ section }: { section: string }) {
 
       {section === "contact" && <section className={styles.contactSection}>
         <div className={styles.contactCopy}><h1>Présenter votre projet</h1><p>Indiquez le type de recherche et les critères que vous souhaitez partager. Ce formulaire fonctionne uniquement dans votre navigateur.</p><div className={styles.contactNote}><p>Aucun message n’est envoyé et aucune visite n’est réservée.</p></div><img src={photo("photo-1600210492486-724fe5c67fb0")} alt="Coin salon avec fauteuils, plantes et grandes fenêtres" width={900} height={640} loading="lazy" data-source="stand-in" data-subject="espace de vie" /></div>
-        <div className={styles.formPanel}>{submitted ? <div className={styles.success} role="status"><span aria-hidden="true"><Check size={25} /></span><h2>Votre demande a été simulée.</h2><p>Aucun message n’a été envoyé et aucune visite n’a été réservée. Cette étape montre la confirmation qu’un visiteur pourrait recevoir.</p><button className={styles.button} type="button" onClick={() => setSubmitted(false)}>Essayer une autre demande <ArrowUpRight aria-hidden="true" size={17} /></button><Link className={styles.textLink} href={`${base}/biens`}>Revenir aux biens</Link></div> : <form onSubmit={submitContact} className={styles.form}>
-          <h2>Présenter mon projet</h2><p className={styles.formIntro}>Tous les champs sont requis, sauf la précision du projet.</p>
-          <label htmlFor="nocturne-name">Nom complet<input id="nocturne-name" name="name" autoComplete="name" required maxLength={100} /></label>
-          <label htmlFor="nocturne-email">Adresse e-mail<input id="nocturne-email" name="email" type="email" autoComplete="email" required maxLength={200} /></label>
+        <div className={styles.formPanel}>{submitted ? <div className={styles.success} role="status"><span aria-hidden="true"><Check size={25} /></span><h2>Votre demande a été simulée.</h2><p>Aucun message n’a été envoyé et aucune visite n’a été réservée. Cette étape montre la confirmation qu’un visiteur pourrait recevoir.</p><button className={styles.button} type="button" onClick={() => setSubmitted(false)}>Essayer une autre demande <ArrowUpRight aria-hidden="true" size={17} /></button><Link className={styles.textLink} href={`${base}/biens`}>Revenir aux biens</Link></div> : <SimulationForm onSubmit={submitContact} className={styles.form}>
+          <h2>Présenter mon projet</h2><p className={styles.formIntro}>Utilisez des coordonnées fictives. La précision du projet est facultative.</p>
+          <label htmlFor="nocturne-name">Nom complet<input id="nocturne-name" autoComplete="off" defaultValue="Camille Exemple" required maxLength={100} /></label>
+          <label htmlFor="nocturne-email">Adresse e-mail<input id="nocturne-email" type="email" autoComplete="off" defaultValue="camille@example.com" required maxLength={200} /></label>
           <label htmlFor="nocturne-project">Mon projet<select id="nocturne-project" name="project" required defaultValue=""><option value="" disabled>Choisir un projet</option><option>Acheter un bien</option><option>Vendre un bien</option><option>Demander une visite fictive</option><option>Préparer une recherche</option></select></label>
-          <label htmlFor="nocturne-message">Précision du projet <span>(facultatif)</span><textarea id="nocturne-message" name="message" rows={4} maxLength={2000} /></label>
+          <label htmlFor="nocturne-message">Précision du projet <span>(facultatif)</span><textarea id="nocturne-message" rows={4} maxLength={2000} /></label>
           <label className={styles.checkbox}><input type="checkbox" required name="demo-consent" /><span>Je comprends qu’il s’agit d’une simulation, sans envoi ni réservation réelle.</span></label>
           <button type="submit" className={styles.button}>Simuler ma demande <ArrowUpRight aria-hidden="true" size={17} /></button>
-        </form>}</div>
+        </SimulationForm>}</div>
       </section>}
 
       <footer className={styles.footer}><div className={styles.footerTop}><Link className={styles.brand} href={base}>nocturne<span>Immobilier</span></Link><p>Paris · Lyon<br />Bordeaux · Nice</p><Link className={styles.textLink} href={`${base}/contact`}>Présenter mon projet <ArrowUpRight aria-hidden="true" size={17} /></Link></div><div className={styles.footerBottom}><span>Concept KORIX · Tous les biens et prix sont fictifs.</span><a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Photographies via Unsplash</a><Link href="/realisations/immobilier-nocturne">Retour au portfolio KORIX</Link></div></footer>

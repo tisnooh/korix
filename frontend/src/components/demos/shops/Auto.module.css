@@ -1,0 +1,58 @@
+.auto{--paper:#17191b;--ink:#f7f7f6;--orange:#ff6939;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,sans-serif}
+.auto nav{display:flex;align-items:center;padding:16px 5%;border-bottom:1px solid #484848;gap:4vw}
+.auto .logo{margin-right:auto;display:flex;align-items:center;letter-spacing:-.06em;font:bold italic clamp(18px,2.1vw,36px) Arial}
+.logo i{height:.81em;width:.6em;transform:skewX(-19deg);border-inline:.22em solid var(--orange);margin-right:.27em}
+.auto a,.auto button{color:inherit}
+.auto button{border:0;background:none;cursor:pointer;font:inherit;min-height:44px;padding:0}
+.auto :is(h1,h2,p){color:inherit;margin:0;font-family:inherit}
+.auto h1,.auto h2{line-height:.9;letter-spacing:-.075em;font-weight:800}
+.auto h1{font-size:9.6vw;margin-top:3vw}
+.auto h2{font-size:clamp(36px,4.7vw,80px)}
+.auto p{margin:22px 0;color:#ced0d4}
+.auto .back{font:13px monospace;text-decoration:underline}
+.hero,.details{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero{padding-left:5%;border-bottom:1px solid #484848}
+.auto .cta{display:flex;background:var(--orange);color:#151515;align-items:center;gap:28px;width:fit-content;padding:17px 22px;font-weight:bold;margin:24px 0}
+.auto .cta:hover{background:white}
+.plan{position:relative;display:grid;justify-items:center;background:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px),#202327;background-size:48px 48px;padding:4% 0}
+.auto svg{display:block;width:100%;height:auto}
+.plan svg{width:93%;margin:auto}
+.plan .inspect{width:100%;display:grid;justify-items:center}
+.inspect span{display:flex;gap:10px;align-items:center;min-height:44px;padding-inline:14px;border:1px solid #989da3}
+.inspect span::before{content:"";width:13px;height:13px;border:1px solid currentColor;border-radius:50%}
+.inspect[aria-pressed=true] span::before{background:currentColor;box-shadow:inset 0 0 0 3px #202327}
+.inspect:is(:hover,:focus-visible) span{border-color:var(--orange)}
+.inspect:focus-visible{outline:2px solid white;outline-offset:-3px}
+.measure{font:20px monospace;fill:white}
+.plan a{display:flex;min-height:44px;align-items:center;font:14px monospace;text-decoration:underline;text-underline-offset:4px}
+.fit:not(:empty){font:14px/1.5 monospace;color:#ff916d;margin:12px 12px 0 0}
+@keyframes arrive{from{transform:rotate(-25deg);opacity:.2}}
+.plan span,.auto small{font:14px monospace;color:#ff916d}
+.auto section{padding:5vw}
+.tools,.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tools :is(input,select){width:100%;border:1px solid #73777d;background:#232528;color:white;font:16px Arial;display:block;margin-top:8px;padding:14px}
+.catalog a{padding:22px;background:#222529}
+.catalog strong{display:block;font-size:clamp(18px,2vw,32px);line-height:1.2;margin:8px 0}
+.catalog svg{width:80%;margin:auto;transition:transform .32s ease}
+.catalog a:hover svg{transform:rotate(8deg)}
+.details{gap:7vw;background:#111214}
+.details button[aria-pressed]{padding:6px 12px;border-bottom:2px solid #454545}
+.details button[aria-pressed=true]{border-color:var(--orange)}
+.details h2{margin-top:16px}
+.details svg{overflow:hidden}
+@media(max-width:760px){.hero,.details{grid-template-columns:1fr}.hero{padding:0}.hero>div{padding:30px 5% 0}.auto h1{font-size:17vw;margin-top:24px}.auto nav{font-size:13px;gap:12px;padding:10px 4%}.plan svg{width:74%}.auto section{padding:42px 5%}.tools{grid-template-columns:1fr}.catalog{grid-template-columns:1fr 1fr}.catalog a{padding:12px}.catalog svg{width:100%}.details button[aria-pressed]{font-size:14px}}
+
+.quick { display:flex; flex-wrap:wrap; align-items:center; gap:12px; font:16px monospace; }
+.quick select { font:16px Arial; min-width:min(230px,80vw); background:#232528; border:1px solid #aeb1b5; color:white; padding:12px; }
+.auto .hero h1 { font-size:clamp(64px,8vw,165px); }
+@media(max-width:760px){.auto .hero h1 {font-size:16vw;} }
+
+@media(prefers-reduced-motion:no-preference){
+ .plan svg{animation:arrive 1s ease-out}
+ .measure{animation:trace .55s ease-out both}
+ .plan svg > g:first-of-type,.details svg > g { transition:transform .46s cubic-bezier(.2,.8,.2,1); }
+}
+@keyframes trace{0%,55%{opacity:0}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .catalog a:hover svg{transform:none}
+}

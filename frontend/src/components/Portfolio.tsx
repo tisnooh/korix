@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects } from "@/lib/projects";
+import { projects, typeLabels } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
 
 export function Portfolio() {
@@ -33,7 +33,7 @@ export function Portfolio() {
       <div className="container portfolio-heading">
         <div className="section-intro">
           <h2 id="portfolio-title">Les sites à l’essai.</h2>
-          <p>Parcourez une carte, filtrez des biens, choisissez un soin ou un créneau. Quatre sites fictifs, conçus pour être explorés.</p>
+          <p>Réservez une table, composez un panier ou essayez un logiciel. Dix sites fictifs, avec des parcours à tester.</p>
         </div>
         <div className="carousel-controls" aria-label="Contrôles du carrousel">
           <button type="button" disabled={!emblaApi} onClick={() => emblaApi?.scrollPrev(reduceMotion())} aria-label="Réalisation précédente" data-testid="portfolio-prev">
@@ -68,7 +68,7 @@ export function Portfolio() {
                 </div>
                 <div className="project-copy">
                   <div className="project-topline">
-                    <span>{project.sector}</span>
+                    <span>{project.sector} · {typeLabels[project.service]}</span>
                     <span>Concept fictif</span>
                   </div>
                   <div>
@@ -96,7 +96,7 @@ export function Portfolio() {
               aria-label={`Afficher ${project.title}`}
               aria-current={selected === index ? "true" : undefined}
                 onClick={() => emblaApi?.scrollTo(index, reduceMotion())}
-              >{`0${index + 1}`}</button>
+              >{String(index + 1).padStart(2, "0")}</button>
           ))}
         </div>
         <Link className="text-link" href="/realisations" data-track="cta_portfolio">

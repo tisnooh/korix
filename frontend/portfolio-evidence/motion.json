@@ -1,0 +1,96 @@
+{
+  "aurora": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "F8eQna_plate",
+      "F8eQna_enter"
+    ]
+  },
+  "dentala": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "wPwu1a_enter",
+      "wPwu1a_archway",
+      "transform"
+    ]
+  },
+  "nocturne": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "_5ovt2q_enter",
+      "_5ovt2q_picture"
+    ]
+  },
+  "pistonelle": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "XCsrcG_arrive",
+      "transform",
+      "XCsrcG_trace"
+    ]
+  },
+  "tramevive": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "_0sZaia_ink"
+    ]
+  },
+  "brumeor": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "MInPla_light",
+      "transform"
+    ]
+  },
+  "pliheure": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "planning:WAAPI"
+    ]
+  },
+  "veltrek": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "sVutvG_serve",
+      "sVutvG_rally"
+    ]
+  },
+  "pierreligne": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "T0qSEq_sketch",
+      "T0qSEq_openPlan"
+    ]
+  },
+  "ansebrune": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "e1KdRq_tide",
+      "e1KdRq_reveal"
+    ]
+  },
+  "pierreligne/avant": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "T0qSEq_openPlan"
+    ]
+  },
+  "ansebrune/avant": {
+    "links": [],
+    "cut": [],
+    "motion": [
+      "e1KdRq_reveal"
+    ]
+  }
+}
