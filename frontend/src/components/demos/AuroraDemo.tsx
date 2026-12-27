@@ -1,5 +1,7 @@
 "use client";
 
+import { SimulationForm } from "./SimulationForm";
+
 /* eslint-disable @next/next/no-img-element */
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -19,7 +21,35 @@ const menu = [
   { title: "Desserts", items: [["Fraises & verveine", "Crème légère, sablé aux amandes", "12"], ["Chocolat intense", "Ganache fondante et glace à la vanille", "13"], ["Fromages de saison", "Sélection illustrative, pain aux noix", "14"]] },
 ];
 
+const gallery = [
+  [photos.table, "La salle avant le premier service"],
+  [photos.plate, "Le marché du matin"],
+  [photos.cooking, "La mise en place en cuisine"],
+  [photos.room, "À table, le premier plat"],
+  [photos.dessert, "Les derniers fruits de la saison"],
+];
+
+function Album() {
+  const [index, setIndex] = useState(0);
+  const [src, caption] = gallery[index];
+  return (
+    <figure className={styles.album}>
+      <img key={src} src={src} alt={caption} />
+      <figcaption>
+        <button type="button" onClick={() => setIndex((index + gallery.length - 1) % gallery.length)} aria-label="Photo précédente">←</button>
+        <span aria-live="polite">{index + 1} / {gallery.length} · {caption}</span>
+        <button type="button" onClick={() => setIndex((index + 1) % gallery.length)} aria-label="Photo suivante">→</button>
+      </figcaption>
+    </figure>
+  );
+}
+
 function Booking() {
+  const preselect = (select: HTMLSelectElement | null) => {
+    if (!select || select.value) return;
+    const service = new URLSearchParams(location.search).get("service");
+    if (service === "soir" || service === "midi") select.selectedIndex = service === "soir" ? 3 : 1;
+  };
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const today = new Date();
@@ -32,26 +62,41 @@ function Booking() {
     setSubmitted(true);
   }
   if (submitted) return <div className={styles.confirmation} role="status"><h2>Simulation terminée.</h2><p>Le parcours a été simulé avec succès. Aucune réservation n’a été créée et aucune donnée n’a été envoyée.</p><button className={styles.button} onClick={() => setSubmitted(false)}>Recommencer la simulation</button></div>;
-  return <form className={styles.form} onSubmit={submit}>
-    <div className={styles.formRow}><label>Votre nom<input name="name" autoComplete="name" required maxLength={100} placeholder="Camille Martin" /></label><label>Votre e-mail<input name="email" type="email" autoComplete="email" required placeholder="camille@example.com" /></label></div>
+  return <SimulationForm className={styles.form} onSubmit={submit}>
+    <div className={styles.formRow}><label>Votre nom<input autoComplete="off" defaultValue="Camille Exemple" required maxLength={100} placeholder="Camille Martin" /></label><label>Votre e-mail<input type="email" autoComplete="off" defaultValue="camille@example.com" required placeholder="camille@example.com" /></label></div>
     <div className={styles.formRow}><label>Date souhaitée<input type="date" name="date" min={minDate} required /></label><label>Nombre de personnes<select name="guests" defaultValue="2"><option value="1">1 personne</option><option value="2">2 personnes</option><option value="3">3 personnes</option><option value="4">4 personnes</option><option value="5">5 personnes</option><option value="6">6 personnes</option></select></label></div>
-    <label>Service<select name="service" defaultValue="" required><option value="" disabled>Choisir un horaire</option><option>Déjeuner · 12 h 30</option><option>Déjeuner · 13 h 30</option><option>Dîner · 19 h 30</option><option>Dîner · 20 h 30</option></select></label>
-    <label>Un mot pour la maison <span>(facultatif)</span><textarea name="message" rows={3} maxLength={500} placeholder="Une occasion particulière, une préférence…" /></label>
+    <label>Service<select ref={preselect} name="service" defaultValue="" required><option value="" disabled>Choisir un horaire</option><option>Déjeuner · 12 h 30</option><option>Déjeuner · 13 h 30</option><option>Dîner · 19 h 30</option><option>Dîner · 20 h 30</option></select></label>
+    <label>Un mot pour la maison <span>(facultatif)</span><textarea rows={3} maxLength={500} placeholder="Une occasion particulière, une préférence…" /></label>
     <label className={styles.check}><input type="checkbox" required />Je comprends qu’il s’agit d’une simulation sans réservation réelle.</label>
     {error && <p role="alert" className={styles.error}>{error}</p>}
     <button className={styles.button} type="submit">Simuler ma réservation </button>
     <p className={styles.formNote}>Ces informations restent dans cette page. Aucun envoi, aucun paiement.</p>
-  </form>;
+  </SimulationForm>;
 }
 
 export default function AuroraDemo({ section }: { section: string }) {
+  const [evening, setEvening] = useState(false);
   const nav = [["", "Accueil"], ["carte", "La carte"], ["maison", "La maison"], ["reservation", "Réserver"]];
   return <div className={styles.site}>
-    <div className={styles.demoStrip}><span>Concept fictif — aucune réservation réelle</span><Link href="/realisations/restaurant-aurora">Retour au projet KORIX</Link></div>
-    <header className={styles.header}><Link href={root} className={styles.logo} aria-label="Aurora — accueil">aurora<span>Restaurant de saison</span></Link><nav aria-label="Navigation Aurora">{nav.map(([slug, label]) => <Link key={slug} href={`${root}${slug ? `/${slug}` : ""}`} aria-current={section === slug ? "page" : undefined} className={slug === "reservation" ? styles.navBooking : undefined}>{label}</Link>)}</nav></header>
+    <div className={styles.demoStrip}><span>Table fictive · Réservation simulée</span><Link href="/realisations/restaurant-aurora">Retour à KORIX</Link></div>
+    <header className={styles.header}><Link href={root} className={styles.logo} aria-label="Aurora Restaurant de saison — accueil">aurora<span>Restaurant de saison</span></Link><nav aria-label="Navigation Aurora">{nav.map(([slug, label]) => <Link key={slug} href={`${root}${slug ? `/${slug}` : ""}`} aria-current={section === slug ? "page" : undefined} className={slug === "reservation" ? styles.navBooking : undefined}>{label}</Link>)}</nav></header>
 
     {section === "" && <>
-      <section className={styles.hero}><img src={photos.room} alt="Salle de restaurant chaleureuse et table dressée" fetchPriority="high" /><div className={styles.heroContent}><h1>Restaurant<br /><em>de saison.</em></h1><p>Tomates anciennes, poisson rôti, desserts aux fruits.<br />Une carte française pour le déjeuner et le dîner.</p><Link className={styles.lightButton} href={`${root}/reservation`}>Réserver une table</Link></div></section>
+      <section className={styles.hero}>
+        <img key={String(evening)} src={evening ? photos.table : "/assets/demos/aurora-midi.webp"} alt={evening ? "Tables en bois avant le service du soir" : "Tomates anciennes, pêche blanche et huile de basilic"} fetchPriority="high" />
+        <div className={styles.heroContent}>
+          <div className={styles.services} role="group" aria-label="Choisir le service">
+            <button type="button" aria-pressed={!evening} onClick={() => setEvening(false)}>Déjeuner</button>
+            <button type="button" aria-pressed={evening} onClick={() => setEvening(true)}>Dîner</button>
+          </div>
+          <div aria-live="polite">
+            <h1>{evening ? <>La salle<br /><em>à la nuit.</em></> : <>Du marché<br /><em>à midi.</em></>}</h1>
+            <p>{evening ? "Lieu rôti, beurre citronné et fraises à la verveine." : "Tomates anciennes, pêche blanche et huile de basilic."}<br />
+              {evening ? "Service à 19 h 30 et 20 h 30" : "Service à 12 h 30 et 13 h 30"}<br />Du mardi au samedi</p>
+          </div>
+          <Link className={styles.lightButton} href={`${root}/reservation?service=${evening ? "soir" : "midi"}`}>Réserver une table</Link>
+        </div>
+      </section>
       <section className={styles.story}><div><h2>Une table<br />pour déjeuner<br />ou dîner.</h2></div><div className={styles.storyCopy}><p>Aurora propose une carte française autour des légumes, du poisson et de la volaille. Trois entrées, trois plats, trois desserts : assez de choix pour composer son repas.</p><p>Le menu découverte réunit une entrée, un plat et un dessert. À la carte, le risotto du jardin et les fraises à la verveine côtoient le lieu jaune rôti et le chocolat intense.</p><Link className={styles.textLink} href={`${root}/maison`}>Découvrir le restaurant</Link></div></section>
       <section className={styles.season}><div className={styles.imageFrame}><img src={photos.plate} loading="lazy" alt="Assiette colorée composée de légumes de saison" /></div><div className={styles.seasonCopy}><h2>La carte<br />de saison.</h2><p>Œuf parfait aux champignons, volaille au thym, fraises et verveine. Retrouvez les plats, leurs accompagnements et les prix sur la carte.</p><div className={styles.menuTeaser}><span>Menu découverte</span><strong>48 €</strong><small>Entrée, plat et dessert · tarif fictif</small></div><Link className={styles.button} href={`${root}/carte`}>Voir la carte</Link></div></section>
       <section className={styles.gather}><h2>Déjeuner<br />ou dîner ?</h2><Link className={styles.lightButton} href={`${root}/reservation`}>Choisir une date</Link></section>
@@ -64,14 +109,14 @@ export default function AuroraDemo({ section }: { section: string }) {
     </>}
 
     {section === "maison" && <>
-      <section className={styles.pageIntro}><h1>Le restaurant.</h1><p>Une salle aux matières naturelles et une cuisine française de saison. Aurora est un restaurant fictif présenté comme un site complet.</p></section>
-      <div className={styles.widePhoto}><img src={photos.table} alt="Intérieur lumineux de restaurant avec tables en bois et plantes" /></div>
-      <section className={styles.story}><div><h2>La salle<br />et la table.</h2></div><div className={styles.storyCopy}><p>Bois, tables dressées et lumière chaude : les photographies d’illustration présentent l’atmosphère retenue pour ce concept. Elles ne représentent pas un établissement Aurora existant.</p><p>Le parcours propose un déjeuner ou un dîner, pour une à six personnes. Le formulaire permet de choisir un service et de préciser une préférence, sans envoyer de demande réelle.</p></div></section>
+      <section className={styles.pageIntro}><h1>Le restaurant.</h1><p>De la mise en place au dessert, une journée chez Aurora en cinq images.</p></section>
+      <Album />
+      <section className={styles.story}><div><h2>La salle<br />et la table.</h2></div><div className={styles.storyCopy}><p>À midi, les premières tables se dressent près des fenêtres. Le soir, le service commence à 19 h 30 et la salle se resserre autour des petites tables en bois.</p><p>Du mardi au samedi, pour une à six personnes. Accès de plain-pied par la cour du marché. Lieu et horaires fictifs.</p></div></section>
       <section className={styles.season}><div className={styles.imageFrame}><img src={photos.cooking} alt="Préparation de légumes frais dans une cuisine" loading="lazy" /></div><div className={styles.seasonCopy}><h2>Légumes, poisson<br />et volaille.</h2><p>Le menu associe courgettes et petits pois dans le risotto, céleri et poireaux avec le lieu jaune, pommes de terre confites avec la volaille. Les desserts se partagent entre fruits, chocolat et fromages.</p><Link className={styles.textLink} href={`${root}/carte`}>Voir le menu illustratif</Link></div></section>
     </>}
 
-    {section === "reservation" && <section className={styles.bookingPage}><div className={styles.bookingIntro}><h1>Réserver<br />une table.</h1><p>Essayez notre parcours de réservation. Aurora est un restaurant fictif : aucune table ne sera réellement réservée.</p><img src={photos.table} alt="Tables accueillantes dans une salle de restaurant" /><div className={styles.hours}><h2>Services proposés</h2><p>Du mardi au samedi<br />Déjeuner · 12 h — 14 h<br />Dîner · 19 h — 22 h</p><small>Horaires illustratifs du concept.</small></div></div><div className={styles.bookingForm}><Booking /></div></section>}
+    {section === "reservation" && <section className={styles.bookingPage}><div className={styles.bookingIntro}><h1>Réserver<br />une table.</h1><p>Utilisez des coordonnées fictives. Aurora est un restaurant fictif : aucune table ne sera réellement réservée.</p><img src={photos.table} alt="Tables accueillantes dans une salle de restaurant" /><div className={styles.hours}><h2>Services proposés</h2><p>Du mardi au samedi<br />Déjeuner · 12 h — 14 h<br />Dîner · 19 h — 22 h</p><small>Horaires illustratifs du concept.</small></div></div><div className={styles.bookingForm}><Booking /></div></section>}
 
-    <footer className={styles.footer}><Link href={root} className={styles.footerLogo}>aurora</Link><p>Restaurant de saison.<br />Un concept fictif de KORIX.</p><div><Link href={`${root}/carte`}>La carte</Link><Link href={`${root}/maison`}>La maison</Link><Link href={`${root}/reservation`}>Réservation simulée</Link></div><small>Photos d’illustration : Unsplash · Aucun établissement réel représenté.</small></footer>
+    <footer className={styles.footer}><Link href={root} className={styles.footerLogo}>aurora</Link><p>Restaurant de saison.<br />Un concept fictif de KORIX.</p><div><Link href={`${root}/carte`}>La carte</Link><Link href={`${root}/maison`}>La maison</Link><Link href={`${root}/reservation`}>Réservation simulée</Link></div><small>Images de démonstration · Unsplash et création assistée par IA · Aucun établissement réel représenté.</small></footer>
   </div>;
 }

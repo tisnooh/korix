@@ -1,0 +1,11 @@
+.panel{border:0;background:var(--paper);color:var(--ink);padding:clamp(20px,4vw,48px);width:min(510px,95vw);max-height:90svh;font:inherit;overscroll-behavior:contain}
+.panel::backdrop{background:#0b0a09b8}
+dialog.panel h2{letter-spacing:-.03em;margin:1em 0 .45em;font:inherit;font-size:1.75em;line-height:1.1}
+dialog.panel p{margin:1em 0}
+dialog.panel button,dialog.panel select{background:none;color:inherit;cursor:pointer;border:1px solid currentColor;padding:10px;font:inherit;min-height:44px;min-width:44px}
+dialog.panel select{width:100%;margin:12px 0;background:var(--paper)}
+dialog.panel .pay{display:block;width:100%;background:var(--ink);color:var(--paper);padding:15px;margin-bottom:12px}
+dialog.panel .close{display:block;margin-left:auto;border:0;text-decoration:underline}
+.line{display:grid;grid-template-columns:1fr auto;gap:14px;padding-block:20px;border-block-start:1px solid}
+.line button+button{margin-left:6px}
+dialog.panel button:hover{opacity:.79}

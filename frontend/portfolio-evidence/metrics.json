@@ -1,0 +1,62 @@
+{
+  "aurora": {
+    "kib": 1037,
+    "loadMs": 1805,
+    "errors": []
+  },
+  "dentala": {
+    "kib": 772,
+    "loadMs": 434,
+    "errors": []
+  },
+  "nocturne": {
+    "kib": 873,
+    "loadMs": 507,
+    "errors": []
+  },
+  "pistonelle": {
+    "kib": 258,
+    "loadMs": 575,
+    "errors": []
+  },
+  "tramevive": {
+    "kib": 1024,
+    "loadMs": 426,
+    "errors": []
+  },
+  "brumeor": {
+    "kib": 445,
+    "loadMs": 540,
+    "errors": []
+  },
+  "pliheure": {
+    "kib": 298,
+    "loadMs": 526,
+    "errors": []
+  },
+  "veltrek": {
+    "kib": 258,
+    "loadMs": 402,
+    "errors": []
+  },
+  "pierreligne": {
+    "kib": 1048,
+    "loadMs": 515,
+    "errors": []
+  },
+  "ansebrune": {
+    "kib": 1378,
+    "loadMs": 395,
+    "errors": []
+  },
+  "pierreligne/avant": {
+    "kib": 775,
+    "loadMs": 435,
+    "errors": []
+  },
+  "ansebrune/avant": {
+    "kib": 1670,
+    "loadMs": 667,
+    "errors": []
+  }
+}

@@ -1,3 +1,6 @@
+import Image from "next/image";
+import { projects } from "@/lib/projects";
+import { getProjectDemo } from "@/lib/demos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -5,13 +8,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getService, services } from "@/lib/services";
 
 type Props = { params: Promise<{ slug: string }> };
-
-const serviceExamples: Record<string, { href: string; label: string }> = {
-  "site-vitrine-sur-mesure": { href: "/demo/aurora", label: "Aurora · de la découverte du restaurant à sa carte" },
-  "site-e-commerce": { href: "/demo/nocturne/biens", label: "Nocturne · exemple de catalogue à filtrer" },
-  "landing-page": { href: "/demo/dentala", label: "Dentala · de la première visite à la prise de rendez-vous" },
-  "refonte-strategique": { href: "/realisations/beaute-aurora-luminance", label: "Aurora Luminance · les choix derrière la présentation des soins" },
-};
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -32,7 +28,7 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) notFound();
-  const example = serviceExamples[service.slug];
+  const examples = projects.filter(project => project.service === slug);
 
   return (
     <article className="content-page studio-page service-page">
@@ -66,12 +62,23 @@ export default async function ServicePage({ params }: Props) {
         </section>
       </div>
 
-      {example && (
-        <section className="container studio-service-example" aria-labelledby="service-example-title">
-          <h2 id="service-example-title">Un parcours à explorer</h2>
-          <Link className="studio-index-link" href={example.href}>{example.label} <ArrowUpRight aria-hidden="true" size={18} /></Link>
-        </section>
-      )}
+      <section className="container service-samples" aria-labelledby="service-example-title">
+        <h2 id="service-example-title">Projets fictifs à explorer</h2>
+        <div>
+          {examples.map(project => (
+            <article key={project.slug}>
+              <Link href={`/demo/${getProjectDemo(project.slug)!.site}`}>
+                <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 35vw" />
+                <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
+              </Link>
+              <p>{project.summary}</p>
+              <Link className="text-link" href={`/realisations/${project.slug}`}>
+                {project.service === "refonte-strategique" ? "Comparer avant et après" : "Voir le concept"}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="container case-cta content-cta">
         <div>
