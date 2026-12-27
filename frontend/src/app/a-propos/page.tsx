@@ -26,16 +26,12 @@ const principles = [
 export default function AboutPage() {
   return (
     <div className="content-page studio-page about-page">
-      <header className="container content-hero">
-        <p className="studio-label">À propos de KORIX</p>
-        <h1>Votre métier guide nos choix de design.</h1>
-        <p className="content-lead">
-          Avant la première maquette, nous cherchons à comprendre ce que vos clients viennent chercher et ce dont ils ont besoin pour prendre une décision.
-        </p>
-        <Link className="button button--primary" href="/contact">Nous parler de votre activité <ArrowRight aria-hidden="true" size={18} /></Link>
+      <header className="container studio-about-intro">
+        <h1>Votre métier guide le design.</h1>
+        <p className="content-lead">Avant la première maquette, nous cherchons à comprendre ce que vos clients veulent trouver et ce qui les aide à décider.</p>
       </header>
 
-      <section className="container content-section" aria-labelledby="principles-title">
+      <section className="container content-section studio-about-method" aria-labelledby="principles-title">
         <div className="content-section-heading">
           <h2 id="principles-title">Du premier échange à la livraison</h2>
         </div>
@@ -49,16 +45,16 @@ export default function AboutPage() {
         </ol>
       </section>
 
-      <section className="container about-commitment">
-        <div>
+      <section className="studio-about-band">
+        <div className="container about-commitment">
           <h2>Ce que vous pouvez attendre du projet</h2>
+          <ul className="bullet-list">
+            <li>Des contenus et des parcours pensés pour vos visiteurs.</li>
+            <li>Un affichage contrôlé sur ordinateur, tablette et mobile.</li>
+            <li>Des bases propres pour l’accessibilité, le référencement et la vitesse.</li>
+            <li>Des décisions de conception expliquées.</li>
+          </ul>
         </div>
-        <ul className="bullet-list">
-          <li>Des contenus et des parcours pensés pour vos visiteurs.</li>
-          <li>Un affichage contrôlé sur ordinateur, tablette et mobile.</li>
-          <li>Des bases propres pour l’accessibilité, le référencement et la vitesse.</li>
-          <li>Des décisions de conception expliquées.</li>
-        </ul>
       </section>
 
       <section className="container case-cta content-cta">

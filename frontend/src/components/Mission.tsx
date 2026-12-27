@@ -1,39 +1,14 @@
-import { SectionIntro } from "@/components/SectionIntro";
-
-const pillars = [
-  {
-    title: "Attirer",
-    text: "Une identité visuelle cohérente avec votre métier, reconnaissable dès les premières secondes.",
-  },
-  {
-    title: "Convaincre",
-    text: "Des contenus organisés autour des questions que vos prospects se posent avant de vous contacter.",
-  },
-  {
-    title: "Développer",
-    text: "Un site rapide, accessible et simple à faire évoluer lorsque votre activité avance.",
-  },
-] as const;
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 export function Mission() {
   return (
-    <section className="section section--border" id="mission" aria-labelledby="mission-title">
-      <div className="container split-section">
+    <section className="studio-mission" id="mission" aria-labelledby="mission-title">
+      <div className="container studio-mission-layout">
+        <h2 id="mission-title">À la livraison, le site est à vous.</h2>
         <div>
-          <SectionIntro
-            id="mission-title"
-            eyebrow="Notre mission"
-            title="Un site qui aide vos clients à vous choisir."
-            text="Nous travaillons le message, le parcours et la réalisation technique pour que votre offre soit comprise rapidement, sur ordinateur comme sur mobile."
-          />
-        </div>
-        <div className="mission-grid">
-          {pillars.map(({ title, text }) => (
-            <article className="mission-pillar" key={title}>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
+          <p>Vous savez ce qui sera réalisé avant de commencer. Vous voyez le site avant sa mise en ligne. Après validation, vous récupérez les accès et les éléments du site.</p>
+          <Link className="studio-index-link" href="/a-propos">Notre façon de travailler <ArrowUpRight aria-hidden="true" size={19} /></Link>
         </div>
       </div>
     </section>

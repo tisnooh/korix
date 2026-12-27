@@ -1,70 +1,30 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { SectionIntro } from "@/components/SectionIntro";
+import { ArrowUpRight } from "lucide-react";
 
 const steps = [
-  { number: "01", title: "Découverte", text: "Nous clarifions votre activité, vos clients et l’objectif principal du site." },
-  { number: "02", title: "Conception", text: "Nous préparons la structure, les contenus et la direction visuelle." },
-  { number: "03", title: "Développement", text: "Nous intégrons le site et contrôlons son affichage sur chaque écran." },
-  { number: "04", title: "Mise en ligne", text: "Après validation, le site est publié et tous les accès vous sont transmis." },
+  ["Cadrer", "Définir l’action que vos visiteurs doivent pouvoir accomplir et les contenus dont ils ont besoin."],
+  ["Composer", "Mettre en place les pages, les priorités de lecture et les repères visuels."],
+  ["Construire", "Relier les écrans et tester les parcours sur téléphone, tablette et ordinateur."],
+  ["Livrer", "Après votre validation, mettre le site en ligne et vous remettre les accès."],
 ] as const;
 
 export function Process() {
-  const stepsRef = useRef<HTMLOListElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const steps = stepsRef.current;
-    if (!steps || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setIsVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        setIsVisible(true);
-        observer.disconnect();
-      },
-      { threshold: 0.25 },
-    );
-
-    observer.observe(steps);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className="section section--border" id="processus" aria-labelledby="process-title">
-      <noscript>
-        <style>{`
-          #processus .process-steps .process-node,
-          #processus .process-steps h3,
-          #processus .process-steps p {
-            opacity: 1;
-            transform: none;
-          }
-        `}</style>
-      </noscript>
-      <div className="container process-layout">
-        <div>
-          <SectionIntro
-            id="process-title"
-            eyebrow="Notre processus"
-            title="De la première discussion à la mise en ligne."
-          />
-          <Link className="text-link process-link" href="/contact" data-track="cta_process">
-            Décrire votre projet <ArrowRight aria-hidden="true" size={18} />
+    <section className="studio-process" id="processus" aria-labelledby="process-title">
+      <div className="container studio-process-layout">
+        <div className="studio-process-example">
+          <h2 id="process-title">De l’idée au site.</h2>
+          <Link href="/demo/nocturne/biens" className="studio-process-figure">
+            <Image src="/assets/previews/nocturne-filtre-paris.jpg" alt="Nocturne affiche un seul bien après sélection de Paris dans le filtre Ville" width={544} height={510} sizes="(max-width: 640px) 90vw, 44vw" />
+            <span>Essayer les filtres de Nocturne <ArrowUpRight aria-hidden="true" size={19} /></span>
           </Link>
         </div>
-        <ol ref={stepsRef} className={`process-steps${isVisible ? " is-visible" : ""}`}>
-          {steps.map((step) => (
-            <li key={step.number}>
-              <div className="process-node">{step.number}</div>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
+        <ol className="studio-process-list">
+          {steps.map(([title, detail], index) => (
+            <li key={title}>
+              <span className="studio-step-number" aria-hidden="true">0{index + 1}</span>
+              <div><h3>{title}</h3><p>{detail}</p></div>
             </li>
           ))}
         </ol>

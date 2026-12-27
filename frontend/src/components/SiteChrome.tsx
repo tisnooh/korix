@@ -9,7 +9,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   const demo = usePathname().startsWith("/demo/");
   return <>
     {!demo && <Header />}
-    <main id="main-content">{children}</main>
+    <main id="main-content" className={demo ? undefined : "studio-main"}>{children}</main>
     {!demo && <><Footer /><ConsentManager /></>}
   </>;
 }

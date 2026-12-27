@@ -14,7 +14,7 @@ export default function LegalPage() {
     <article className="legal-page container">
       <p className="eyebrow"><span /> Informations</p>
       <h1>Mentions légales</h1>
-      <p className="legal-updated">Dernière mise à jour : 4 décembre 2026.</p>
+      <p className="legal-updated">Dernière mise à jour : 22 décembre 2026.</p>
 
       <section>
         <h2>Éditeur du site</h2>
@@ -38,8 +38,11 @@ export default function LegalPage() {
       <section>
         <h2>Propriété intellectuelle</h2>
         <p>
-          Les textes, interfaces, éléments graphiques, marques et concepts présentés sur ce site sont protégés par le droit de la propriété intellectuelle.
-          Toute reproduction ou adaptation sans autorisation écrite préalable est interdite.
+          Les créations originales de KORIX sont protégées par le droit de la propriété intellectuelle.
+          Toute reproduction ou adaptation de ces créations sans autorisation écrite préalable est interdite.
+        </p>
+        <p>
+          La planète animée utilise la carte <a href="https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/">Blue Marble</a> de Reto Stöckli et Robert Simmon, NASA Earth Observatory.
         </p>
       </section>
 

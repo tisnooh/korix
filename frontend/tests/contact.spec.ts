@@ -21,7 +21,7 @@ for (const failure of [
     await page.getByLabel("Type de projet").selectOption("Site vitrine");
     await page.getByLabel("Budget envisagé").selectOption("1 000 € – 2 000 €");
     await page.getByLabel("Délai souhaité").selectOption("Sous 1 à 2 mois");
-    await page.getByLabel("Votre projet").fill("Nous souhaitons présenter notre activité avec un site clair et recevoir davantage de demandes qualifiées.");
+    await page.getByRole("textbox", { name: /^Votre projet/ }).fill("Nous souhaitons présenter notre activité avec un site clair et recevoir davantage de demandes qualifiées.");
     await page.getByRole("checkbox").check();
     await page.waitForTimeout(3100);
     await page.getByRole("button", { name: "Envoyer ma demande" }).click();
@@ -51,7 +51,7 @@ test("une demande complète atteint le service d'envoi de test", async ({ page }
   await page.getByLabel("Type de projet").selectOption("Site vitrine");
   await page.getByLabel("Budget envisagé").selectOption("1 000 € – 2 000 €");
   await page.getByLabel("Délai souhaité").selectOption("Sous 1 à 2 mois");
-  await page.getByLabel("Votre projet").fill("Nous souhaitons présenter notre activité avec un site clair et recevoir davantage de demandes qualifiées.");
+  await page.getByRole("textbox", { name: /^Votre projet/ }).fill("Nous souhaitons présenter notre activité avec un site clair et recevoir davantage de demandes qualifiées.");
   await page.getByRole("checkbox").check();
   await page.waitForTimeout(3100);
   await page.getByRole("button", { name: "Envoyer ma demande" }).click();

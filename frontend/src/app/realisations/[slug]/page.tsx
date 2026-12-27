@@ -31,18 +31,19 @@ export default async function ProjectPage({ params }: Props) {
   const demo = getProjectDemo(project.slug);
 
   return (
-    <article className="case-page studio-page">
+    <article className="case-page studio-page studio-project-detail">
       <div className="container case-heading">
         <Link className="back-link" href="/realisations"><ArrowLeft aria-hidden="true" size={17} /> Toutes les réalisations</Link>
-        <p className="studio-label">{project.sector}</p>
-        <div className="case-title-row">
+        <div className="studio-case-title">
+          <p className="studio-project-meta"><span>{project.sector}</span><span>Concept fictif</span></p>
           <h1>{project.title}</h1>
-          <span className="studio-case-status">Concept fictif</span>
         </div>
-        <p className="case-lead">{project.summary}</p>
-        {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
-          Visiter le site de démonstration <ArrowRight aria-hidden="true" size={18} />
-        </Link>}
+        <div className="studio-case-deck">
+          <p className="case-lead">{project.summary}</p>
+          {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
+            Visiter la démo <ArrowRight aria-hidden="true" size={18} />
+          </Link>}
+        </div>
       </div>
 
       <figure className="container studio-case-figure">

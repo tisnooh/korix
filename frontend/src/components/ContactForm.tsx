@@ -148,7 +148,7 @@ export function ContactForm() {
     errors[field] ? <span className="field-error" id={`${field}-error`}>{errors[field]}</span> : null;
 
   return (
-    <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate data-testid="contact-form" aria-busy={status === "sending"}>
+    <form ref={formRef} className="contact-form" method="post" onSubmit={onSubmit} noValidate data-testid="contact-form" aria-busy={status === "sending"}>
       <div className="form-grid">
         <label>
           <span>Nom</span>

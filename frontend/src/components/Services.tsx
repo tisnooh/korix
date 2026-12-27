@@ -1,30 +1,22 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { SectionIntro } from "@/components/SectionIntro";
+import { ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/services";
 
 export function Services() {
   return (
-    <section className="section section--border" id="services" aria-labelledby="services-title">
-      <div className="container">
-        <div className="section-heading-row">
-          <SectionIntro
-            id="services-title"
-            eyebrow="Nos expertises"
-            title="Le bon site pour votre objectif."
-            text="Nous définissons le format et les fonctionnalités utiles selon votre activité, vos contenus et la façon dont vos clients vous trouvent."
-          />
-          <Link className="text-link" href="/services" data-track="cta_services">
-            Découvrir tous les services <ArrowRight aria-hidden="true" size={18} />
-          </Link>
+    <section className="studio-services" id="services" aria-labelledby="services-title">
+      <div className="container studio-services-layout">
+        <div>
+          <h2 id="services-title">Quel site vous faut-il&nbsp;?</h2>
+          <p>Un projet commence par ce que vos visiteurs doivent pouvoir faire. Nous concevons le site autour de cet usage.</p>
+          <Link className="studio-index-link" href="/services">Toutes les prestations <ArrowUpRight aria-hidden="true" size={18} /></Link>
         </div>
         <div className="services-list">
-          {services.map((service, index) => (
-            <Link className="service-row" href={`/services/${service.slug}`} key={service.slug}>
-              <span className="service-number">{String(index + 1).padStart(2, "0")}</span>
+          {services.map((service) => (
+            <Link className="service-row" key={service.slug} href={`/services/${service.slug}`}>
               <h3>{service.title}</h3>
               <p>{service.summary}</p>
-              <ArrowRight className="service-arrow" aria-hidden="true" size={19} />
+              <ArrowUpRight aria-hidden="true" size={22} />
             </Link>
           ))}
         </div>
