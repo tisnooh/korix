@@ -71,15 +71,21 @@ export default function Sport(){
             {angles.map((angle,index)=><button type="button" key={angle} onClick={()=>setView(index)} aria-pressed={index===view}>{angle}</button>)}
           </div>
         </div>
-        <figcaption className={s.caption} aria-live="polite">
-          <strong>{currentView.title}</strong>
-          <span>{currentView.copy}</span>
+        <figcaption className={s.caption}>
+          <div className={s.viewDescription} aria-live="polite">
+            <strong>{currentView.title}</strong>
+            <span>{currentView.copy}</span>
+          </div>
           <span className={s.swipeTip}>Balayez l’image pour passer à la vue suivante.</span>
+          <div className={s.tones} role="group" aria-label="Coloris de la V01">
+            {paints.map(([name, paint], index) => <button type="button" key={name} onClick={() => { setTone(index); confirm(false); }} aria-pressed={tone === index}>
+              <i style={{ backgroundColor: paint }} />{name}
+            </button>)}
+          </div>
         </figcaption>
       </figure>
       <div className={s.order} id="serie">
-        <h2>V01 / {color}</h2><p>Padel · Raquette et dragonne</p>
-        <div className={s.tones}>{paints.map(([name,paint],i)=><button key={name} onClick={()=>{setTone(i);confirm(false);}} aria-pressed={tone===i}><i style={{backgroundColor:paint}}/>{name}</button>)}</div>
+        <h2>V01 / {color}</h2><p>Raquette et dragonne</p>
         {confirmed ? <div role="status"><h3>Précommande simulée</h3><p>{amount} × V01 {color} · {Number(amount)*165} € fictifs. Aucun débit, aucun envoi.</p><button className={s.action} onClick={()=>confirm(false)}>Recommencer</button></div> :
           <SimulationForm onSubmit={e=>{e.preventDefault();confirm(true);}}>
             <label>Quantité<select value={amount} onChange={e=>setAmount(e.target.value)}>{[1,2,3,4].map(n=><option key={n}>{n}</option>)}</select></label>

@@ -27,13 +27,13 @@ export function useBasket() {
     <p>Aucune expédition et aucun paiement réel.</p>
     {stage === "done" ? <p role="status">Simulation terminée. Aucun achat enregistré.</p> : lines.length === 0 ? <p>Votre panier est vide.</p> : <>
       {lines.map(item => <div key={item.label} className={s.line}>
-        <strong>{item.label}</strong><span>{item.qty} × {item.price} €</span>
-        {stage === "cart" && <div>
+        <strong>{item.label}</strong><span className={s.lineAmount}>{item.qty} × {item.price} €</span>
+        {stage === "cart" && <div className={s.lineActions}>
           <button onClick={() => change(item.label, -1)} aria-label={"Retirer une unité de "+item.label}>−</button>
           <button onClick={() => change(item.label, 1)} aria-label={"Ajouter une unité de "+item.label}>+</button>
         </div>}
       </div>)}
-      <p aria-live="polite">Total · {total} €</p>
+      <p className={s.total} aria-live="polite">Total · {total} €</p>
       {stage === "cart" ? <button className={s.pay} onClick={() => setStage("order")}>Passer commande</button> : <>
         <label>Livraison fictive<select><option>Point relais · offert</option><option>À domicile · offert</option></select></label>
         <button className={s.pay} onClick={() => {setStage("done"); setLines([]);}}>Confirmer la simulation</button>

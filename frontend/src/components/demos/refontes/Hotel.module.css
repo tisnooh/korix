@@ -1,7 +1,7 @@
 .site{--wine:#743727;--sand:#fbf4e7;background:var(--sand);color:#54281d;font:500 17px/1.65 "Manrope Variable",Arial,sans-serif}
 .wrap nav,.wrap footer,.album>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .wrap button{cursor:pointer}
-.site header{position:relative;min-height:calc(100svh - 44px);display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;color:#fff9ee;padding:26px 5vw 40px;text-align:center}
+.site .wrap > header{position:relative;min-height:calc(100svh - 44px);display:grid;grid-template-rows:auto 1fr auto;isolation:isolate;color:#fff9ee;padding:26px 5vw 40px;text-align:center}
 .beach,.beach:after,.beach img{position:absolute;inset:0;width:100%;height:100%}
 .beach{z-index:-1;overflow:hidden}
 .beach img{object-fit:cover;animation:tide 4s ease-out both}
@@ -73,7 +73,7 @@
  .site nav a:last-child{padding:8px 14px}
 }
 @media(max-width:510px){
- .site header{padding:20px 4vw}
+ .site .wrap > header{padding:20px 4vw}
  .site nav{font-size:13px;gap:6px}
  .site nav a:last-child{padding:8px 9px}
  .site .mast p{letter-spacing:.045em}
@@ -104,3 +104,58 @@
 .site .stay { width:min(600px,100%); background:#efe1ca; padding:20px; margin:32px auto 0; }
 .stay button { margin:6px; }
 @media(max-width:850px) { .practical { grid-template-columns:1fr; padding-inline:6vw; gap:0; } }
+
+.site .roomHeading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px 32px; border-bottom:1px solid #aa8878; margin-bottom:30px; }
+.site .roomHeading h2 { margin:0 0 16px; }
+.site .rooms .compareRooms { margin:0 0 10px; min-height:44px; max-width:32ch; color:#633125; }
+.site .rooms .roomBook,.arrivalActions > a:first-child { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 22px; background:#743727; border:1px solid #743727; color:#fff9ee; font-weight:700; }
+.site .rooms .roomBook:hover { background:#452318; color:#fff9ee; }
+.arrivalActions { justify-self:center; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 22px; }
+.arrivalActions > a:first-child { background:#fff6e5; border-color:#fff6e5; color:#51291f; }
+.arrivalActions .discover { min-height:44px; font-size:14px; }
+.booking input[type="date"] { display:block; width:100%; font-size:16px; }
+@media(max-width:510px) {
+  .site .wrap > header { min-height:calc(100svh - 44px); padding:12px 5vw 22px; }
+  .site nav { gap:4px 10px; }
+  .site nav a { min-height:44px; justify-content:center; }
+  .site .mast { padding-block:28px; }
+  .site .mast img { width:64px; height:64px; }
+  .site h1 { margin:22px auto 24px; }
+  .beach img { object-position:53% center; }
+  .arrivalActions { display:grid; gap:4px; }
+  .site .roomHeading { display:block; margin-bottom:20px; }
+  .site .roomHeading h2 { margin-bottom:8px; }
+  .site .rooms .roomBook { width:100%; }
+  .site .rooms article:nth-child(2) { border-top:1px solid #aa8878; margin-top:12px; padding-top:24px; }
+  .site .rooms .roomFacts { gap:10px; }
+  .site .booking .rate { max-width:30ch; margin-inline:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .beach img,.album img { animation:none; }
+}
+.site .booking .bookingContent {
+  display:grid;
+  grid-template-columns:minmax(0,4fr) minmax(0,5fr);
+  gap:clamp(22px,6vw,104px);
+  max-width:1100px;
+  margin:36px auto 0;
+  align-items:start;
+  text-align:left;
+}
+.stayRoom { margin:0; background:#ece0ca; }
+.stayRoom img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; animation:roomLight .45s ease-out; }
+@keyframes roomLight { from { opacity:.5; } }
+.stayRoom figcaption { display:grid; gap:4px; padding:16px 20px 20px; font-size:15px; }
+.stayRoom strong { font:400 clamp(29px,3vw,49px)/1.07 "Korix Cormorant",Georgia,serif; }
+.site .bookingActions form:not([hidden]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:0; gap:16px; }
+.site .bookingActions form :is(button,[role=alert]) { grid-column:1/-1; }
+.site .bookingActions input,.site .bookingActions select { width:100%; }
+.site .bookingActions .stay { margin:0; }
+@media(max-width:720px) {
+  .site .booking .bookingContent { grid-template-columns:minmax(0,1fr); margin-top:22px; }
+  .stayRoom { display:grid; grid-template-columns:35% minmax(0,1fr); align-items:stretch; }
+  .stayRoom img { aspect-ratio:auto; height:100%; }
+  .stayRoom figcaption { padding:12px; font-size:13px; }
+  .stayRoom strong { font-size:clamp(24px,6vw,36px); }
+}
+@media(prefers-reduced-motion:reduce) { .stayRoom img { animation:none; } }

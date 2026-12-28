@@ -5,7 +5,7 @@ export default function Compare({ site, before }: { site: string; before: boolea
   const path = "/demo/" + site;
   return <aside className={styles.bar} aria-label="Comparer les versions">
     <Link href={"/realisations/" + site}>← KORIX · Concept fictif</Link>
-    <div>
+    <div role="group" aria-label="Version du site">
       <Link aria-current={before ? "page" : undefined} href={path + "/avant"}>Avant</Link>
       <Link aria-current={!before ? "page" : undefined} href={path}>Après</Link>
     </div>

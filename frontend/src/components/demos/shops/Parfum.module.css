@@ -67,3 +67,31 @@
 @media (prefers-reduced-motion:reduce){
   .range a:hover svg { transform:none; }
 }
+
+.maison nav :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+.maison :is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.discovery{grid-template-areas:"intro pick" "action pick";grid-template-rows:auto 1fr;row-gap:0;align-items:start}
+.boxIntro{grid-area:intro}
+.discovery fieldset{grid-area:pick}
+.boxFooter{grid-area:action}
+.boxFooter p{font-weight:700}
+.maison .boxOrder{width:100%;max-width:24rem}
+@media(max-width:760px){
+  .maison nav{padding:4px 4%;gap:8px}
+  .stage{padding:16px 5% 25px}
+  .stage h1{font-size:clamp(44px,13.3vw,75px);margin:14px 0 0}
+  .still{width:min(71vw,37svh)}
+  .arrows{margin:-4px auto 16px;max-width:270px;justify-content:space-between}
+  .arrows button{width:48px}
+  .words p{font-size:23px;margin-bottom:12px}
+  .range strong{font-size:clamp(25px,7vw,35px)}
+  .maison .accord .formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .maison .formats button{min-height:53px;margin:0;min-width:0;padding:6px 4px}
+  .formats button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .formats button[aria-pressed=true] small{color:inherit}
+  .discovery{grid-template-areas:"intro" "pick" "action";grid-template-rows:auto;padding:34px 5%}
+  .discovery h2{font-size:clamp(39px,12vw,62px)}
+  .boxFooter{border-top:1px solid #9a7a5e;padding-top:10px}
+  .boxFooter p{margin:10px 0}
+  .maison .boxOrder{max-width:none;min-height:52px}
+}

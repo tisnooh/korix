@@ -50,9 +50,9 @@ export default function Mode() {
     </nav>
     <div className={m.cover}>
       <Image src={pic(4)} alt="Ensemble jaune sur un terrain de basket" width={1400} height={1800} unoptimized priority />
-      <div>
+      <div className={m.coverCopy}>
         <Link className={m.back} href={"/realisations/"+getDemo("tramevive")?.project}>Concept fictif KORIX · Retour au projet ↗</Link>
-        <h1>Dehors<br/>tout<br/>l’été.</h1>
+        <h1>Dehors<br className={m.coverBreak}/> tout l’été.</h1>
         <a href="#collection">Voir les silhouettes <span aria-hidden>↓</span></a>
       </div>
       <Image src={pic(3)} alt="Robe fleurie au vent sur la côte" width={900} height={1300} unoptimized priority />
@@ -67,15 +67,18 @@ export default function Mode() {
         </a>)}</div>
     </section>
     <section id="essayage" className={m.detail}>
-      <Image unoptimized src={pic(image)} key={image} alt={look.title+" · "+tone} width={900} height={1200}/>
-      <div><h2>{look.title}</h2><p>{look.text}</p>
+      <figure className={m.lookPhoto}>
+        <div><Image unoptimized src={pic(image)} key={image} alt={look.title+" · "+tone} width={900} height={1200}/></div>
+        <figcaption><span>{look.line} / {tone}</span><span>{version + 1} sur {look.options.length}</span></figcaption>
+      </figure>
+      <div className={m.fittingCopy}><h2>{look.title}</h2><p>{look.text}</p>
         <fieldset><legend>Coloris et coupe</legend>{look.options.map(([name],i)=><button key={name} onClick={()=>select(i)} aria-pressed={i===version}>{name}</button>)}</fieldset>
-        <fieldset><legend>Taille</legend>{sizes.map(v=><button key={v} onClick={()=>setSize(v)} aria-pressed={v===size}>{v}</button>)}</fieldset>
+        <fieldset className={m.sizeRow}><legend>Taille</legend>{sizes.map(v=><button key={v} onClick={()=>setSize(v)} aria-pressed={v===size}>{v}</button>)}</fieldset>
         <details className={m.fitting}>
           <summary>Guide des tailles</summary>
           <table>
             <caption>Tour de poitrine en cm</caption>
-            <tbody>{sizes.map((label,i)=><tr key={label}><th scope="row">{label}</th><td>{78+i*5} à {82+i*5} cm</td></tr>)}</tbody>
+            <tbody>{sizes.map((label,i)=><tr key={label} data-match={label===measuredSize}><th scope="row">{label}</th><td>{78+i*5} à {82+i*5} cm</td></tr>)}</tbody>
           </table>
           <label>Votre tour de poitrine en cm
             <input type="number" inputMode="decimal" value={chest} onChange={event=>setChest(event.target.value)} />

@@ -73,3 +73,45 @@
 @media (max-width: 670px) {
   .composer { grid-template-columns: minmax(0, 1fr); }
 }
+
+.site .servingHours { margin-top: 12px; }
+.estimate .estimateEmpty { border-top: 1px solid #e8cdb77d; padding-top: 12px; line-height: 1.5; }
+.pageIntro .textLink { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; margin-top: 12px; }
+
+@media (max-width: 600px) {
+  .site .header nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .site .hero { display: grid; min-height: auto; background: #48272d; }
+  .hero > img { position: static; height: auto; aspect-ratio: 11 / 8; object-position: 70% 54%; }
+  .hero::before { display: none; }
+  .site .heroContent { padding: 14px 6% 30px; border-top: 1px solid #d5a99a; }
+  .site .services { justify-content: flex-start; gap: 25px; }
+  .site .services button { font-size: 19px; }
+  .site .heroContent h1 { margin: 15px 0 10px !important; font-size: clamp(44px, 13vw, 68px); }
+  .site .heroContent .servingHours { color: #f0d7c6; font-size: 14px; }
+  .heroContent .lightButton { margin-top: 18px; }
+  .site .pageIntro { padding-bottom: 27px; }
+  .site .pageIntro h1 { font-size: clamp(48px, 13vw, 66px); }
+  .menuPhoto { display: block; }
+  .menuPhoto img:first-child { aspect-ratio: 5 / 3; height: auto; }
+  .menuPhoto img:last-child { display: none; }
+  .composer { margin-block: 36px; gap: 20px; padding: 22px 18px; }
+  .composer .choices a { justify-self: stretch; justify-content: center; }
+}
+
+.composer { row-gap: 22px; grid-template-areas: "intro choices" "slip choices"; align-content: start; }
+.composerIntro { grid-area: intro; }
+.composer .choices { grid-area: choices; }
+.orderSlip { grid-area: slip; align-self: start; background: var(--paper); color: var(--ink); padding: 18px; border-top: 4px double var(--wine); }
+.orderSlip .slipHeading, .orderSlip li { display: flex; justify-content: space-between; gap: 12px; }
+.orderSlip .slipHeading { font-family: 'Korix Fraunces', Georgia, serif; font-size: 19px; line-height: 1.25; max-width: none; }
+.slipHeading span { font: 14px/1.5 Arial, sans-serif; color: var(--wine); }
+.orderSlip ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.orderSlip li { font-size: 14px; padding-block: 4px; }
+.orderSlip li strong { flex-shrink: 0; }
+.orderSlip .estimate { margin: 12px 0 15px; padding-top: 12px; border-top: 1px dashed #9e8179; font-size: clamp(32px, 5vw, 58px); }
+.orderSlip .estimateEmpty { border: 0; padding: 0; }
+.orderSlip .slipNote { font-size: 13px; margin-top: 10px; }
+@media (max-width: 670px) {
+  .composer { grid-template-areas: "intro" "choices" "slip"; }
+  .orderSlip a { width: 100%; justify-content: center; }
+}

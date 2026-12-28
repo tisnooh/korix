@@ -108,3 +108,11 @@ Les dix fiches KORIX proposent un lien vers la partie à essayer dans chaque dé
 | Veltrek | Balayage sur écran tactile, commandes explicites par vue, légendes et fiche de dimensions. |
 
 Les parcours de démonstration utilisent des données fictives. Les premières notes artistiques ci-dessus portent sur le lot initial et ne mesurent pas cette itération.
+
+## Finition mobile
+
+- Aurora ouvre sur l’assiette et imprime le détail du couvert dans l’estimation. Dentala relie le texte et l’illustration de chaque étape. Nocturne relie les cadrages aux fiches de biens.
+- Pistonelle transforme son catalogue en registre lisible au pouce. Trame Vive recadre ses photos et met en scène le changement de coloris. Brume d’Or rapproche les commandes et garde la composition du coffret avant l’ajout au panier.
+- Pliheure présente les travaux en lignes sur téléphone et anime leur changement de place. Veltrek regroupe le choix du cadrage et du coloris avec le visuel.
+- Pierre Ligne synchronise la photo, la surface et les données de chantier. Anse Brune garde la photo, la capacité et le tarif de la chambre à côté du formulaire.
+- Les saisies à 16 px sur petit écran limitent les changements de zoom au focus. Les vues des démos et des parcours sont contrôlées dans un navigateur. Les captures de présentation sont versionnées selon leur contenu.

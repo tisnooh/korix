@@ -117,9 +117,14 @@ test("Nocturne : filtres combinés, état vide, réinitialisation et détails", 
   await page.goto("/demo/nocturne/biens");
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("status")).toContainText("5 biens");
+  await expect(page.getByRole("button", { name: "Réinitialiser les filtres" })).toHaveCount(0);
   await page.getByLabel("Ville").selectOption("Paris");
   await expect(page.getByRole("status")).toContainText("1 bien");
   await expect(page.getByRole("heading", { name: "L’appartement atelier", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Réinitialiser les filtres" }).click();
+  await expect(page.getByRole("status")).toBeFocused();
+  await expect(page.getByRole("status")).toContainText("5 biens");
+  await page.getByLabel("Ville").selectOption("Paris");
   await page.getByLabel("Type de bien").selectOption("Maison");
   await expect(page.getByRole("heading", { name: "Aucun bien dans cette sélection." })).toBeVisible();
   await page.getByRole("button", { name: "Voir tous les biens" }).click();
@@ -151,9 +156,12 @@ test("Aurora Luminance : les catégories filtrent réellement les soins", async 
 
 test("Aurora additionne les plats et reprend le service choisi", async ({ page }) => {
   await page.goto("/demo/aurora/carte");
+  await expect(page.getByRole("status")).toContainText("Choisissez un plat pour voir le prix.");
   await page.getByRole("combobox", { name: "Entrées", exact: true }).selectOption("Tomates anciennes");
   await page.getByRole("combobox", { name: "Plats", exact: true }).selectOption("Lieu jaune rôti");
   await expect(page.getByRole("status")).toContainText("46 €");
+  await expect(page.getByRole("complementary", { name: "Bon de table" })).toContainText("Tomates anciennes");
+  await expect(page.getByRole("complementary", { name: "Bon de table" })).toContainText("Lieu jaune rôti");
   await page.getByRole("combobox", { name: "Entrées", exact: true }).selectOption("");
   await expect(page.getByRole("status")).toContainText("32 €");
   await page.getByRole("combobox", { name: "Service à réserver", exact: true }).selectOption("soir");
@@ -166,6 +174,17 @@ test("Dentala présente les étapes de la première visite et reprend son motif"
   await page.getByRole("button", { name: "2. L’entretien en salle" }).click();
   await expect(page.getByRole("button", { name: "2. L’entretien en salle" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator("#dentala-visit-stage")).toContainText("Vous exposez le motif");
+  await page.getByRole("button", { name: /Continuer · Les prochaines étapes/ }).click();
+  await expect(page.getByRole("button", { name: "3. Les prochaines étapes" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("link", { name: "Simuler une première visite" }).click();
   await expect(page.getByLabel("Objet de la demande")).toHaveValue("Première visite");
+});
+
+test("Nocturne relie un cadrage à sa fiche", async ({ page }) => {
+  await page.goto("/demo/nocturne");
+  await page.getByRole("button", { name: "Cadrage suivant" }).click();
+  await expect(page.getByText("Lumière traversante", { exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /Voir L’appartement atelier/i }).click();
+  await expect(page).toHaveURL(/biens#n02$/);
+  await expect(page.locator("article:target")).toContainText("L’appartement atelier");
 });

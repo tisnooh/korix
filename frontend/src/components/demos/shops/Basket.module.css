@@ -9,3 +9,18 @@ dialog.panel .close{display:block;margin-left:auto;border:0;text-decoration:unde
 .line{display:grid;grid-template-columns:1fr auto;gap:14px;padding-block:20px;border-block-start:1px solid}
 .line button+button{margin-left:6px}
 dialog.panel button:hover{opacity:.79}
+
+.line{grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px 12px}
+.line strong{overflow-wrap:anywhere}
+.lineAmount{text-align:right;font-variant-numeric:tabular-nums}
+.lineActions{grid-column:2;display:flex;justify-content:flex-end}
+.total{display:flex;justify-content:flex-end;border-top:1px solid;padding-block-start:18px;font-weight:700;font-size:1.15em}
+dialog.panel :is(button,select):focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){
+  .panel{box-sizing:border-box;max-width:calc(100vw - 20px);padding:16px}
+  .line{grid-template-columns:minmax(0,1fr) auto}
+  .line strong{grid-column:1/-1}
+  .lineAmount{align-self:center;text-align:left}
+  .lineActions{grid-row:2}
+  .panel select{font-size:16px}
+}

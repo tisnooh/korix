@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import Link from "next/link";
 import s from "./Software.module.css";
 
@@ -22,19 +22,32 @@ function Planner() {
   const [current, select] = useState(1);
   const jobs = useRef<HTMLDivElement>(null);
   const positionControl = useRef<HTMLSelectElement>(null);
+  const previousPositions = useRef(new Map<string, DOMRect>());
   function reorder(next: number[]) {
-    const row = jobs.current;
-    if (row && next.length === queue.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      for (const [index, node] of Array.from(row.children).entries()) {
-        const shift = index - next.indexOf(queue[index]);
-        node.getAnimations().forEach(animation => animation.cancel());
-        if (!shift) continue;
-        node.animate([{transform: `translateX(${shift * 100}%)`}, {transform: "translateX(0)"}],
-          {duration: 320, easing: "cubic-bezier(.2,.75,.22,1)"});
+    previousPositions.current.clear();
+    if (jobs.current && next.length === queue.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (const tile of Array.from(jobs.current.children)) {
+        const id = tile.getAttribute("data-job");
+        if (id !== null) previousPositions.current.set(id, tile.getBoundingClientRect());
       }
     }
     setQueue(next);
   }
+  useLayoutEffect(() => {
+    if (!jobs.current || !previousPositions.current.size) return;
+    for (const tile of Array.from(jobs.current.children)) {
+      const previous = previousPositions.current.get(tile.getAttribute("data-job") ?? "");
+      if (!previous) continue;
+      tile.getAnimations().forEach(animation => animation.cancel());
+      const current = tile.getBoundingClientRect();
+      const dx = previous.left - current.left;
+      const dy = previous.top - current.top;
+      if (dx || dy) tile.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
+        duration: 280, easing: "cubic-bezier(.2,.75,.22,1)",
+      });
+    }
+    previousPositions.current.clear();
+  }, [queue]);
   const job = work[current];
   const position = queue.indexOf(current);
   const end = start(queue, position + 1);
@@ -60,7 +73,7 @@ function Planner() {
     <div className={s.rail}><strong>Presse R2</strong><span>Mar. 12 mai</span><button onClick={reset}>Réinitialiser</button></div>
     <p className={s.hint} id="instruction">Sélectionnez un imprimé pour changer son ordre de passage.</p>
     <div ref={jobs} className={s.jobs} data-count={queue.length} role="group" aria-describedby="instruction" aria-label="File des tirages">
-      {queue.map((id,i) => <button key={id} type="button" onClick={()=>select(id)} aria-pressed={id===current}>
+      {queue.map((id,i) => <button key={id} data-job={id} type="button" onClick={()=>select(id)} aria-pressed={id===current}>
         <span>{hour(start(queue, i))}</span>
         <span aria-hidden="true" className={s.sheet} data-print={id}>
           {id===0 && <><b>JAZZ</b><i>♪</i></>}
@@ -68,7 +81,7 @@ function Planner() {
           {id===2 && <><b>Ciné<br/>club.</b><i>◉</i></>}
           {id===rushId && <><b>Marché<br/>des fleurs</b><i>✿</i></>}
         </span>
-        <strong>{work[id].title}</strong>
+        <strong>{work[id].title}<small>{work[id].time} min</small></strong>
       </button>)}
     </div>
     <div className={s.ticket} aria-live="polite" aria-atomic="true">
@@ -111,7 +124,7 @@ export default function Software() {
     <div className={s.hero}>
       <div>
         <h1>Tout l’atelier <br/>à la même <br/>heure.</h1>
-        <p>Un tirage urgent ? Sur le planning partagé de votre imprimerie, déplacez un travail et les horaires suivants se recalent.</p>
+        <p>L’atelier ouvre à 8h30. Un nouveau tirage bouscule la matinée. Déplacez-le dans la file et voyez quels retraits changent.</p>
         <a className={s.cta} href="#planning">Essayer Pliheure <span aria-hidden="true">↘</span></a>
       </div>
       <Planner/>

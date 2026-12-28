@@ -33,15 +33,16 @@
 .angles button{min-height:44px;padding:0 15px}
 .angles button[aria-pressed=true]{background:white;color:#111}
 .caption{min-height:108px;padding:18px 6%;display:grid;align-content:center;gap:2px}
+.viewDescription{display:grid;gap:4px}
 .caption strong{font-size:20px}
 .caption span{max-width:52ch}
 .swipeTip{display:none;font-size:13px;color:#dcdfd9}
 .order{padding:6vw 4vw;align-self:center}
 .order h2{font-size:clamp(41px,5vw,95px)}
-.tones{display:flex;gap:18px;margin-block:30px}
-.tones button{display:grid;justify-items:center;gap:6px;border-bottom:2px solid transparent;padding:8px}
-.tones i{display:block;width:32px;height:32px;border-radius:50%}
-.tones button[aria-pressed=true]{border-color:#141819}
+.tones{display:flex;flex-wrap:wrap;gap:10px;margin-block:10px 0}
+.tones button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid #c9c8bf76;padding:8px 12px;color:#fff}
+.tones i{display:block;width:16px;height:16px;border-radius:50%}
+.tones button[aria-pressed=true]{background:#f2f0e9;border-color:#f2f0e9;color:#141819}
 .order label{display:flex;justify-content:space-between;align-items:center;border-top:1px solid}
 .order select{padding:14px 20px}
 .order .action{background:#141819;color:white;width:100%;padding:18px 6px;font-weight:700}
@@ -80,7 +81,18 @@
 .storyText{margin-left:45%}
 .storyText h2{font-size:clamp(34px,8vw,46px)}
 .stick{width:60%;margin-left:-17%}
-.stage{height:clamp(335px,112vw,520px)}
+.stage{height:clamp(285px,84vw,480px)}
+.angles{bottom:12px;width:min(92%,350px);justify-content:stretch;box-sizing:border-box}
+.angles button{flex:1;padding-inline:5px}
+.story{display:grid;grid-template-columns:1fr}
+.story .stick{position:relative;grid-row:1;width:100%;height:clamp(280px,86vw,410px);margin:0}
+.story .orbit{animation:none;transform:rotate(-25deg) scale(1.05)}
+.story .storyText{grid-row:2;margin:0;padding:24px 6% 40px;display:grid;grid-template-columns:1fr;gap:26px}
+.storyText>div{display:block;min-height:0}
+.storyText h2{margin-bottom:10px}
+.story strong{display:block;padding-top:8px}
+.storyText p{margin-block:0 12px}
+.order p{margin-block:12px 24px}
 .caption{min-height:128px}
 }
 @media(prefers-reduced-motion:reduce){.fly,.zoom,.stage{animation:none;transition:none}}

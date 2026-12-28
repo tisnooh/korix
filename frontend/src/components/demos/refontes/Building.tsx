@@ -83,7 +83,10 @@ export default function Building({ before }: { before: boolean }) {
             <path d="M2 142H416M238 142V64L317 12L395 64V142M230 65L317 7L403 65M235 64H399M317 7V0M277 32V11H292V21M297 84H338V132H297ZM317 84V132M297 102H338M25 142V69H259V142M22 75H261M61 142V86H217V142M113 86V142M165 86V142M33 76V142M41 76V142M49 76V142M226 76V142M234 76V142M242 76V142M250 76V142M14 68V143M8 70H20M8 140H20"/>
           </svg>
         </div>
-        <div className={s.hero}><img src={photo(work[0][2])} alt={work[0][3]} fetchPriority="high"/></div>
+        <figure className={s.hero}>
+          <img src={photo(work[0][2])} alt={work[0][3]} fetchPriority="high"/>
+          <figcaption><span>{towns[0]} · {briefs[0].area} m²</span><strong>{briefs[0].title}</strong></figcaption>
+        </figure>
       </section>}
       <section id="metiers" className={s.trades}>
         <h2>Nos métiers</h2>
@@ -92,11 +95,18 @@ export default function Building({ before }: { before: boolean }) {
       </section>
       <section className={s.gallery} id="chantiers" aria-label="Galerie des chantiers">
         {anchors.map(anchor => <span className={s.galleryAnchor} id={anchor} key={anchor} aria-hidden="true" />)}
-        <img key={id} src={photo(id)} alt={alt} loading="lazy" />
+        {before ? <img key={id} src={photo(id)} alt={alt} loading="lazy" /> :
+          <figure className={s.projectPlate}>
+            <img key={id} src={photo(id)} alt={alt} loading="lazy" />
+            <figcaption className={s.projectStamp}>
+              <span>{towns[index]} / {title}</span>
+              <p><strong>{brief.area}</strong><span>m² <br />Surface du chantier</span></p>
+            </figcaption>
+          </figure>}
         <div><h2>Chantiers</h2><small>Projets fictifs · Photos d’illustration</small>
           <div aria-live="polite">
             <h3>{brief.title}</h3>
-            <p>{towns[index]} · {title} · {brief.area} m²</p>
+            {before && <p>{towns[index]} · {title} · {brief.area} m²</p>}
             <p>{description}</p>
             <dl className={s.projectFacts}>
               <dt>Contrainte</dt><dd>{brief.constraint}</dd>
@@ -109,8 +119,9 @@ export default function Building({ before }: { before: boolean }) {
             <button aria-label="Chantier suivant" onClick={() => select((index + 1) % work.length)}>→</button>
           </div>
           <div className={s.caseLinks}>
-            {before ? <a href="#devis">Accéder au formulaire de devis</a> : <a href="#devis" onClick={() => { select(index, "#devis"); setQuote({ project: index, key: quote.key + 1 }); }}>Préparer un devis pour ces travaux</a>}
-            <a href={`/demo/pierreligne${before ? "" : "/avant"}#${anchors[index]}`}>{before ? "Voir le chantier sur le site refondu" : "Comparer ce chantier avant refonte"}</a>
+            {before ? <a href="#devis">Accéder au formulaire de devis</a> : <a className={s.quoteLink} href="#devis" onClick={() => { select(index, "#devis"); setQuote({ project: index, key: quote.key + 1 }); }}>Préparer un devis pour ces travaux</a>}
+            <a className={s.versionLink} href={`/demo/pierreligne${before ? "" : "/avant"}#${anchors[index]}`}>{before ? "Voir le chantier sur le site refondu" : "Comparer ce chantier avant refonte"}</a>
+            {!before && <p>Le devis reprend le métier, la commune et la surface du chantier sélectionné.</p>}
           </div>
         </div>
       </section>

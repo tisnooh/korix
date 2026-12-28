@@ -26,7 +26,7 @@ function Photo({ index, priority = false }: { index: number; priority?: boolean 
 
 type Stay = { dates: string; nights: number; guests: number; room: number };
 
-function Booking({ room, onRoomChange, selection }: { room: number; onRoomChange: (room: number) => void; selection: number }) {
+function Booking({ room, onRoomChange, selection, before }: { room: number; onRoomChange: (room: number) => void; selection: number; before: boolean }) {
   const [error, setError] = useState("");
   const [stay, setStay] = useState<Stay>();
   const [confirmed, setConfirmed] = useState(false);
@@ -58,6 +58,16 @@ function Booking({ room, onRoomChange, selection }: { room: number; onRoomChange
   return <section id="sejour" className={s.booking}>
     <h2>Votre séjour</h2>
     <p>Tarifs et disponibilités fictifs. Aucun paiement, aucune réservation réelle.</p>
+    <div className={s.bookingContent}>
+    {!before && <figure className={s.stayRoom}>
+      <Photo key={room} index={room+3}/>
+      <figcaption aria-live="polite">
+        <strong>{rooms[room].title}</strong>
+        <span>{rooms[room].view} · {rooms[room].capacity} pers. maximum</span>
+        <span>{rooms[room].rate} € la nuit · Petit-déjeuner compris</span>
+      </figcaption>
+    </figure>}
+    <div className={s.bookingActions}>
     <SimulationForm hidden={!!stay} onSubmit={check}>
       <label>Arrivée<input type="date" name="from" required onChange={() => setError("")} /></label>
       <label>Départ<input type="date" name="to" required onChange={() => setError("")} /></label>
@@ -66,7 +76,7 @@ function Booking({ room, onRoomChange, selection }: { room: number; onRoomChange
       {error && <p role="alert">{error}</p>}
       <button>Vérifier la disponibilité</button>
     </SimulationForm>
-    {!stay && <p className={s.rate}>{rooms[room].title} · {rooms[room].rate} € la nuit · {rooms[room].capacity} pers. maximum</p>}
+    {before && !stay && <p className={s.rate}>{rooms[room].title} · {rooms[room].rate} € la nuit · {rooms[room].capacity} pers. maximum</p>}
     {stay && <div className={s.stay}><div role="status">
       <h3>{confirmed ? "Réservation simulée" : "Disponible en démonstration"}</h3>
       <p>{rooms[stay.room].title} · Du {stay.dates} · {stay.guests} pers.</p>
@@ -76,6 +86,8 @@ function Booking({ room, onRoomChange, selection }: { room: number; onRoomChange
       {!confirmed && <button onClick={() => setConfirmed(true)}>Simuler la réservation</button>}
       <button onClick={() => {setStay(undefined);setConfirmed(false);}}>{confirmed ? "Recommencer" : "Modifier le séjour"}</button>
     </div>}
+    </div>
+    </div>
   </section>;
 }
 
@@ -102,7 +114,10 @@ export default function Hotel({ before }: { before: boolean }) {
           <p>Hôtel de plage · Baie des Alizés</p>
         </div>
         {before ? <div className={s.intro}><Photo index={2} priority/><h2>Bienvenue à l’hôtel Anse Brune</h2><p>Notre établissement vous accueille en bord de mer. Découvrez nos chambres et les services de l’hôtel.</p><a href="#sejour">Consulter les disponibilités</a></div> :
-          <a className={s.discover} href="#escale">Une journée ici ↓</a>}
+          <div className={s.arrivalActions}>
+            <a href="#chambres">Choisir une chambre</a>
+            <a className={s.discover} href="#escale">Une journée ici ↓</a>
+          </div>}
       </header>
       <section id="escale" className={s.journal}>
         <Photo index={0}/>
@@ -110,7 +125,11 @@ export default function Hotel({ before }: { before: boolean }) {
           <dl><dt>7 h – 11 h</dt><dd>Petit-déjeuner sous la paillote</dd><dt>9 h – 18 h</dt><dd>Prêt de kayaks sur la plage</dd><dt>19 h – 22 h</dt><dd>Table de la maison sur réservation</dd></dl>
         </div>
       </section>
-      <section className={s.rooms} id="chambres"><h2>Chambres &amp; suites</h2>
+      <section className={s.rooms} id="chambres">
+        <header className={s.roomHeading}>
+          <h2>Chambres &amp; suites</h2>
+          <Link className={s.compareRooms} href={before ? "/demo/ansebrune#chambres" : "/demo/ansebrune/avant#chambres"}>{before ? "Voir les chambres sur le site refondu" : "Comparer la présentation des chambres avant refonte"}</Link>
+        </header>
         <div>{rooms.map((room,i)=><article key={room.title}><Photo index={i+3}/><h3>{room.title}</h3>
           <p>{room.description}</p>
           <dl className={s.roomFacts}>
@@ -118,9 +137,8 @@ export default function Hotel({ before }: { before: boolean }) {
             <dt>Couchage</dt><dd>{room.beds} · {room.capacity} pers. maximum</dd>
             <dt>Par nuit</dt><dd>{room.rate} € avec petit-déjeuner</dd>
           </dl>
-          {before ? <a href="#sejour">Voir les disponibilités</a> : <a href="#sejour" onClick={() => chooseRoom(i)}>Choisir {i ? "la suite" : "la chambre"} ↗</a>}
+          {before ? <a href="#sejour">Voir les disponibilités</a> : <a className={s.roomBook} href="#sejour" onClick={() => chooseRoom(i)}>Choisir {i ? "la suite" : "la chambre"} ↗</a>}
         </article>)}</div>
-        <Link className={s.compareRooms} href={before ? "/demo/ansebrune#chambres" : "/demo/ansebrune/avant#chambres"}>{before ? "Voir les chambres sur le site refondu" : "Comparer la présentation des chambres avant refonte"}</Link>
       </section>
       {!before && <section className={s.practical} aria-labelledby="infos-sejour">
         <h2 id="infos-sejour">Avant de partir</h2>
@@ -136,7 +154,7 @@ export default function Hotel({ before }: { before: boolean }) {
           <span aria-live="polite">{current+1} / {photos.length} · {photos[current][1]}</span>
           <button aria-label="Photo suivante" onClick={()=>setCurrent((current+1)%photos.length)}>→</button></div>
       </section>
-      <Booking room={room} onRoomChange={setRoom} selection={selection}/>
+      <Booking room={room} onRoomChange={setRoom} selection={selection} before={before}/>
       <footer><a href="#maison">Anse Brune ↑</a><Link href="/realisations">Concept fictif de KORIX</Link></footer>
     </div>
   </div>;

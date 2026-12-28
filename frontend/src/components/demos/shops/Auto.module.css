@@ -58,7 +58,6 @@
 }
 
 .tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.catalog a > span { display:block; font-size:.875rem; color:#ced0d4; margin-block:0 .7em; }
 .specimen { min-width:0; }
 .specimen dl { margin:1.5rem 0; }
 .specimen dl > div { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; padding:.7rem 0; border-top:1px solid #47484c; }
@@ -74,4 +73,35 @@
 @media (max-width:760px) {
   .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tools :is(input,select) { padding:12px 8px; }
+}
+
+.auto nav :is(a,button){min-height:44px;display:inline-flex;align-items:center}
+.auto :is(a,button,input,select,summary):focus-visible{outline:2px solid #ffab8e;outline-offset:3px}
+.partSpec{display:block;color:#ced0d4;font-size:14px}
+.partPrice{display:block;margin-top:8px;font-variant-numeric:tabular-nums}
+.plate [role="group"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.plate [role="group"] button{min-width:0;padding-inline:5px}
+.compare summary{min-height:44px;align-content:center}
+@media(max-width:600px){
+  .auto nav{padding:4px 5%;font-size:14px;gap:14px}
+  .auto .hero>div:first-child{padding:18px 5% 0}
+  .auto .hero h1{font-size:clamp(43px,14vw,76px);margin-top:16px}
+  .auto .hero p{margin:14px 0 16px}
+  .quick{display:grid;grid-template-columns:auto minmax(0,1fr);font-size:14px;gap:10px}
+  .quick select{width:100%;min-width:0;min-height:44px;padding:8px}
+  .auto .hero .cta{margin:15px 0 20px;min-height:48px;padding:10px 16px}
+  .auto .hero .plan{padding:2px 5% 10px}
+  .plan .inspect{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+  .plan svg{width:min(100%,240px)}
+  .plan a{justify-self:start}
+  .catalog{display:block;border-top:1px solid #64666d}
+  .catalog a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:9px;padding:14px 0;border-bottom:1px solid #64666d;background:none}
+  .catalog a svg{width:64px}
+  .catalog strong{font-size:17px;margin:3px 0}
+  .catalog small{font-size:13px}
+  .partSpec{font-size:13px}
+  .partPrice{margin:0;text-align:right}
+  .plate{background:#202327;border:1px solid #484848}
+  .plate svg{width:min(86%,300px);margin:auto}
+  .garage button{min-height:50px}
 }
