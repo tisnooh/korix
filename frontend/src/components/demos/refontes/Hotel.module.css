@@ -91,3 +91,16 @@
   .site nav a { font-size:clamp(12px,3.35vw,15px); }
   .site nav a:last-child { padding:7px 10px; }
 }
+
+.wrap .rooms .roomFacts { display:grid; grid-template-columns:max-content 1fr; gap:9px 16px; margin:24px 0; }
+.roomFacts dt { font-weight:700; }
+.roomFacts dd { margin:0; }
+.wrap .rooms .compareRooms { margin-top:32px; }
+.practical { display:grid; grid-template-columns:1fr 1fr; gap:6vw; padding:clamp(44px,7vw,114px) 8vw; background:#efe1ca; }
+.practical details { border-top:1px solid #8a6652; }
+.practical summary { cursor:pointer; padding:16px 0; font-weight:650; }
+.practical details p { margin:0 0 18px; max-width:42ch; }
+.wrap .booking .rate { margin-top:22px; }
+.site .stay { width:min(600px,100%); background:#efe1ca; padding:20px; margin:32px auto 0; }
+.stay button { margin:6px; }
+@media(max-width:850px) { .practical { grid-template-columns:1fr; padding-inline:6vw; gap:0; } }

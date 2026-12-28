@@ -67,3 +67,19 @@
   .welcome img,.old .gallery img{width:100%;margin:0 0 16px}
   .old .wrap section{padding:16px}
 }
+
+.projectFacts { display:grid; grid-template-columns:max-content 1fr; gap:8px 18px; margin:24px 0 0; }
+.projectFacts dt { font-weight:750; }
+.projectFacts dd { margin:0; }
+.caseLinks { display:grid; gap:10px; margin-top:26px; }
+.caseLinks a { width:fit-content; padding-block:8px; text-decoration:underline; text-underline-offset:4px; }
+.site .quoteOrigin { border-left:3px solid var(--blue); padding-left:14px; }
+.steps { padding:clamp(44px,7vw,114px) 4vw; background:#fff; }
+.steps ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,4vw,70px); margin:0; padding:0; list-style:none; counter-reset:work-step; }
+.steps li { border-top:1px solid #637899; padding:18px 0 0; counter-increment:work-step; }
+.steps li::before { content:counter(work-step, decimal-leading-zero); display:block; margin-bottom:18px; color:var(--blue); font-family:monospace; }
+.steps li p { max-width:32ch; margin:0; }
+@media(max-width:720px) { .steps ol { grid-template-columns:1fr; } }
+
+.gallery { position:relative; }
+.galleryAnchor { position:absolute; inset:0 auto auto 0; }

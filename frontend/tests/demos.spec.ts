@@ -129,7 +129,9 @@ test("Nocturne : filtres combinés, état vide, réinitialisation et détails", 
   await expect(details).toHaveAttribute("open", "");
   await expect(details.getByText("4 chambres", { exact: true })).toBeVisible();
   await details.getByRole("link", { name: "Simuler une demande de visite" }).click();
-  await expect(page).toHaveURL(/\/demo\/nocturne\/contact$/);
+  await expect(page).toHaveURL(/\/demo\/nocturne\/contact\?bien=n01$/);
+  await expect(page.getByRole("complementary", { name: "Bien sélectionné" })).toContainText("Maison avec piscine");
+  await expect(page.getByLabel("Mon projet")).toHaveValue("Demander une visite fictive");
 });
 
 test("Aurora Luminance : les catégories filtrent réellement les soins", async ({ page }) => {
@@ -145,4 +147,25 @@ test("Aurora Luminance : les catégories filtrent réellement les soins", async 
   await expect(catalog.getByRole("heading", { name: "Beauté des mains" })).toBeVisible();
   await page.getByRole("button", { name: "Tous", exact: true }).click();
   await expect(catalog.locator("article")).toHaveCount(6);
+});
+
+test("Aurora additionne les plats et reprend le service choisi", async ({ page }) => {
+  await page.goto("/demo/aurora/carte");
+  await page.getByRole("combobox", { name: "Entrées", exact: true }).selectOption("Tomates anciennes");
+  await page.getByRole("combobox", { name: "Plats", exact: true }).selectOption("Lieu jaune rôti");
+  await expect(page.getByRole("status")).toContainText("46 €");
+  await page.getByRole("combobox", { name: "Entrées", exact: true }).selectOption("");
+  await expect(page.getByRole("status")).toContainText("32 €");
+  await page.getByRole("combobox", { name: "Service à réserver", exact: true }).selectOption("soir");
+  await page.getByRole("link", { name: "Choisir une date" }).click();
+  await expect(page.locator('select[name="service"]')).toHaveValue("Dîner · 19 h 30");
+});
+
+test("Dentala présente les étapes de la première visite et reprend son motif", async ({ page }) => {
+  await page.goto("/demo/dentala/cabinet");
+  await page.getByRole("button", { name: "2. L’entretien en salle" }).click();
+  await expect(page.getByRole("button", { name: "2. L’entretien en salle" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("#dentala-visit-stage")).toContainText("Vous exposez le motif");
+  await page.getByRole("link", { name: "Simuler une première visite" }).click();
+  await expect(page.getByLabel("Objet de la demande")).toHaveValue("Première visite");
 });

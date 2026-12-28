@@ -89,3 +89,22 @@ node scripts/capture-portfolio.mjs
 La commande de capture produit les douze WebP de présentation et la recherche immobilière dans `public/assets/previews`. Les planches et les mobiles sont enregistrés dans `test-results/portfolio` ou le dossier indiqué par `KORIX_CAPTURE_DIR`. Le serveur local doit utiliser le port indiqué par `KORIX_TEST_PORT`, fixé par défaut à 3100.
 
 Après la vérification des démos, une ancienne image d’Aurora persistait dans la page Réalisations. Next a refusé la première solution à paramètres d’URL pendant la génération statique. Les WebP portent désormais une empreinte de leur contenu dans le nom de fichier, sans modification de la configuration de cache. Le manifeste [previews.json](src/lib/previews.json) est mis à jour avec les captures. La même routine actualise aussi la recherche immobilière de l’accueil et les deux états des refontes. Relancer le build après avoir actualisé les images.
+
+## Parcours approfondis · décembre 2026
+
+Les dix fiches KORIX proposent un lien vers la partie à essayer dans chaque démo.
+
+| Démo | Parcours ajouté ou étoffé |
+|---|---|
+| Pistonelle | Tri et caractéristiques par pièce, comparaison de deux références, contrôle du garage depuis la fiche. Une pièce incompatible ne peut pas être ajoutée depuis la fiche. |
+| Trame Vive | Guide mesuré, application de la taille conseillée, détails de matière et de coupe, suggestion d’une silhouette complémentaire. |
+| Brume d’Or | Six parfums à explorer et coffret de trois échantillons avec composition conservée dans le panier. |
+| Pierre Ligne | Même chantier dans les deux galeries, y compris via un lien direct. Sur la refonte, les paramètres de l’ouvrage choisi préremplissent le devis. |
+| Anse Brune | Chambres, capacité et tarifs comparables. Sur la refonte, choisir un hébergement conserve les dates saisies et le récapitulatif indique le prix complet. |
+| Aurora | Estimation par couvert et passage du service choisi au formulaire de réservation. |
+| Dentala | Trois étapes illustrées de première visite et motif présélectionné dans le formulaire. |
+| Nocturne | Fiches enrichies. Le bien choisi est repris dans la demande de visite. |
+| Pliheure | Insertion d’un tirage urgent, choix de l’ordre de passage et recalcul des délais de retrait. |
+| Veltrek | Balayage sur écran tactile, commandes explicites par vue, légendes et fiche de dimensions. |
+
+Les parcours de démonstration utilisent des données fictives. Les premières notes artistiques ci-dessus portent sur le lot initial et ne mesurent pas cette itération.

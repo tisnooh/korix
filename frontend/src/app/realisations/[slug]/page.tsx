@@ -44,6 +44,9 @@ export default async function ProjectPage({ params }: Props) {
           {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
             Visiter la démo <ArrowRight aria-hidden="true" size={18} />
           </Link>}
+          {demo && project.visit && <Link className="text-link case-visit-link" href={`/demo/${demo.site}${project.visit.path}`}>
+            {project.visit.label} <ArrowRight aria-hidden="true" size={16} />
+          </Link>}
         </div>
       </div>
 

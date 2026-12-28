@@ -3,13 +3,18 @@
 import { SimulationForm } from "../SimulationForm";
 
 import Image from "next/image";
-import {useState} from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import Link from "next/link";
 import Racket from "./Racket";
 import s from "./Sport.module.css";
 
 const paints = [["Lave","#ff5537"],["Givre","#a5dbf3"],["Soufre","#d3ed46"]];
 const angles = ["Ensemble","Tamis","Grip"];
+const inspection = [
+  { title: "Le profil V01", copy: "Vue complète du cadre en goutte d’eau, du pont ouvert et de la dragonne." },
+  { title: "Les perforations du tamis", copy: "Les perçages s’écartent vers le bord du cadre. La trame reste visible entre les rangées." },
+  { title: "La prise en main", copy: "Le ruban nervuré se termine contre une bague assortie au coloris, au-dessus du pont." },
+];
 
 export default function Sport(){
   const [tone,setTone] = useState(0);
@@ -17,6 +22,26 @@ export default function Sport(){
   const [amount,setAmount] = useState("1");
   const [confirmed,confirm] = useState(false);
   const [color,ink] = paints[tone];
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const currentView = inspection[view];
+
+  function startSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch" && event.isPrimary) {
+      swipeStart.current = { x: event.clientX, y: event.clientY };
+    }
+  }
+
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const horizontal = event.clientX - start.x;
+    const vertical = event.clientY - start.y;
+    if (Math.abs(horizontal) > 40 && Math.abs(horizontal) > Math.abs(vertical) * 1.5) {
+      setView(previous => (previous + (horizontal < 0 ? 1 : -1) + angles.length) % angles.length);
+    }
+  }
   return <div className={s.site}>
     <Link className={s.note} href="/realisations/veltrek">← KORIX · Concept fictif · Précommande simulée</Link>
     <nav aria-label="Navigation Veltrek">
@@ -37,10 +62,21 @@ export default function Sport(){
       </div>
     </section>
     <section id="studio" className={s.studio}>
-      <div className={s.stage} style={{backgroundColor:ink}}>
-        <div className={s.zoom} data-view={view}><Racket ink={ink}/></div>
-        <div className={s.angles}>{angles.map((a,i)=><button key={a} onClick={()=>setView(i)} aria-pressed={i===view}>{a}</button>)}</div>
-      </div>
+      <figure className={s.inspection}>
+        <div className={s.stage} style={{backgroundColor:ink}}>
+          <div className={s.dragArea} data-racket-inspection onPointerDown={startSwipe} onPointerUp={endSwipe} onPointerCancel={event => { if (event.isPrimary) swipeStart.current = null; }}>
+            <div className={s.zoom} data-view={view}><Racket ink={ink}/></div>
+          </div>
+          <div className={s.angles} role="group" aria-label="Angles de la raquette">
+            {angles.map((angle,index)=><button type="button" key={angle} onClick={()=>setView(index)} aria-pressed={index===view}>{angle}</button>)}
+          </div>
+        </div>
+        <figcaption className={s.caption} aria-live="polite">
+          <strong>{currentView.title}</strong>
+          <span>{currentView.copy}</span>
+          <span className={s.swipeTip}>Balayez l’image pour passer à la vue suivante.</span>
+        </figcaption>
+      </figure>
       <div className={s.order} id="serie">
         <h2>V01 / {color}</h2><p>Padel · Raquette et dragonne</p>
         <div className={s.tones}>{paints.map(([name,paint],i)=><button key={name} onClick={()=>{setTone(i);confirm(false);}} aria-pressed={tone===i}><i style={{backgroundColor:paint}}/>{name}</button>)}</div>
@@ -50,6 +86,15 @@ export default function Sport(){
             <button type="submit" className={s.action}>Simuler la précommande · {Number(amount)*165} €</button>
             <small>Prix fictif. Aucun paiement demandé.</small>
           </SimulationForm>}
+        <details className={s.specifications}>
+          <summary>Dimensions et contenu de la boîte</summary>
+          <dl>
+            <div><dt>Cadre</dt><dd>45 cm · 38 mm d’épaisseur</dd></div>
+            <div><dt>Masse indicative</dt><dd>365 g</dd></div>
+            <div><dt>Inclus</dt><dd>Raquette montée, grip et dragonne</dd></div>
+          </dl>
+          <small>Caractéristiques fictives du modèle V01.</small>
+        </details>
         <Link href="/realisations">Toutes les réalisations KORIX ↗</Link>
       </div>
     </section>

@@ -3,7 +3,8 @@
 import { SimulationForm } from "./SimulationForm";
 
 /* eslint-disable @next/next/no-img-element */
-import { useState, type FormEvent } from "react";
+import { Suspense, useState, type FormEvent } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, RotateCcw } from "lucide-react";
 import styles from "./NocturneDemo.module.css";
@@ -27,6 +28,41 @@ const interiors: Record<string, [string, string]> = {
   n05: ["photo-1600607687939-ce8a6c25118c", "Séjour avec baie sur le jardin"],
 };
 
+const visitNotes: Record<string, { layout: string; question: string }> = {
+  n01: { layout: "Séjour sur terrasse au rez-de-chaussée, chambres à l’étage.", question: "Le soleil atteint-il la terrasse en fin de journée ?" },
+  n02: { layout: "Séjour traversant, bureau indépendant, deux chambres côté cour.", question: "Le bureau est-il isolé du séjour pour travailler au calme ?" },
+  n03: { layout: "Séjour et terrasse sur le même niveau, chambres réparties sur deux étages.", question: "Quels espaces extérieurs restent à l’ombre l’après-midi ?" },
+  n04: { layout: "Cuisine et séjour en bas, trois chambres sur le niveau haut.", question: "Quelle est la largeur de l’escalier entre les deux niveaux ?" },
+  n05: { layout: "Pièce de vie ouverte sur le jardin, bureau à l’écart du séjour.", question: "Le jardin est-il accessible directement depuis la rue ?" },
+};
+
+function ProjectField({ propertyId }: { propertyId?: string | null }) {
+  const property = properties.find(item => item.id === propertyId);
+  return (
+    <>
+      {property && <aside className={styles.selectedProperty} aria-label="Bien sélectionné">
+        <img src={thumbnail(property.image)} alt="" width={180} height={138} loading="lazy" />
+        <div><p>{property.city} · {property.area} m²</p><strong>{property.name}</strong><p>{property.price} · Prix fictif</p></div>
+      </aside>}
+      <label htmlFor="nocturne-project">
+        Mon projet
+        <select key={property?.id ?? ""} id="nocturne-project" name="project" required defaultValue={property ? "Demander une visite fictive" : ""}>
+          <option value="" disabled>Choisir un projet</option>
+          <option>Acheter un bien</option>
+          <option>Vendre un bien</option>
+          <option>Demander une visite fictive</option>
+          <option>Préparer une recherche</option>
+        </select>
+      </label>
+    </>
+  );
+}
+
+function SelectedProject() {
+  const params = useSearchParams();
+  return <ProjectField propertyId={params.get("bien")} />;
+}
+
 function PropertyCard({ property }: { property: (typeof properties)[number] }) {
   const [detail, setDetail] = useState(false);
   const [id, description] = interiors[property.id];
@@ -49,7 +85,13 @@ function PropertyCard({ property }: { property: (typeof properties)[number] }) {
           <summary>Voir le bien <ArrowUpRight aria-hidden="true" size={17} /></summary>
           <p>{property.description}</p>
           <ul>{property.features.map((feature) => <li key={feature}>{feature}</li>)}</ul>
-          <Link href={`${base}/contact`}>Simuler une demande de visite <ArrowRight aria-hidden="true" size={17} /></Link>
+          <dl className={styles.visitNotes}>
+            <dt>Distribution fictive</dt>
+            <dd>{visitNotes[property.id].layout}</dd>
+            <dt>Question pour la visite</dt>
+            <dd>{visitNotes[property.id].question}</dd>
+          </dl>
+          <Link href={`${base}/contact?bien=${property.id}`}>Simuler une demande de visite <ArrowRight aria-hidden="true" size={17} /></Link>
         </details>
       </div>
     </article>
@@ -132,7 +174,7 @@ export default function NocturneDemo({ section }: { section: string }) {
           <h2>Présenter mon projet</h2><p className={styles.formIntro}>Utilisez des coordonnées fictives. La précision du projet est facultative.</p>
           <label htmlFor="nocturne-name">Nom complet<input id="nocturne-name" autoComplete="off" defaultValue="Camille Exemple" required maxLength={100} /></label>
           <label htmlFor="nocturne-email">Adresse e-mail<input id="nocturne-email" type="email" autoComplete="off" defaultValue="camille@example.com" required maxLength={200} /></label>
-          <label htmlFor="nocturne-project">Mon projet<select id="nocturne-project" name="project" required defaultValue=""><option value="" disabled>Choisir un projet</option><option>Acheter un bien</option><option>Vendre un bien</option><option>Demander une visite fictive</option><option>Préparer une recherche</option></select></label>
+          <Suspense fallback={<ProjectField />}><SelectedProject /></Suspense>
           <label htmlFor="nocturne-message">Précision du projet <span>(facultatif)</span><textarea id="nocturne-message" rows={4} maxLength={2000} /></label>
           <label className={styles.checkbox}><input type="checkbox" required name="demo-consent" /><span>Je comprends qu’il s’agit d’une simulation, sans envoi ni réservation réelle.</span></label>
           <button type="submit" className={styles.button}>Simuler ma demande <ArrowUpRight aria-hidden="true" size={17} /></button>

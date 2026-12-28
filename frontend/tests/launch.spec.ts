@@ -27,9 +27,29 @@ test("Veltrek propose trois vues et une précommande locale",async ({page})=>{
     await button.click();
     await expect(button).toHaveAttribute("aria-pressed","true");
   }
+  const stage = page.locator("[data-racket-inspection]");
+  await stage.dispatchEvent("pointerdown", {pointerType:"touch", isPrimary:true, clientX:240, clientY:180});
+  await stage.dispatchEvent("pointerup", {pointerType:"touch", isPrimary:true, clientX:150, clientY:185});
+  await expect(page.getByRole("button",{name:"Tamis",exact:true})).toHaveAttribute("aria-pressed","true");
+  await expect(page.locator("figcaption")).toContainText("Les perforations du tamis");
   await page.getByLabel("Quantité").selectOption("2");
   await page.getByRole("button",{name:/Simuler la précommande · 330/}).click();
   await expect(page.getByRole("status")).toContainText("2 × V01 Givre");
   await page.getByRole("button",{name:"Recommencer"}).click();
   await expect(page.getByRole("status")).toHaveCount(0);
+});
+
+test("Pliheure vérifie les retraits quand un tirage urgent arrive", async ({page}) => {
+  await page.goto("/demo/pliheure");
+  await page.getByRole("button", {name:"Insérer le tirage urgent"}).click();
+  await expect(page.getByLabel("Position dans la file")).toBeFocused();
+  await expect(page.getByRole("button", {name:/Marché des fleurs/})).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("Échéance 9h45 · 240 min de retard")).toBeVisible();
+  await page.getByRole("button", {name:/Passer en premier/}).click();
+  await expect(page.getByText("Tous les retraits sont à l’heure. Fin de presse à 13h45.")).toBeVisible();
+  await page.getByLabel("Position dans la file").selectOption("2");
+  await expect(page.getByText(/1 tirage en retard sur la file/)).toBeVisible();
+  await page.getByRole("button", {name:"Réinitialiser"}).click();
+  await expect(page.getByRole("button", {name:"Insérer le tirage urgent"})).toBeVisible();
+  await expect(page.getByRole("button", {name:/Marché des fleurs/})).toHaveCount(0);
 });
