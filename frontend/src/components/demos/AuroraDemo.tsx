@@ -23,10 +23,10 @@ const menu = [
 
 const gallery = [
   [photos.table, "La salle avant le premier service"],
-  [photos.plate, "Le marché du matin"],
+  ["/assets/demos/aurora-midi.webp", "Tomates anciennes, pêche blanche et huile de basilic"],
   [photos.cooking, "La mise en place en cuisine"],
   [photos.room, "À table, le premier plat"],
-  [photos.dessert, "Les derniers fruits de la saison"],
+  [photos.dessert, "Un dessert aux fruits rouges"],
 ];
 
 function Album() {
@@ -41,6 +41,50 @@ function Album() {
         <button type="button" onClick={() => setIndex((index + 1) % gallery.length)} aria-label="Photo suivante">→</button>
       </figcaption>
     </figure>
+  );
+}
+
+function MenuComposer() {
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  const [service, setService] = useState("midi");
+  const total = menu.reduce((sum, category) => {
+    const dish = category.items.find(([name]) => name === choices[category.title]);
+    return sum + (dish ? Number(dish[2]) : 0);
+  }, 0);
+
+  return (
+    <section className={styles.composer} aria-labelledby="composer-title">
+      <div>
+        <h2 id="composer-title">Composer son menu</h2>
+        <p>Choisissez les plats d’un couvert pour estimer l’addition, hors boissons.</p>
+        <output className={styles.estimate} aria-live="polite">
+          {total} € <span>par personne</span>
+        </output>
+      </div>
+      <div className={styles.choices}>
+        {menu.map(category => (
+          <label key={category.title}>
+            {category.title}
+            <select value={choices[category.title] ?? ""} onChange={(event) => {
+              const value = event.currentTarget.value;
+              setChoices(previous => ({ ...previous, [category.title]: value }));
+            }}>
+              <option value="">Passer cette étape</option>
+              {category.items.map(([name, , price]) => <option value={name} key={name}>{name} · {price} €</option>)}
+            </select>
+          </label>
+        ))}
+        <label>
+          Service à réserver
+          <select value={service} onChange={event => setService(event.target.value)}>
+            <option value="midi">Déjeuner</option>
+            <option value="soir">Dîner</option>
+          </select>
+        </label>
+        <Link className={styles.lightButton} href={`${root}/reservation?service=${service}`}>Choisir une date</Link>
+        <p>Estimation fictive. Les plats restent à choisir sur place dans le scénario de démonstration.</p>
+      </div>
+    </section>
   );
 }
 
@@ -104,8 +148,8 @@ export default function AuroraDemo({ section }: { section: string }) {
 
     {section === "carte" && <>
       <section className={styles.pageIntro}><h1>La carte.</h1><p>Une proposition de menu entièrement fictive, imaginée pour cette démonstration. Prix illustratifs, en euros.</p></section>
-      <div className={styles.menuLayout}><div className={styles.menuPhoto}><img src={photos.plate} alt="Composition végétale et cuisine de saison" /><img src={photos.dessert} alt="Dessert aux fruits rouges et crème" loading="lazy" /></div><div className={styles.menuList}>{menu.map(category => <section key={category.title}><h2>{category.title}</h2>{category.items.map(([name, description, price]) => <div className={styles.dish} key={name}><div><h3>{name}</h3><p>{description}</p></div><span>{price} €</span></div>)}</section>)}<section className={styles.drinks}><h2>Boissons</h2><p>Verre de vin de sélection · 7 €<br />Limonade artisanale · 6 €<br />Infusion du jardin · 5 €</p><p className={styles.formNote}>Menu et boissons fictifs. Pour un véritable restaurant, disponibilités et allergènes seraient confirmés par l’équipe avant commande.</p></section></div></div>
-      <section className={styles.smallCta}><h2>Réserver une table.</h2><Link className={styles.button} href={`${root}/reservation`}>Choisir une date</Link></section>
+      <div className={styles.menuLayout}><div className={styles.menuPhoto}><img src="/assets/demos/aurora-midi.webp" alt="Tomates anciennes, pêche blanche et huile de basilic, entrée de la carte fictive" /><img src={photos.dessert} alt="Dessert aux fruits rouges et crème" loading="lazy" /></div><div className={styles.menuList}>{menu.map(category => <section key={category.title}><h2>{category.title}</h2>{category.items.map(([name, description, price]) => <div className={styles.dish} key={name}><div><h3>{name}</h3><p>{description}</p></div><span>{price} €</span></div>)}</section>)}<section className={styles.drinks}><h2>Boissons</h2><p>Verre de vin de sélection · 7 €<br />Limonade artisanale · 6 €<br />Infusion du jardin · 5 €</p><p className={styles.formNote}>Menu et boissons fictifs. Pour un véritable restaurant, disponibilités et allergènes seraient confirmés par l’équipe avant commande.</p></section></div></div>
+      <MenuComposer />
     </>}
 
     {section === "maison" && <>

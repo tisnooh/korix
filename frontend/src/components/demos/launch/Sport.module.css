@@ -23,13 +23,19 @@
 .story strong{font:15px/1.5 monospace;padding-top:16px;border-top:2px solid #ff5436}
 .site small{display:block;margin-top:12px}
 .studio{display:grid;grid-template-columns:55% 45%;background:#f2f0e9;color:#141819}
+.inspection{margin:0;min-width:0;background:#252b2a;color:#fff}
 .stage{position:relative;overflow:hidden;height:clamp(580px,54vw,1000px);transition:background .3s}
+.dragArea{height:100%;touch-action:pan-y pinch-zoom}
 .zoom{transition:transform .65s cubic-bezier(.23,.82,.22,1);transform:rotate(19deg) translateY(-4%)}
 .zoom[data-view="1"]{transform:translateY(45%) rotate(-12deg) scale(2)}
 .zoom[data-view="2"]{transform:translateY(-69%) rotate(14deg) scale(3.2)}
 .angles{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;background:#141819;color:white;padding:5px}
 .angles button{min-height:44px;padding:0 15px}
 .angles button[aria-pressed=true]{background:white;color:#111}
+.caption{min-height:108px;padding:18px 6%;display:grid;align-content:center;gap:2px}
+.caption strong{font-size:20px}
+.caption span{max-width:52ch}
+.swipeTip{display:none;font-size:13px;color:#dcdfd9}
 .order{padding:6vw 4vw;align-self:center}
 .order h2{font-size:clamp(41px,5vw,95px)}
 .tones{display:flex;gap:18px;margin-block:30px}
@@ -41,6 +47,11 @@
 .order .action{background:#141819;color:white;width:100%;padding:18px 6px;font-weight:700}
 .order .action:hover{background:#353b39}
 .order>a{display:inline-block;margin-top:50px;text-decoration:underline;font-size:14px}
+.specifications{margin-top:24px;border-top:1px solid #777c76}
+.specifications summary{padding:14px 0;font-weight:700;cursor:pointer}
+.specifications dl{margin:0}
+.specifications dl div{display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding:8px 0;border-top:1px solid #b1b2a9}
+.specifications dd{margin:0;font-weight:700}
 @supports(animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){
 .story{view-timeline-name:--rally}
@@ -69,6 +80,8 @@
 .storyText{margin-left:45%}
 .storyText h2{font-size:clamp(34px,8vw,46px)}
 .stick{width:60%;margin-left:-17%}
-.stage{height:520px}
+.stage{height:clamp(335px,112vw,520px)}
+.caption{min-height:128px}
 }
 @media(prefers-reduced-motion:reduce){.fly,.zoom,.stage{animation:none;transition:none}}
+@media(pointer:coarse){.swipeTip{display:block}}

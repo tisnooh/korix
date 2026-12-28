@@ -39,3 +39,37 @@
   .hero > img { animation:plate .85s ease-out; }
   @keyframes plate { from { opacity:.45; } }
 }
+
+
+.composer {
+  margin: clamp(42px, 8vw, 110px) auto;
+  width: min(91%, 1050px);
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1fr);
+  background: var(--wine);
+  color: var(--paper);
+  padding: clamp(24px, 5vw, 68px);
+  gap: clamp(30px, 6vw, 88px);
+}
+.composer h2 { font-size: clamp(32px, 5vw, 64px); line-height: 1; scroll-margin-top: 68px; }
+.composer p { max-width: 39ch; }
+.estimate { display: block; margin-top: 20px; font-size: clamp(40px, 7vw, 88px); line-height: 1.05; }
+.estimate span { display: block; font-size: 15px; }
+.choices { display: grid; align-content: start; gap: 14px; min-width: 0; }
+.choices label { display: grid; gap: 6px; min-width: 0; }
+.choices select {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 8px;
+  font: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+}
+.composer .choices a { justify-self: start; }
+.composer .choices p { font-size: 14px; }
+@media (max-width: 670px) {
+  .composer { grid-template-columns: minmax(0, 1fr); }
+}

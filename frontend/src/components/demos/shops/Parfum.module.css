@@ -39,3 +39,31 @@
   .maison .words { width:27vw; left:4vw; }
   .maison .words p { font-size:20px; margin-bottom:12px; }
 }
+
+.range a { width:calc(100% / 3); }
+.range a span { color:#e4c09a; }
+.formats { min-width:0; border:0; margin:1.4rem 0 0; padding:0; }
+.formats legend { padding:0; margin-bottom:.4rem; }
+.formats button { margin-right:.25rem; }
+.formats small { display:block; color:#e4c09a; }
+.maison .accord .profile { font:inherit; color:#e4c09a; margin:1.35rem 0; }
+.sampleLink { display:block; width:fit-content; margin-top:1.3rem; }
+.discovery { display:grid; grid-template-columns:1fr 1fr; gap:6vw; padding:6vw; color:#3e2417; background:#f6e1bb; }
+.discovery p { margin-block:1.3rem; color:inherit; max-width:40ch; }
+.discovery fieldset { margin:0; border:0; padding:0; min-width:0; }
+.discovery legend { padding:0; margin-bottom:1rem; }
+.pick { display:grid; grid-template-columns:auto auto 1fr; gap:.75rem; align-items:center; min-height:54px; cursor:pointer; border-top:1px solid #9a7a5e; }
+.pick i { width:12px; height:12px; border-radius:50%; }
+.pick small { display:block; color:#654532; }
+.pick input { accent-color:#6a3524; margin:0; }
+.pick:has(input:disabled) { cursor:default; }
+.pick:has(input:checked) { font-weight:700; }
+.maison .boxOrder { background:#30170d; color:#ffebca; padding:.8rem 1.2rem; }
+.maison .boxOrder:disabled { background:#ead0a5; color:#6b422d; cursor:default; }
+@media (max-width:760px){
+  .range a { width:50%; }
+  .discovery { grid-template-columns:1fr; padding-block:3rem; }
+}
+@media (prefers-reduced-motion:reduce){
+  .range a:hover svg { transform:none; }
+}

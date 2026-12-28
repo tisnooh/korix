@@ -42,3 +42,28 @@
  .site .hero h1 br { display:none; }
  .site .hero .button { margin-top:17px; }
 }
+
+
+.visitNotes {
+  margin: 18px 0 20px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  display: grid;
+  gap: 5px;
+  line-height: 1.5;
+}
+.visitNotes dt { font-weight: 650; color: var(--ink); }
+.visitNotes dt:not(:first-child) { margin-top: 8px; }
+.visitNotes dd { margin: 0; color: var(--muted); }
+.selectedProperty {
+  padding: 14px;
+  background: #e7e2d7;
+  color: #302d27;
+  display: grid;
+  grid-template-columns: minmax(0, 100px) minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+.selectedProperty img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.selectedProperty strong { display: block; font-size: 16px; }

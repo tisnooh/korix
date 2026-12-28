@@ -4,11 +4,11 @@ Les liens Avant et Après conduisent à deux routes partageables. Les deux état
 
 ## Pierre Ligne
 
-Pour un artisan du bâtiment, la difficulté est de rendre les chantiers consultables puis de préciser les travaux avant tout contact. Le site initial reprend les codes d’un annuaire à largeur limitée. Le nouveau site utilise un dessin de façade animé sur fond de plan cobalt, une typographie grotesque et une galerie directement pilotée par les métiers. La demande reprend commune, surface et horizon de réalisation.
+Pour un artisan du bâtiment, la difficulté est de rendre les chantiers consultables puis de préciser les travaux avant tout contact. Le site initial reprend les codes d’un annuaire à largeur limitée. Le même chantier d’extension ouvre les deux sites. La galerie compare des projets avec le même périmètre et les mêmes photos. Dans la nouvelle version, le visiteur reprend le métier, la commune et la surface du chantier sélectionné dans sa demande de devis. Les étapes de préparation précisent les pièces utiles pour obtenir un chiffrage.
 
 ## Anse Brune
 
-Pour cet hôtel de plage, le séjour commence par la baie, puis les horaires et les chambres. Le site initial présente une brochure brune centrée. Le nouveau site ouvre sur le rivage, avec un sceau solaire et Cormorant Garamond. La capacité et les dates conditionnent la disponibilité fictive. La simulation accepte tout séjour de 1 à 30 nuits à partir du jour local si la capacité suffit. Les montants illustratifs ne constituent aucune offre commerciale.
+Pour cet hôtel de plage, le séjour commence par la baie, puis les horaires et les chambres. Le site initial présente une brochure brune centrée. Le nouveau site ouvre sur le rivage, avec un sceau solaire et Cormorant Garamond. Les deux versions présentent les mêmes chambres, photos, tarifs et horaires. Dans la version refondue, le choix depuis une fiche remplit l’hébergement du simulateur de séjour et conserve les dates déjà saisies. Une rubrique pratique rassemble les horaires et les conditions d’accès. La capacité et les dates conditionnent la disponibilité fictive. La simulation accepte tout séjour de 1 à 30 nuits à partir du jour local si la capacité suffit. Les montants illustratifs ne constituent aucune offre commerciale.
 
 ## Bibliothèque visuelle
 

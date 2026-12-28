@@ -15,6 +15,15 @@ const parts = [
   ["PX-702","Poulie anodisée","Transmission",135,[2],"Aluminium • 110 mm • 5 gorges"],
 ] as const;
 type Part = (typeof parts)[number];
+const workshop: Record<Part[0], {usage:string; checks:readonly [string,string][]}> = {
+  "PX-480": {usage:"Disque ventilé pour les trajets quotidiens. Les deux pistes sont séparées par une entretoise ventilée.", checks:[["Diamètre","320 mm"],["Fixation","5 points"],["Position","Essieu avant"]]},
+  "PX-228": {usage:"Jante à cinq branches pour une configuration routière. Vérifiez le diamètre du pneu avant de comparer.", checks:[["Diamètre","18 pouces"],["Finition","Alliage satiné"],["Fixation","5 points"]]},
+  "PX-680": {usage:"Poulie à six gorges pour l’entraînement des accessoires. Comparez le profil de la courroie et le diamètre.", checks:[["Diamètre","120 mm"],["Profil","6 gorges"],["Matière","Aluminium"]]},
+  "PX-410": {usage:"Disque rainuré de grand diamètre dédié au montage fictif de l’Altair GT. Vérifiez la place disponible autour de l’étrier.", checks:[["Diamètre","350 mm"],["Fixation","5 points"],["Position","Essieu avant"]]},
+  "PX-125": {usage:"Jante graphite à douze branches. Comparez-la à l’Étoile pour les deux montages possibles sur Nova RS.", checks:[["Diamètre","17 pouces"],["Finition","Graphite"],["Fixation","5 points"]]},
+  "PX-702": {usage:"Poulie anodisée pour le profil de courroie de la Nova RS. Sa finition orange aide à repérer la référence.", checks:[["Diamètre","110 mm"],["Profil","5 gorges"],["Matière","Aluminium anodisé"]]},
+};
+const fits = (part: Part, car: string) => part[4].some(index => cars[index] === car);
 const seq = (count:number) => Array.from({length:count},(_,i)=>i);
 function Drawing({part,view=0,measure=false}:{part:Part;view?:number;measure?:boolean}) {
   const id = useId();
@@ -78,8 +87,13 @@ export default function Auto(){
   const [part,setPart]=useState<Part>(parts[0]);
   const [view,setView]=useState(0);
   const [measure,setMeasure]=useState(false);
-  const rotorFits=parts[0][4].some(i=>cars[i]===car);
-  const items=parts.filter(p=>(!car||p[4].some(i=>cars[i]===car))&&(!category||p[2]===category)&&(p[0]+" "+p[1]).toLowerCase().includes(query.trim().toLowerCase()));
+  const [sort,setSort]=useState("category");
+  const rotorFits=fits(parts[0],car);
+  const items=parts.filter(p=>(!car||fits(p,car))&&(!category||p[2]===category)&&(p[0]+" "+p[1]).toLowerCase().includes(query.trim().toLowerCase()));
+  if (sort === "price") items.sort((first, second) => first[3] - second[3]);
+  const alternate = parts.find(candidate => candidate !== part && candidate[2] === part[2]);
+  const fiche = workshop[part[0]];
+  const incompatible = Boolean(car && !fits(part,car));
   function show(p:Part){setPart(p);setView(0);}
   return <div className={a.auto}>
     <nav aria-label="Navigation Pistonelle">
@@ -117,17 +131,33 @@ export default function Auto(){
         <label>Véhicule<select value={car} onChange={e=>setCar(e.target.value)}><option value="">Tous les véhicules</option>{cars.map(x=><option key={x}>{x}</option>)}</select></label>
         <label>Catégorie<select value={category} onChange={e=>setCategory(e.target.value)}><option value="">Toutes les pièces</option>{["Freinage","Roues","Transmission"].map(x=><option key={x}>{x}</option>)}</select></label>
         <label>Recherche<input type="search" placeholder="Nom ou référence" value={query} onChange={e=>search(e.target.value)}/></label>
+        <label>Trier<select value={sort} onChange={event=>setSort(event.target.value)}><option value="category">Ordre du catalogue</option><option value="price">Prix croissant</option></select></label>
       </div>
       <p role="status">{items.length} référence{items.length > 1 ? "s" : ""}</p>
       {!items.length&&<button className={a.cta} onClick={()=>{setCar("");setCategory("");search("");}}>Effacer les filtres</button>}
-      <div className={a.catalog}>{items.map(p=><a href="#fiche" key={p[0]} onClick={()=>show(p)}><Drawing part={p}/><small>{p[0]}</small><strong>{p[1]}</strong>{p[3]} € ↗</a>)}</div>
+      <div className={a.catalog}>{items.map(p=><a href="#fiche" key={p[0]} onClick={()=>show(p)}><Drawing part={p}/><small>{p[0]}</small><strong>{p[1]}</strong><span>{p[5]}</span>{p[3]} € ↗</a>)}</div>
     </section>
     <section className={a.details} id="fiche">
       <div><Drawing view={view} part={part}/>{["Perspective","Face","Détail"].map((v,i)=><button key={v} onClick={()=>setView(i)} aria-pressed={i===view}>{v}</button>)}</div>
-      <div><small>{part[0]}</small><h2>{part[1]}</h2><p>{part[5]}</p>
-      <p>Compatibilités fictives<br/>{part[4].map(i=>cars[i]).join(" / ")}</p>
-      {car&&!part[4].some(i=>cars[i]===car)?<p>Hors sélection pour {car}.</p>:<button className={a.cta} onClick={()=>bag.add(part[1],part[3])}>Ajouter au panier · {part[3]} €</button>}
-      <a href="#pieces">Retour au catalogue ↑</a></div>
+      <div className={a.specimen}>
+        <small>{part[0]} / {part[2]}</small><h2>{part[1]}</h2><p>{fiche.usage}</p>
+        <dl aria-label="Caractéristiques de la pièce">{fiche.checks.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <fieldset className={a.garage}>
+          <legend>Vérifier le montage fictif</legend>
+          {cars.map(model=><button type="button" key={model} aria-pressed={model===car} onClick={()=>setCar(model===car?"":model)}>{model}<span>{fits(part,model)?"Compatible":"Incompatible"}</span></button>)}
+        </fieldset>
+        <div aria-live="polite">
+          {incompatible ? <p>Cette pièce n’est pas compatible avec {car}. Consultez les références compatibles dans le catalogue.</p> : <button className={a.cta} onClick={()=>bag.add(part[1],part[3])}>Ajouter au panier · {part[3]} €</button>}
+        </div>
+        {alternate && <details className={a.compare}>
+          <summary>Comparer avec {alternate[0]}</summary>
+          <dl aria-label="Comparaison des deux références">
+            {[part,alternate].map(candidate=><div key={candidate[0]}><dt>{candidate[0]} · {candidate[1]}</dt><dd>{candidate[5]}<br/>{candidate[3]} €</dd></div>)}
+          </dl>
+          <button type="button" onClick={()=>show(alternate)}>Examiner {alternate[0]}</button>
+        </details>}
+        <a href="#pieces">Retour au catalogue ↑</a>
+      </div>
     </section>
     {bag.panel}
   </div>;

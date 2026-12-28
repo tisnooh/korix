@@ -15,6 +15,7 @@
 .rail{padding:4px 4%;background:#fffef6;border-bottom:1px solid;font:15px monospace}
 .rail button{text-decoration:underline;min-height:44px}
 .jobs{display:grid;grid-template-columns:repeat(3,1fr);padding:4% 2%}
+.jobs[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
 .jobs button{padding:5%;min-width:0;font:clamp(12px,3cqw,17px) monospace}
 .jobs button[aria-pressed=true]{background:white;outline:2px dashed var(--ink);color:var(--ink)}
 .jobs button:focus-visible{outline:3px solid #171948;outline-offset:1px}
@@ -31,6 +32,11 @@
 .sheet[data-print="2"]{background:#ff98cc;color:#561157}
 .sheet[data-print="2"] b{font:italic 700 10cqw/.76 Georgia,serif}
 .sheet[data-print="2"] i{top:43%;left:16%;font-size:28cqw}
+.sheet[data-print="3"]{background:#cbec5d;color:#203a28}
+.sheet[data-print="3"] b{font:700 4.2cqw/.87 "Korix Fraunces",Georgia,serif}
+.sheet[data-print="3"] i{top:30%;left:4%;font-size:25cqw}
+.jobs[data-count="4"] .sheet b{scale:.75;transform-origin:top left}
+.jobs[data-count="4"] .sheet i{scale:.75;transform-origin:top left}
 .sheet:after{content:"";position:absolute;inset:0;background:radial-gradient(#0003 .6px,transparent 1px) 0 0/3px 3px}
 .ticket{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 6px;background:#fffef6;border-block:1px dashed;padding:3% 4%;font-size:clamp(14px,2.7cqw,18px)}
 .ticket h3{margin:0;font-size:1.2em}
@@ -40,6 +46,13 @@
 .site .move{width:100%;padding:14px 3cqw;gap:4px;font-size:clamp(14px,3cqw,18px);justify-content:center}
 .site .move+button{background:#ffe74c;color:#171948}
 .site .move+button:hover{background:#ffd032}
+.position{display:grid;gap:3px;padding:8px 10px;background:#ffe74c;font-size:13px;font-weight:700}
+.position select{width:100%;min-height:36px;border:1px solid #1b2143;background:#fffef6;color:#1b2143;padding:2px 6px}
+.deadline{font-weight:700;color:#24563c}
+.deadline[data-late=true]{color:#a03928}
+.scenario{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid;padding:10px 4%;background:#fffef6}
+.hero .scenario p{margin:0;font-size:14px;max-width:none}
+.scenario button{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:800;color:var(--ink)}
 .hero .hint{font-size:clamp(14px,2.7cqw,17px);margin:3% 4% 0;max-width:none}
 .offers{background:#ffbdcb;padding-block:8vw}
 .site h2{font-size:clamp(44px,5vw,97px)}
@@ -74,4 +87,5 @@
 @media(max-width:600px){
   .planner .rail { flex-wrap:wrap; gap:4px; }
   .planner .jobs strong { font-size:13px; }
+  .planner .jobs[data-count="4"] strong { font-size:12px; }
 }

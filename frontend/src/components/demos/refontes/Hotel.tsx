@@ -16,8 +16,8 @@ const photos = [
   ["1578683010236-d716f9a3f461", "La suite Horizon et son salon ouvert sur la terrasse"],
 ];
 const rooms = [
-  { title: "Chambre Jardin", rate: 185, capacity: 2, description: "Un lit double sous le ventilateur, des boiseries sombres et une terrasse à l’ombre des feuilles. 28 m²." },
-  { title: "Suite Horizon", rate: 315, capacity: 3, description: "Un salon pour les heures chaudes et de grandes baies ouvertes sur le large. Lit double et lit d’appoint. 54 m²." },
+  { title: "Chambre Jardin", rate: 185, capacity: 2, surface: 28, view: "Terrasse côté jardin", beds: "Un lit double", description: "Un lit double sous le ventilateur, des boiseries sombres et une terrasse à l’ombre des feuilles." },
+  { title: "Suite Horizon", rate: 315, capacity: 3, surface: 54, view: "Terrasse côté mer", beds: "Un lit double et un lit d’appoint", description: "Un salon pour les heures chaudes et de grandes baies ouvertes sur le large." },
 ];
 function Photo({ index, priority = false }: { index: number; priority?: boolean }) {
   const [id, alt] = photos[index];
@@ -26,10 +26,17 @@ function Photo({ index, priority = false }: { index: number; priority?: boolean 
 
 type Stay = { dates: string; nights: number; guests: number; room: number };
 
-function Booking({ initialRoom }: { initialRoom: number }) {
+function Booking({ room, onRoomChange, selection }: { room: number; onRoomChange: (room: number) => void; selection: number }) {
   const [error, setError] = useState("");
   const [stay, setStay] = useState<Stay>();
   const [confirmed, setConfirmed] = useState(false);
+  const [previousSelection, setPreviousSelection] = useState(selection);
+  if (selection !== previousSelection) {
+    setPreviousSelection(selection);
+    setStay(undefined);
+    setConfirmed(false);
+    setError("");
+  }
 
   function check(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -38,7 +45,6 @@ function Booking({ initialRoom }: { initialRoom: number }) {
     const departure = String(data.get("to"));
     const nights = (Date.parse(departure) - Date.parse(arrival)) / 86400000;
     const guests = Number(data.get("guests"));
-    const room = Number(data.get("room"));
     const today = new Date();
     today.setHours(0,0,0,0);
     if (new Date(arrival + "T00:00:00") < today) return setError("Choisissez une arrivée aujourd’hui ou plus tard.");
@@ -53,17 +59,20 @@ function Booking({ initialRoom }: { initialRoom: number }) {
     <h2>Votre séjour</h2>
     <p>Tarifs et disponibilités fictifs. Aucun paiement, aucune réservation réelle.</p>
     <SimulationForm hidden={!!stay} onSubmit={check}>
-      <label>Arrivée<input type="date" name="from" required /></label>
-      <label>Départ<input type="date" name="to" required /></label>
-      <label>Voyageurs<select name="guests" defaultValue="2"><option>1</option><option>2</option><option>3</option></select></label>
-      <label>Hébergement<select name="room" defaultValue={initialRoom}>{rooms.map(({ title }, i) => <option key={title} value={i}>{title}</option>)}</select></label>
+      <label>Arrivée<input type="date" name="from" required onChange={() => setError("")} /></label>
+      <label>Départ<input type="date" name="to" required onChange={() => setError("")} /></label>
+      <label>Voyageurs<select name="guests" defaultValue="2" onChange={() => setError("")}><option>1</option><option>2</option><option>3</option></select></label>
+      <label>Hébergement<select name="room" value={room} onChange={event => { setError(""); onRoomChange(Number(event.target.value)); }}>{rooms.map(({ title }, i) => <option key={title} value={i}>{title}</option>)}</select></label>
       {error && <p role="alert">{error}</p>}
       <button>Vérifier la disponibilité</button>
     </SimulationForm>
-    {stay && <div role="status">
+    {!stay && <p className={s.rate}>{rooms[room].title} · {rooms[room].rate} € la nuit · {rooms[room].capacity} pers. maximum</p>}
+    {stay && <div className={s.stay}><div role="status">
       <h3>{confirmed ? "Réservation simulée" : "Disponible en démonstration"}</h3>
       <p>{rooms[stay.room].title} · Du {stay.dates} · {stay.guests} pers.</p>
       <p>{stay.nights} × {rooms[stay.room].rate} € = {stay.nights * rooms[stay.room].rate} €</p>
+      <p>{confirmed ? "Aucune réservation réelle ni donnée envoyée." : "Petit-déjeuner compris dans ce tarif fictif."}</p>
+      </div>
       {!confirmed && <button onClick={() => setConfirmed(true)}>Simuler la réservation</button>}
       <button onClick={() => {setStay(undefined);setConfirmed(false);}}>{confirmed ? "Recommencer" : "Modifier le séjour"}</button>
     </div>}
@@ -72,7 +81,12 @@ function Booking({ initialRoom }: { initialRoom: number }) {
 
 export default function Hotel({ before }: { before: boolean }) {
   const [current, setCurrent] = useState(1);
-  const [selection, setSelection] = useState({room:0, key:0});
+  const [room, setRoom] = useState(0);
+  const [selection, setSelection] = useState(0);
+  function chooseRoom(index: number) {
+    setRoom(index);
+    setSelection(previous => previous + 1);
+  }
   return <div className={before ? s.old : s.site}>
     <Compare before={before} site="ansebrune"/>
     <div className={s.wrap}>
@@ -98,17 +112,31 @@ export default function Hotel({ before }: { before: boolean }) {
       </section>
       <section className={s.rooms} id="chambres"><h2>Chambres &amp; suites</h2>
         <div>{rooms.map((room,i)=><article key={room.title}><Photo index={i+3}/><h3>{room.title}</h3>
-          <p>{room.description}</p><p>{room.capacity} pers. maximum · {room.rate} € la nuit</p>
-          <a href="#sejour" onClick={()=>setSelection({room:i,key:selection.key+1})}>Choisir {i ? "la suite" : "la chambre"} ↗</a>
+          <p>{room.description}</p>
+          <dl className={s.roomFacts}>
+            <dt>Espace</dt><dd>{room.surface} m² · {room.view}</dd>
+            <dt>Couchage</dt><dd>{room.beds} · {room.capacity} pers. maximum</dd>
+            <dt>Par nuit</dt><dd>{room.rate} € avec petit-déjeuner</dd>
+          </dl>
+          {before ? <a href="#sejour">Voir les disponibilités</a> : <a href="#sejour" onClick={() => chooseRoom(i)}>Choisir {i ? "la suite" : "la chambre"} ↗</a>}
         </article>)}</div>
+        <Link className={s.compareRooms} href={before ? "/demo/ansebrune#chambres" : "/demo/ansebrune/avant#chambres"}>{before ? "Voir les chambres sur le site refondu" : "Comparer la présentation des chambres avant refonte"}</Link>
       </section>
+      {!before && <section className={s.practical} aria-labelledby="infos-sejour">
+        <h2 id="infos-sejour">Avant de partir</h2>
+        <div>
+          <details><summary>À quelle heure puis-je arriver ?</summary><p>Les chambres sont accessibles à partir de 15 h. Le jour du départ, libérez la chambre avant 11 h.</p></details>
+          <details><summary>Le petit-déjeuner est-il compris ?</summary><p>Oui, sous la paillote de 7 h à 11 h. Le dîner et les sorties en kayak se choisissent sur place.</p></details>
+          <details><summary>Comment rejoindre la plage ?</summary><p>Le sentier part derrière la terrasse et rejoint le sable par un escalier. L’hôtel propose aussi un accès par le chemin côtier.</p></details>
+        </div>
+      </section>}
       <section id="album" className={s.album} aria-label="Galerie de l’hôtel">
         <Photo index={current} key={current}/>
         <div><button aria-label="Photo précédente" onClick={()=>setCurrent((current+photos.length-1)%photos.length)}>←</button>
           <span aria-live="polite">{current+1} / {photos.length} · {photos[current][1]}</span>
           <button aria-label="Photo suivante" onClick={()=>setCurrent((current+1)%photos.length)}>→</button></div>
       </section>
-      <Booking key={selection.key} initialRoom={selection.room}/>
+      <Booking room={room} onRoomChange={setRoom} selection={selection}/>
       <footer><a href="#maison">Anse Brune ↑</a><Link href="/realisations">Concept fictif de KORIX</Link></footer>
     </div>
   </div>;

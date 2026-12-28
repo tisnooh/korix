@@ -466,3 +466,5 @@
     gap: 20px;
   }
 }
+
+.case-visit-link { display: flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; margin-top: 10px; }

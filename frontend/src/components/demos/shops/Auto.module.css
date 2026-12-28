@@ -56,3 +56,22 @@
 @media(prefers-reduced-motion:reduce){
  .catalog a:hover svg{transform:none}
 }
+
+.tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.catalog a > span { display:block; font-size:.875rem; color:#ced0d4; margin-block:0 .7em; }
+.specimen { min-width:0; }
+.specimen dl { margin:1.5rem 0; }
+.specimen dl > div { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; padding:.7rem 0; border-top:1px solid #47484c; }
+.specimen dd { margin:0; }
+.specimen dt { color:#b9bdc6; }
+.garage { min-width:0; margin-block:1.5rem 0; padding:0; border:0; }
+.garage legend { padding:0; font-weight:700; margin-bottom:.6rem; }
+.garage button { text-align:left; margin-right:12px; }
+.garage button span { display:block; font-size:.85rem; color:#ff916d; }
+.compare { margin:1.4rem 0; padding:1rem 0; border-block:1px solid #47484c; }
+.compare summary { cursor:pointer; font-weight:700; }
+.compare button { text-decoration:underline; text-underline-offset:4px; }
+@media (max-width:760px) {
+  .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools :is(input,select) { padding:12px 8px; }
+}
