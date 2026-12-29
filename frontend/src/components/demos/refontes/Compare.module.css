@@ -4,8 +4,9 @@
 .bar a:hover{text-decoration:underline;text-underline-offset:3px}
 .bar>div a{padding:0 16px}
 .bar a[aria-current]{background:white;color:#19191b}
+.bar a:focus-visible{outline:2px solid #d5c7ac;outline-offset:-3px}
 @media(max-width:680px){
   .bar{font-size:12px}
-  .bar>div a{padding:0 9px}
+  .bar>div a{padding:0 12px}
   .bar>a:last-child{display:none}
 }

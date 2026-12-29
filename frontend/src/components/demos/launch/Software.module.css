@@ -84,8 +84,27 @@
 }
 @media(prefers-reduced-motion:reduce){.sheet{transition:none}}
 
-@media(max-width:600px){
-  .planner .rail { flex-wrap:wrap; gap:4px; }
-  .planner .jobs strong { font-size:13px; }
-  .planner .jobs[data-count="4"] strong { font-size:12px; }
+.jobs strong small { display: none; }
+@media (max-width: 600px) {
+  .site nav { gap: 12px; padding-block: 10px; }
+  .site nav a { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero { gap: 32px; padding-block: 40px; }
+  .hero p { margin-block: 18px; }
+  .planner .rail { flex-wrap: wrap; gap: 4px; padding: 4px 12px; }
+  .planner .jobs, .planner .jobs[data-count="4"] { display: grid; grid-template-columns: minmax(0, 1fr); padding: 10px 0 0; }
+  .planner .jobs button { position: relative; display: grid; grid-template-columns: 35px minmax(0, 1fr) 60px; align-items: center; gap: 11px; min-height: 60px; padding: 8px 12px; border-top: 1px solid #1b214336; text-align: left; }
+  .planner .jobs button[aria-pressed=true] { outline: none; box-shadow: inset 4px 0 var(--ink); }
+  .planner .jobs button:focus-visible { outline: 2px solid #171948; outline-offset: -2px; }
+  .planner .jobs button > span:first-child { grid-column: 3; grid-row: 1; text-align: right; font-size: 15px; }
+  .planner .jobs .sheet { grid-column: 1; grid-row: 1; width: 35px; margin: 0; box-shadow: none; transform: none; }
+  .planner .jobs .sheet b, .planner .jobs .sheet i { scale: 1; }
+  .planner .jobs .sheet b { font-size: 10px; }
+  .planner .jobs .sheet i { font-size: 29px; }
+  .planner .jobs strong { grid-column: 2; grid-row: 1; font-size: 15px; }
+  .jobs strong small { display: block; margin-top: 1px; font-size: 12px; font-weight: 500; }
+  .planner .ticket { grid-template-columns: 1fr; padding: 12px; }
+  .planner .ticket strong { grid-row: 2; font-size: 17px; }
+  .planner .position select { min-height: 44px; font-size: 16px; }
+  .planner .scenario { padding: 11px 12px; gap: 3px; }
+  .planner .scenario button { text-align: left; }
 }

@@ -84,8 +84,8 @@ export default function Parfum(){
       <Link href="/realisations/brumeor" className={p.back}>Concept fictif KORIX · Retour au projet ↗</Link>
       <h1>{scent.name}</h1>
       <div className={p.still} key={index}><Bottle index={index}/></div>
-      <div className={p.words}><p>{scent.story}</p><a href="#accord">Découvrir le parfum ↓</a></div>
       <div className={p.arrows}><button aria-label="Parfum précédent" onClick={()=>open((index+notes.length-1)%notes.length)}>←</button> {index+1} / {notes.length} <button aria-label="Parfum suivant" onClick={()=>open((index+1)%notes.length)}>→</button></div>
+      <div className={p.words}><p>{scent.story}</p><a href="#accord">Découvrir le parfum ↓</a></div>
     </div>
     <section className={p.range} id="collection">
       <h2>Les collections</h2>
@@ -110,12 +110,9 @@ export default function Parfum(){
       </div>
     </section>
     <section className={p.discovery} id="coffret">
-      <div>
+      <div className={p.boxIntro}>
         <h2>Coffret découverte</h2>
         <p>Choisissez trois parfums en échantillons de 2 ml. Le coffret coûte {samplesPrice} € dans cette boutique de démonstration.</p>
-        <p aria-live="polite">{samples.length} parfum{samples.length!==1?"s":""} sur 3</p>
-        <button type="button" className={p.boxOrder} disabled={samples.length!==3}
-          onClick={()=>bag.add("Coffret découverte · "+samples.map(selected=>notes[selected].name).join(" / "),samplesPrice)}>Ajouter le coffret au panier</button>
       </div>
       <fieldset>
         <legend>Composer le coffret</legend>
@@ -125,6 +122,11 @@ export default function Parfum(){
           <span>{item.name}<small>{item.accord[1]}</small></span>
         </label>)}
       </fieldset>
+      <div className={p.boxFooter}>
+        <p aria-live="polite">{samples.length} parfum{samples.length!==1?"s":""} sur 3</p>
+        <button type="button" className={p.boxOrder} disabled={samples.length!==3}
+          onClick={()=>bag.add("Coffret découverte · "+samples.map(selected=>notes[selected].name).join(" / "),samplesPrice)}>Ajouter le coffret au panier</button>
+      </div>
     </section>
     {bag.panel}
   </div>;

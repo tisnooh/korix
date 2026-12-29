@@ -16,3 +16,13 @@ body:has([data-demo-site]) .skip-link:focus { color: #173a35; background: #fff; 
 @media (scripting: none) {
   [data-demo-site] form { display: none !important; }
 }
+
+
+@media (max-width: 600px) {
+  /* Keep Safari from zooming the page when a demo input receives focus. */
+  [data-demo-site] :is(input:not([type=checkbox], [type=radio]), select, textarea) {
+    font-size: 16px !important;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+}

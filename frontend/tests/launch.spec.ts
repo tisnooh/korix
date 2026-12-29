@@ -19,7 +19,7 @@ test("Pliheure recalcule les horaires, réinitialise et simule un abonnement",as
   await expect(page.locator("details[open]")).toHaveCount(1);
 });
 
-test("Veltrek propose trois vues et une précommande locale",async ({page})=>{
+test("Veltrek propose trois vues et une précommande locale",async ({page,isMobile})=>{
   await page.goto("/demo/veltrek");
   await page.getByRole("link",{name:/Choisir mon coloris/}).click();
   for (const name of ["Tamis","Grip","Ensemble","Givre"]){
@@ -28,8 +28,21 @@ test("Veltrek propose trois vues et une précommande locale",async ({page})=>{
     await expect(button).toHaveAttribute("aria-pressed","true");
   }
   const stage = page.locator("[data-racket-inspection]");
-  await stage.dispatchEvent("pointerdown", {pointerType:"touch", isPrimary:true, clientX:240, clientY:180});
-  await stage.dispatchEvent("pointerup", {pointerType:"touch", isPrimary:true, clientX:150, clientY:185});
+  if (isMobile) {
+    await stage.scrollIntoViewIfNeeded();
+    const area = (await stage.boundingBox())!;
+    const touch = await page.context().newCDPSession(page);
+    const y = Math.round(area.y + area.height / 2);
+    const x = Math.round(area.x + area.width * 0.8);
+    await touch.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{x, y}] });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{x:x - 65, y}] });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{x:x - 140, y}] });
+    await touch.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await touch.detach();
+  } else {
+    await stage.dispatchEvent("pointerdown", {pointerType:"touch", isPrimary:true, clientX:240, clientY:180});
+    await stage.dispatchEvent("pointerup", {pointerType:"touch", isPrimary:true, clientX:150, clientY:185});
+  }
   await expect(page.getByRole("button",{name:"Tamis",exact:true})).toHaveAttribute("aria-pressed","true");
   await expect(page.locator("figcaption")).toContainText("Les perforations du tamis");
   await page.getByLabel("Quantité").selectOption("2");

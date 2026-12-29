@@ -135,10 +135,10 @@ export default function Auto(){
       </div>
       <p role="status">{items.length} référence{items.length > 1 ? "s" : ""}</p>
       {!items.length&&<button className={a.cta} onClick={()=>{setCar("");setCategory("");search("");}}>Effacer les filtres</button>}
-      <div className={a.catalog}>{items.map(p=><a href="#fiche" key={p[0]} onClick={()=>show(p)}><Drawing part={p}/><small>{p[0]}</small><strong>{p[1]}</strong><span>{p[5]}</span>{p[3]} € ↗</a>)}</div>
+      <div className={a.catalog}>{items.map(p=><a href="#fiche" key={p[0]} onClick={()=>show(p)}><Drawing part={p}/><div><small>{p[0]}</small><strong>{p[1]}</strong><span className={a.partSpec}>{p[5]}</span></div><b className={a.partPrice}>{p[3]} €</b></a>)}</div>
     </section>
     <section className={a.details} id="fiche">
-      <div><Drawing view={view} part={part}/>{["Perspective","Face","Détail"].map((v,i)=><button key={v} onClick={()=>setView(i)} aria-pressed={i===view}>{v}</button>)}</div>
+      <div className={a.plate}><Drawing view={view} part={part}/><div role="group" aria-label="Vues de la pièce">{["Perspective","Face","Détail"].map((v,i)=><button key={v} onClick={()=>setView(i)} aria-pressed={i===view}>{v}</button>)}</div></div>
       <div className={a.specimen}>
         <small>{part[0]} / {part[2]}</small><h2>{part[1]}</h2><p>{fiche.usage}</p>
         <dl aria-label="Caractéristiques de la pièce">{fiche.checks.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>

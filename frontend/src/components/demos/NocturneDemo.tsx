@@ -3,10 +3,10 @@
 import { SimulationForm } from "./SimulationForm";
 
 /* eslint-disable @next/next/no-img-element */
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useRef, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, RotateCcw } from "lucide-react";
 import styles from "./NocturneDemo.module.css";
 
 const base = "/demo/nocturne";
@@ -67,7 +67,7 @@ function PropertyCard({ property }: { property: (typeof properties)[number] }) {
   const [detail, setDetail] = useState(false);
   const [id, description] = interiors[property.id];
   return (
-    <article className={styles.property}>
+    <article className={styles.property} id={property.id} tabIndex={-1}>
       <div className={styles.propertyImage}>
         <img key={String(detail)} src={detail ? photo(id) : thumbnail(property.image)} alt={detail ? description : property.alt}
           width={900} height={680} loading="lazy" decoding="async" />
@@ -100,13 +100,23 @@ function PropertyCard({ property }: { property: (typeof properties)[number] }) {
 
 export default function NocturneDemo({ section }: { section: string }) {
   const [edition, setEdition] = useState(0);
+  const featuredProperty = edition === 0 ? null : properties[edition];
   const [query, setQuery] = useState("");
   const [city, setCity] = useState("");
   const [type, setType] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const results = useRef<HTMLParagraphElement>(null);
   const filtered = properties.filter((property) => [property.city, property.name, ...property.features].join(" ").toLocaleLowerCase("fr").includes(query.trim().toLocaleLowerCase("fr")) &&
     (!city || property.city === city) && (!type || property.type === type));
+  const hasFilters = Boolean(city || type || query.trim());
   const nav = [{ label: "Accueil", slug: "" }, { label: "Les biens", slug: "biens" }, { label: "L’agence", slug: "agence" }, { label: "Votre projet", slug: "contact" }];
+
+  function resetFilters() {
+    setCity("");
+    setType("");
+    setQuery("");
+    results.current?.focus({ preventScroll: true });
+  }
 
   function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -131,8 +141,18 @@ export default function NocturneDemo({ section }: { section: string }) {
           <div className={styles.heroImage}>
             <img key={edition} src={edition === 0 ? photo("photo-1600585154340-be6161a56a0c") : properties[edition].image} alt={edition === 0 ? "Maison de verre au crépuscule" : properties[edition].alt} fetchPriority="high" />
             <div className={styles.editions}>
-              <span aria-live="polite">{["À la tombée du jour", "Lumière traversante", "Plein sud"][edition]}</span>
-              <button type="button" aria-label={`Cadrage suivant · 0${edition+1} / 03`} onClick={() => setEdition((edition + 1) % 3)}>0{edition+1} / 03 <ArrowRight size={18} aria-hidden="true" /></button>
+              <div className={styles.editionCaption}>
+                <span aria-live="polite">{["À la tombée du jour", "Lumière traversante", "Plein sud"][edition]}</span>
+                {featuredProperty && <a href={`${base}/biens#${featuredProperty.id}`}>
+                  {featuredProperty.city} · {featuredProperty.area} m² <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className={styles.hiddenDetail}> · Voir {featuredProperty.name}</span>
+                </a>}
+              </div>
+              <div className={styles.editionNav}>
+                <button type="button" aria-label="Cadrage précédent" onClick={() => setEdition(previous => (previous + 2) % 3)}><ArrowLeft size={17} aria-hidden="true" /></button>
+                <span aria-hidden="true">0{edition+1} / 03</span>
+                <button type="button" aria-label={`Cadrage suivant · 0${edition+1} / 03`} onClick={() => setEdition(previous => (previous + 1) % 3)}><ArrowRight size={17} aria-hidden="true" /></button>
+              </div>
             </div>
           </div>
         </section>
@@ -148,16 +168,18 @@ export default function NocturneDemo({ section }: { section: string }) {
       </>}
 
       {section === "biens" && <>
-        <section className={styles.pageHeading}><h1>Les biens</h1><p>Cinq annonces fictives. Filtrez par ville et type de bien, puis ouvrez une fiche pour consulter ses caractéristiques. Les prix sont illustratifs.</p></section>
+        <section className={`${styles.pageHeading} ${styles.listingHeading}`}><h1>Les biens</h1><p>Cinq annonces fictives. Affinez votre recherche pour découvrir la distribution et les détails de chaque bien.</p></section>
         <section className={styles.listings} aria-label="Sélection de biens">
           <div className={styles.filters}>
             <label>Rechercher<input type="search" placeholder="Jardin, atelier…" value={query} onChange={event => setQuery(event.target.value)} /></label>
             <label>Ville<select value={city} onChange={(event) => setCity(event.target.value)}><option value="">Toutes les villes</option>{["Bordeaux", "Lyon", "Nice", "Paris"].map((value) => <option key={value}>{value}</option>)}</select></label>
             <label>Type de bien<select value={type} onChange={(event) => setType(event.target.value)}><option value="">Tous les biens</option><option>Maison</option><option>Appartement</option></select></label>
-            <button type="button" className={styles.reset} onClick={() => { setCity(""); setType(""); setQuery(""); }}>Réinitialiser les filtres <RotateCcw aria-hidden="true" size={16} /></button>
           </div>
-          <p className={styles.resultCount} role="status">{filtered.length} bien{filtered.length > 1 ? "s" : ""} dans cette sélection</p>
-          {filtered.length ? <div className={styles.listingGrid}>{filtered.map((property) => <PropertyCard key={property.id} property={property} />)}</div> : <div className={styles.empty}><h2>Aucun bien dans cette sélection.</h2><p>Essayez une autre ville ou un autre type de bien.</p><button className={styles.button} type="button" onClick={() => { setCity(""); setType(""); setQuery(""); }}>Voir tous les biens <ArrowUpRight aria-hidden="true" size={17} /></button></div>}
+          <div className={styles.resultsBar}>
+            <p className={styles.resultCount} role="status" ref={results} tabIndex={-1}>{filtered.length} bien{filtered.length > 1 ? "s" : ""} dans cette sélection</p>
+            {hasFilters && <button type="button" className={styles.reset} onClick={resetFilters}>Réinitialiser les filtres <RotateCcw aria-hidden="true" size={16} /></button>}
+          </div>
+          {filtered.length ? <div className={styles.listingGrid}>{filtered.map((property) => <PropertyCard key={property.id} property={property} />)}</div> : <div className={styles.empty}><h2>Aucun bien dans cette sélection.</h2><p>Essayez une autre ville ou un autre type de bien.</p><button className={styles.button} type="button" onClick={resetFilters}>Voir tous les biens <ArrowUpRight aria-hidden="true" size={17} /></button></div>}
         </section>
       </>}
 
