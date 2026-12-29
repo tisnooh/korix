@@ -143,10 +143,10 @@ export default function NocturneDemo({ section }: { section: string }) {
             <div className={styles.editions}>
               <div className={styles.editionCaption}>
                 <span aria-live="polite">{["À la tombée du jour", "Lumière traversante", "Plein sud"][edition]}</span>
-                {featuredProperty && <Link href={`${base}/biens#${featuredProperty.id}`}>
+                {featuredProperty && <a href={`${base}/biens#${featuredProperty.id}`}>
                   {featuredProperty.city} · {featuredProperty.area} m² <ArrowUpRight size={14} aria-hidden="true" />
                   <span className={styles.hiddenDetail}> · Voir {featuredProperty.name}</span>
-                </Link>}
+                </a>}
               </div>
               <div className={styles.editionNav}>
                 <button type="button" aria-label="Cadrage précédent" onClick={() => setEdition(previous => (previous + 2) % 3)}><ArrowLeft size={17} aria-hidden="true" /></button>
