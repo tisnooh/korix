@@ -69,7 +69,7 @@ export default function Mode() {
     <section id="essayage" className={m.detail}>
       <figure className={m.lookPhoto}>
         <div><Image unoptimized src={pic(image)} key={image} alt={look.title+" · "+tone} width={900} height={1200}/></div>
-        <figcaption><span>{look.line} / {tone}</span><span>{version + 1} sur {look.options.length}</span></figcaption>
+        <figcaption><span aria-live="polite">{look.line} / {tone}</span>{look.options.length > 1 && <span>{version + 1} sur {look.options.length}</span>}</figcaption>
       </figure>
       <div className={m.fittingCopy}><h2>{look.title}</h2><p>{look.text}</p>
         <fieldset><legend>Coloris et coupe</legend>{look.options.map(([name],i)=><button key={name} onClick={()=>select(i)} aria-pressed={i===version}>{name}</button>)}</fieldset>

@@ -115,3 +115,12 @@
   .composer { grid-template-areas: "intro" "choices" "slip"; }
   .orderSlip a { width: 100%; justify-content: center; }
 }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .orderSlip li { animation: writeOrder .32s ease-out both; }
+}
+@keyframes writeOrder {
+  from { opacity: .35; clip-path: inset(0 100% 0 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}

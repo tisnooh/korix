@@ -183,7 +183,7 @@ test("Dentala présente les étapes de la première visite et reprend son motif"
 test("Nocturne relie un cadrage à sa fiche", async ({ page }) => {
   await page.goto("/demo/nocturne");
   await page.getByRole("button", { name: "Cadrage suivant" }).click();
-  await expect(page.getByText("Lumière traversante", { exact: true })).toBeVisible();
+  await expect(page.locator('[aria-live="polite"]').filter({ hasText: /^Lumière traversante$/ })).toBeVisible();
   await page.getByRole("link", { name: /Voir L’appartement atelier/i }).click();
   await expect(page).toHaveURL(/biens#n02$/);
   await expect(page.locator("article:target")).toContainText("L’appartement atelier");
