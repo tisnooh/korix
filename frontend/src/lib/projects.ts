@@ -22,6 +22,7 @@ export type Project = {
   sector: string;
   image: string;
   initialImage?: string;
+  detailPreview?: { image: string; alt: string; caption: string };
   alt: string;
   summary: string;
   brief: string;
@@ -68,6 +69,11 @@ export const projects: readonly Project[] = [
     title: "Nocturne",
     sector: "Immobilier",
     image: previews.nocturne,
+    detailPreview: {
+      image: previews["nocturne-filtre-paris"],
+      alt: "Catalogue Nocturne avec le filtre Paris actif",
+      caption: "Recherche de biens à Paris",
+    },
     alt: "Capture du site de démonstration Nocturne, page d’accueil",
     summary: "Filtrez cinq biens fictifs, explorez leur distribution et préparez une demande pour le logement sélectionné.",
     brief:
@@ -83,6 +89,11 @@ export const projects: readonly Project[] = [
     sector: "Équipement automobile",
     service: "site-e-commerce",
     image: previews.pistonelle,
+    detailPreview: {
+      image: "/assets/previews/pistonelle-catalogue.webp",
+      alt: "Catalogue Pistonelle filtré par véhicule et catégorie de freinage",
+      caption: "Catalogue filtré par véhicule",
+    },
     alt: "Accueil de la démonstration Pistonelle",
     summary: "Choisissez un véhicule, vérifiez la compatibilité des pièces et préparez un panier.",
     brief: "Distinguer les pièces compatibles avant de commencer une commande.",
@@ -122,6 +133,11 @@ export const projects: readonly Project[] = [
     sector: "Logiciel métier",
     service: "landing-page",
     image: previews.pliheure,
+    detailPreview: {
+      image: "/assets/previews/pliheure-tirage-urgent.webp",
+      alt: "Planning Pliheure après l’insertion d’un tirage urgent",
+      caption: "Planning après ajout d’un tirage urgent",
+    },
     alt: "Accueil de la démonstration Pliheure",
     summary: "Insérez un tirage urgent dans le planning et vérifiez les horaires de retrait.",
     brief: "Faire essayer un logiciel de planification avant de demander une inscription.",

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { projects } from "@/lib/projects";
+import { projects, type Format } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +7,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getService, services } from "@/lib/services";
 import styles from "../../DetailProof.module.css";
+
+const exampleHeadings: Record<Format, string> = {
+  "site-vitrine-sur-mesure": "Trois métiers à découvrir",
+  "site-e-commerce": "Trois catalogues à essayer",
+  "landing-page": "Deux façons de faire essayer un produit",
+  "refonte-strategique": "Deux sites avant et après",
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -43,7 +50,8 @@ export default async function ServicePage({ params }: Props) {
       </header>
 
       <section className={`container service-samples ${styles.samples}`} aria-labelledby="service-example-title">
-        <h2 id="service-example-title">{slug === "refonte-strategique" ? "Refontes fictives" : "Projets fictifs à explorer"}</h2>
+        <h2 id="service-example-title">{exampleHeadings[service.slug as Format]}</h2>
+        <p className={styles.sampleNote}>Démonstrations fictives, accessibles en ligne.</p>
         <div>
           {examples.map(project => (
             <article key={project.slug}>
@@ -59,7 +67,7 @@ export default async function ServicePage({ params }: Props) {
                       <figcaption>Après</figcaption>
                     </figure>
                   </div>
-                ) : <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 46vw" />}
+                ) : <Image src={project.detailPreview?.image ?? project.image} alt={project.detailPreview?.alt ?? project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 46vw" />}
                 <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
               </Link>
               <p>{project.summary}</p>

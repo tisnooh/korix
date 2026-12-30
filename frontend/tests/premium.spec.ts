@@ -47,7 +47,7 @@ test.describe("gabarits de la vitrine", () => {
     test.skip(testInfo.project.name !== "chromium-mobile", "Cette vérification concerne le premier écran mobile.");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/services/site-e-commerce");
-    const example = page.getByRole("heading", { name: "Projets fictifs à explorer" });
+    const example = page.getByRole("heading", { name: "Trois catalogues à essayer" });
     await expect(example).toBeInViewport();
     await expect(page.getByRole("link", { name: /Pistonelle/ }).first()).toHaveAttribute("href", "/demo/pistonelle");
 

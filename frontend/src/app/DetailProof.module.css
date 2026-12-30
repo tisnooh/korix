@@ -22,8 +22,13 @@
 }
 
 .samples.samples h2 {
-  margin-bottom: clamp(14px, 2.25vw, 30px);
+  margin-bottom: 6px;
   font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+}
+
+.samples.samples > .sampleNote {
+  margin: 0 0 clamp(16px, 2.25vw, 30px);
+  font-size: 0.9rem;
 }
 
 .samples.samples > div {

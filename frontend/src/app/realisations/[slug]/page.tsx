@@ -32,6 +32,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   const demo = getProjectDemo(project.slug);
   const isRefonte = project.service === "refonte-strategique";
+  const preview = project.detailPreview ?? { image: project.image, alt: project.alt, caption: "Page d’accueil" };
 
   return (
     <article className="case-page studio-page studio-project-detail">
@@ -44,9 +45,9 @@ export default async function ProjectPage({ params }: Props) {
         {!isRefonte && (
           <figure className={`studio-case-figure ${styles.projectPreview}`}>
             <div className="case-visual">
-              <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1520px) 57vw, 880px" />
+              <Image src={preview.image} alt={preview.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1520px) 57vw, 880px" />
             </div>
-            <figcaption>{project.title} · page d’accueil</figcaption>
+            <figcaption>{project.title} · {preview.caption}</figcaption>
           </figure>
         )}
         <div className={`studio-case-deck ${styles.projectActions}`}>
