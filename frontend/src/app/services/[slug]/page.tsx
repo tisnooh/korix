@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getService, services } from "@/lib/services";
+import styles from "../../DetailProof.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -32,7 +33,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <article className="content-page studio-page service-page">
-      <header className="container studio-service-intro">
+      <header className={`container studio-service-intro ${styles.serviceIntro}`}>
         <Link className="back-link" href="/services"><ArrowLeft aria-hidden="true" size={17} /> Tous les services</Link>
         <h1>{service.title}</h1>
         <div>
@@ -40,6 +41,36 @@ export default async function ServicePage({ params }: Props) {
           <Link className="button button--primary" href="/contact">Parler de ce projet <ArrowRight aria-hidden="true" size={18} /></Link>
         </div>
       </header>
+
+      <section className={`container service-samples ${styles.samples}`} aria-labelledby="service-example-title">
+        <h2 id="service-example-title">{slug === "refonte-strategique" ? "Refontes fictives" : "Projets fictifs à explorer"}</h2>
+        <div>
+          {examples.map(project => (
+            <article key={project.slug}>
+              <Link className={styles.sampleLink} href={`/demo/${getProjectDemo(project.slug)!.site}`}>
+                {project.initialImage ? (
+                  <div className={styles.versions}>
+                    <figure>
+                      <Image src={project.initialImage} alt={`Capture de la version initiale fictive de ${project.title}`} width={1408} height={768} sizes="(max-width: 760px) 45vw, 23vw" />
+                      <figcaption>Avant</figcaption>
+                    </figure>
+                    <figure>
+                      <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 45vw, 23vw" />
+                      <figcaption>Après</figcaption>
+                    </figure>
+                  </div>
+                ) : <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 46vw" />}
+                <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
+              </Link>
+              <p>{project.summary}</p>
+              <Link className="text-link" href={`/realisations/${project.slug}`}>
+                {project.initialImage ? "Comparer avant et après" : "Voir le concept"}
+                <span className="sr-only"> · {project.title}</span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <div className="container service-detail-grid">
         <section>
@@ -61,24 +92,6 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </section>
       </div>
-
-      <section className="container service-samples" aria-labelledby="service-example-title">
-        <h2 id="service-example-title">Projets fictifs à explorer</h2>
-        <div>
-          {examples.map(project => (
-            <article key={project.slug}>
-              <Link href={`/demo/${getProjectDemo(project.slug)!.site}`}>
-                <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 35vw" />
-                <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
-              </Link>
-              <p>{project.summary}</p>
-              <Link className="text-link" href={`/realisations/${project.slug}`}>
-                {project.service === "refonte-strategique" ? "Comparer avant et après" : "Voir le concept"}
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="container case-cta content-cta">
         <div>

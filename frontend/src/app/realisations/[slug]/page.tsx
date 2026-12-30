@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getProject, projects, typeLabels } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
+import styles from "../../DetailProof.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,16 +31,25 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject(slug);
   if (!project) notFound();
   const demo = getProjectDemo(project.slug);
+  const isRefonte = project.service === "refonte-strategique";
 
   return (
     <article className="case-page studio-page studio-project-detail">
-      <div className="container case-heading">
+      <header className={`container case-heading ${styles.projectIntro} ${isRefonte ? styles.comparisonIntro : styles.previewIntro}`}>
         <Link className="back-link" href="/realisations"><ArrowLeft aria-hidden="true" size={17} /> Toutes les réalisations</Link>
-        <div className="studio-case-title">
+        <div className={`studio-case-title ${styles.projectTitle}`}>
           <p className="studio-project-meta"><span>{project.sector} · {typeLabels[project.service]}</span><span>Concept fictif</span></p>
           <h1>{project.title}</h1>
         </div>
-        <div className="studio-case-deck">
+        {!isRefonte && (
+          <figure className={`studio-case-figure ${styles.projectPreview}`}>
+            <div className="case-visual">
+              <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1520px) 57vw, 880px" />
+            </div>
+            <figcaption>{project.title} · page d’accueil</figcaption>
+          </figure>
+        )}
+        <div className={`studio-case-deck ${styles.projectActions}`}>
           <p className="case-lead">{project.summary}</p>
           {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
             Visiter la démo <ArrowRight aria-hidden="true" size={18} />
@@ -48,16 +58,9 @@ export default async function ProjectPage({ params }: Props) {
             {project.visit.label} <ArrowRight aria-hidden="true" size={16} />
           </Link>}
         </div>
-      </div>
+      </header>
 
-      {project.service === "refonte-strategique" ? (
-        <CompareProject project={project} />
-      ) : <figure className="container studio-case-figure">
-        <div className="case-visual">
-          <Image src={project.image} alt={project.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 640px) 100vw, (max-width: 1520px) calc(100vw - 80px), 1440px" />
-        </div>
-        <figcaption>Page d’accueil de {project.title}</figcaption>
-      </figure>}
+      {isRefonte && <CompareProject project={project} />}
 
       <div className="container case-details">
         <section>

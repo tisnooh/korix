@@ -24,7 +24,7 @@
 
 .studio-hero {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
   height: auto;
   min-height: 0;
   padding: 73px 0 0;
@@ -48,10 +48,11 @@
 }
 
 .studio-hero h1 {
-  max-width: 9.6ch;
-  margin: 0 0 clamp(16px, 3vw, 42px);
+  max-width: 14ch;
+  margin: 0 0 clamp(16px, 2.4vw, 34px);
   color: var(--studio-text);
-  font: 600 clamp(75px, 9.4vw, 182px)/0.82 var(--studio-display);
+  font: 600 clamp(64px, 7.5vw, 148px)/0.88 var(--studio-display);
+  text-wrap: balance;
   letter-spacing: -0.035em;
 }
 
@@ -83,7 +84,7 @@
   position: relative;
   isolation: isolate;
   min-width: 0;
-  min-height: clamp(590px, 48vw, 870px);
+  min-height: clamp(535px, 44vw, 810px);
   overflow: hidden;
   background: var(--studio-deep);
   color: #f0f3ff;
@@ -433,21 +434,38 @@
 }
 @media (max-width: 899px) {
   .studio-hero { grid-template-columns: minmax(0, 1fr); padding-top: 63px; }
-  .studio-hero .hero-copy { padding: clamp(28px, 5vw, 50px) var(--studio-gutter) clamp(20px, 3vw, 34px); }
-  .studio-hero h1 { max-width: 13ch; font-size: clamp(65px, 12vw, 110px); margin-bottom: 15px; }
+  .studio-hero .hero-copy {
+    z-index: 3;
+    padding: clamp(28px, 5vw, 50px) var(--studio-gutter) 8px;
+  }
+  .studio-hero h1 { font-size: clamp(58px, 10.6vw, 92px); margin-bottom: 14px; }
   .studio-hero .hero-copy > p { margin-bottom: 12px; }
-  .studio-observatory { min-height: clamp(350px, 76vw, 600px); }
-  .studio-observatory::before { background: linear-gradient(var(--studio-deep), transparent 23%); }
-  .studio-observatory .hero-planet { inset: -28% -17% auto auto; width: 88%; }
-  .studio-views { inset: 7% 0 16%; }
-  .studio-view-front { left: 10%; top: 17%; width: min(68%, 500px); }
-  .studio-view-behind { top: 15%; }
+  .studio-observatory {
+    min-height: clamp(316px, 64vw, 510px);
+    overflow: visible;
+  }
+  .studio-observatory .hero-background {
+    mask-image: linear-gradient(transparent, #000 45%);
+  }
+  .studio-observatory::before {
+    inset: -300px 0 0;
+    background:
+      linear-gradient(90deg, var(--studio-deep), transparent 83%) top / 100% 58% no-repeat,
+      linear-gradient(var(--studio-deep), transparent 48%);
+  }
+  .studio-observatory .hero-planet {
+    inset: clamp(-220px, -39vw, -138px) -19% auto auto;
+    width: clamp(310px, 84vw, 690px);
+  }
+  .studio-views { inset: 2% 0 16%; }
+  .studio-view-front { left: 10%; top: 15%; width: min(68%, 500px); }
+  .studio-view-behind { top: 13%; }
   .studio-contact-outro .contact-planet { right: -34%; width: 122%; bottom: -42%; opacity: 0.68; }
 }
 @media (max-width: 640px) {
-  .studio-hero h1 { font-size: clamp(51px, 15vw, 80px); }
+  .studio-hero h1 { font-size: clamp(47px, 13.2vw, 74px); }
   .studio-hero .hero-actions { gap: 0 14px; }
-  .studio-scene-caption { align-items: end; padding-bottom: 12px; }
+  .studio-scene-caption { align-items: center; padding-bottom: 12px; }
   .studio-scene-name { flex-direction: column; }
   .studio-index-link { gap: 6px; font-size: 0.81rem; }
   .studio-portfolio .portfolio-heading { gap: 8px; }
