@@ -70,9 +70,9 @@ export const projects: readonly Project[] = [
     sector: "Immobilier",
     image: previews.nocturne,
     detailPreview: {
-      image: previews["nocturne-filtre-paris"],
-      alt: "Catalogue Nocturne avec le filtre Paris actif",
-      caption: "Recherche de biens à Paris",
+      image: "/assets/previews/nocturne-filtre-maisons.webp",
+      alt: "Catalogue Nocturne filtré pour afficher les maisons",
+      caption: "Catalogue filtré sur les maisons",
     },
     alt: "Capture du site de démonstration Nocturne, page d’accueil",
     summary: "Filtrez cinq biens fictifs, explorez leur distribution et préparez une demande pour le logement sélectionné.",
