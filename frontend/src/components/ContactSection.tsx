@@ -36,7 +36,7 @@ export function ContactSection() {
             <p className="studio-contact-fallback">Le formulaire nécessite JavaScript. Vous pouvez nous écrire à <a href={`mailto:${siteConfig.publicEmail}`}>{siteConfig.publicEmail}</a>.</p>
             <style>{".studio-contact-page .contact-form { display: none; }"}</style>
           </noscript>
-          <ContactForm />
+          <ContactForm deliveryEnabled={process.env.CONTACT_API_ENABLED === "true"} />
         </div>
 
         <div className={styles.direct} id="coordonnees" tabIndex={-1}>

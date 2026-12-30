@@ -14,10 +14,10 @@ function IntroProof({ slug }: { slug: Format }) {
       return (
         <Link className={styles.vitrine} href="/demo/dentala/cabinet#first-visit-title">
           <Image
-            src="/assets/previews/dentala-premiere-visite.webp"
+            src="/assets/previews/dentala-premiere-visite-cabinet.webp"
             alt="Étapes de la première visite dans le cabinet fictif Dentala"
             width={1120}
-            height={670}
+            height={638}
             sizes="(max-width: 760px) 90vw, 55vw"
             loading="eager"
           />

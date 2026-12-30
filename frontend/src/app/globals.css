@@ -1649,6 +1649,29 @@ em {
   animation: spin 900ms linear infinite;
 }
 
+.form-draft {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.form-draft a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.form-draft summary {
+  width: fit-content;
+  padding-block: 10px;
+  cursor: pointer;
+}
+
+.form-draft textarea {
+  margin-top: 8px;
+}
+
 .form-note {
   margin: 12px 0 0;
   color: var(--subtle);

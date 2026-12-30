@@ -25,6 +25,7 @@ export default function HomePage() {
 
   return (
     <>
+      <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Hero />
       <Portfolio />

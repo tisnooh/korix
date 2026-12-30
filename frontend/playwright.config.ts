@@ -35,6 +35,7 @@ export default defineConfig({
     timeout: 240_000,
     env: {
       ...process.env,
+      CONTACT_API_ENABLED: "true",
       CONTACT_DELIVERY_MODE: "console",
       NEXT_PUBLIC_SITE_URL: baseURL,
     },

@@ -29,7 +29,7 @@ const nextConfig = {
           "style-src 'self' 'unsafe-inline'",
           "img-src 'self' data: blob:",
           "font-src 'self' data:",
-          "connect-src 'self' https://formsubmit.co https://eu.i.posthog.com https://eu-assets.i.posthog.com",
+          "connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com",
           "frame-src 'none'",
           "media-src 'self'",
           "manifest-src 'self'",
