@@ -41,7 +41,8 @@ test("chaque prestation ouvre uniquement les démos correspondantes", async ({ p
     await expect(links).toHaveCount(expected.length);
     for (const [i, project] of expected.entries()) {
       const demo = portfolioDemos.find(d => d.project === project.slug)!;
-      await expect(links.nth(i)).toHaveAttribute("href", "/demo/" + demo.site);
+      const section = service === "landing-page" ? (project.visit?.path ?? "") : "";
+      await expect(links.nth(i)).toHaveAttribute("href", "/demo/" + demo.site + section);
     }
   }
 });

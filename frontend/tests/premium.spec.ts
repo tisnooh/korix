@@ -47,9 +47,9 @@ test.describe("gabarits de la vitrine", () => {
     test.skip(testInfo.project.name !== "chromium-mobile", "Cette vérification concerne le premier écran mobile.");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/services/site-e-commerce");
-    const example = page.getByRole("heading", { name: "Trois catalogues à essayer" });
+    const example = page.getByRole("link", { name: "Filtrer les pièces" });
     await expect(example).toBeInViewport();
-    await expect(page.getByRole("link", { name: /Pistonelle/ }).first()).toHaveAttribute("href", "/demo/pistonelle");
+    await expect(example).toHaveAttribute("href", "/demo/pistonelle#pieces");
 
     await page.goto("/realisations/immobilier-nocturne");
     await expect(page.getByRole("link", { name: "Visiter la démo" })).toBeInViewport();

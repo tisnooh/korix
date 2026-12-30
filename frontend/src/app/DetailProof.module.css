@@ -1,22 +1,3 @@
-.serviceIntro.serviceIntro {
-  gap: clamp(12px, 2.8vw, 40px);
-  margin-bottom: clamp(30px, 4vw, 60px);
-}
-
-.serviceIntro.serviceIntro h1 {
-  font-size: clamp(2.85rem, 6.3vw, 6.5rem);
-  overflow-wrap: anywhere;
-}
-
-.serviceIntro.serviceIntro > div {
-  padding-top: 0;
-  border-top: 0;
-}
-
-.serviceIntro.serviceIntro :global(.button) {
-  margin-top: 14px;
-}
-
 .samples.samples {
   margin-block: 0 clamp(44px, 7vw, 92px);
 }
@@ -34,6 +15,33 @@
 .samples.samples > div {
   grid-auto-columns: minmax(0, 1fr);
   gap: clamp(20px, 3vw, 42px);
+}
+
+.campaignSamples.campaignSamples > .sampleNote {
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.campaignAction {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: var(--studio-accent);
+  font-size: 0.9rem;
+  font-weight: 720;
+}
+
+.campaignSamples.campaignSamples article {
+  min-width: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--studio-line);
+}
+
+@media (min-width: 761px) {
+  .campaignSamples.campaignSamples > div {
+    grid-auto-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    align-items: center;
+  }
 }
 
 .sampleLink {
@@ -117,7 +125,6 @@
 }
 
 @media (max-width: 760px) {
-  .serviceIntro.serviceIntro,
   .projectIntro.projectIntro {
     grid-template-columns: minmax(0, 1fr);
   }

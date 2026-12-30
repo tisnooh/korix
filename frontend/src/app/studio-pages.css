@@ -82,7 +82,6 @@
 .studio-service-example svg { flex: 0 0 auto; }
 
 .studio-services-intro,
-.studio-service-intro,
 .studio-projects-intro {
   display: grid;
   grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
@@ -144,23 +143,6 @@
   display: block;
   width: 100%;
   height: auto;
-}
-
-.studio-service-intro {
-  margin-bottom: clamp(40px, 7vw, 106px);
-}
-
-.studio-service-intro .back-link {
-  grid-column: 1 / -1;
-}
-
-.studio-service-intro > div {
-  padding: 18px 0 0;
-  border-top: 2px solid var(--studio-accent);
-}
-
-.studio-service-intro .button {
-  margin-top: 22px;
 }
 
 .studio-page .service-detail-grid {
@@ -432,7 +414,6 @@
 
 @media (max-width: 720px) {
   .studio-services-intro,
-  .studio-service-intro,
   .studio-projects-intro,
   .studio-project-detail .case-heading,
   .studio-project-detail .case-details,
