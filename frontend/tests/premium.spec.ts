@@ -51,6 +51,9 @@ test.describe("gabarits de la vitrine", () => {
     await expect(example).toBeInViewport();
     await expect(page.getByRole("link", { name: /Pistonelle/ }).first()).toHaveAttribute("href", "/demo/pistonelle");
 
+    await page.goto("/realisations/immobilier-nocturne");
+    await expect(page.getByRole("link", { name: "Visiter la démo" })).toBeInViewport();
+
     await page.goto("/contact");
     const name = page.getByLabel("Nom", { exact: true });
     await expect(name).toBeInViewport();

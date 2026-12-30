@@ -42,14 +42,6 @@ export default async function ProjectPage({ params }: Props) {
           <p className="studio-project-meta"><span>{project.sector} · {typeLabels[project.service]}</span><span>Concept fictif</span></p>
           <h1>{project.title}</h1>
         </div>
-        {!isRefonte && (
-          <figure className={`studio-case-figure ${styles.projectPreview}`}>
-            <div className="case-visual">
-              <Image src={preview.image} alt={preview.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1520px) 57vw, 880px" />
-            </div>
-            <figcaption>{project.title} · {preview.caption}</figcaption>
-          </figure>
-        )}
         <div className={`studio-case-deck ${styles.projectActions}`}>
           <p className="case-lead">{project.summary}</p>
           {demo && <Link className="button button--primary" href={`/demo/${demo.site}`} data-track={`view_demo_${demo.site}`}>
@@ -59,6 +51,14 @@ export default async function ProjectPage({ params }: Props) {
             {project.visit.label} <ArrowRight aria-hidden="true" size={16} />
           </Link>}
         </div>
+        {!isRefonte && (
+          <figure className={`studio-case-figure ${styles.projectPreview}`}>
+            <div className="case-visual">
+              <Image src={preview.image} alt={preview.alt} width={1408} height={768} priority quality={88} sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1520px) 57vw, 880px" />
+            </div>
+            <figcaption>{project.title} · {preview.caption}</figcaption>
+          </figure>
+        )}
       </header>
 
       {isRefonte && <CompareProject project={project} />}
