@@ -1,9 +1,12 @@
+import type { Format } from "./projects";
+
 export type Service = {
-  slug: string;
+  slug: Format;
   title: string;
   shortTitle: string;
   summary: string;
   lead: string;
+  introAction: string;
   audience: readonly string[];
   approach: readonly string[];
   deliverables: readonly string[];
@@ -15,8 +18,8 @@ export const services: readonly Service[] = [
     title: "Site vitrine sur mesure",
     shortTitle: "Site vitrine",
     summary: "Présenter votre activité avec précision, inspirer confiance et faciliter les demandes de contact.",
-    lead:
-      "Un site vitrine doit expliquer rapidement ce que vous faites, pour qui et pourquoi un prospect devrait vous contacter.",
+    lead: "Présentez votre activité, répondez aux questions qui reviennent et donnez à vos prospects un chemin clair pour vous contacter.",
+    introAction: "Créer mon site vitrine",
     audience: [
       "Entreprises locales qui veulent professionnaliser leur présence en ligne",
       "Indépendants et cabinets qui ont besoin d’expliquer clairement leur expertise",
@@ -40,8 +43,8 @@ export const services: readonly Service[] = [
     title: "Site e-commerce",
     shortTitle: "E-commerce",
     summary: "Construire une expérience d’achat rapide, rassurante et simple à administrer au quotidien.",
-    lead:
-      "Une boutique en ligne doit rendre les produits faciles à trouver, lever les hésitations et accompagner chaque étape jusqu’au paiement.",
+    lead: "Aidez vos clients à trouver le bon produit, choisir sa variante et passer commande, même sur téléphone.",
+    introAction: "Parler de ma boutique",
     audience: [
       "Marques qui souhaitent lancer leur première boutique en ligne",
       "Commerçants qui veulent compléter leur activité physique",
@@ -65,8 +68,8 @@ export const services: readonly Service[] = [
     title: "Landing page",
     shortTitle: "Landing page",
     summary: "Concentrer votre message et votre acquisition sur une page conçue pour une action précise.",
-    lead:
-      "Une landing page efficace relie une campagne, une offre et une action sans détour inutile pour le visiteur.",
+    lead: "Une page pour lancer une offre, montrer le produit et donner une action claire au visiteur.",
+    introAction: "Préparer mon lancement",
     audience: [
       "Entreprises qui lancent une offre ou un nouveau service",
       "Équipes qui préparent une campagne publicitaire ciblée",
@@ -90,8 +93,8 @@ export const services: readonly Service[] = [
     title: "Refonte stratégique",
     shortTitle: "Refonte",
     summary: "Transformer un site dépassé en outil moderne, performant et cohérent avec vos contenus et vos objectifs.",
-    lead:
-      "Une refonte utile ne consiste pas à changer uniquement l’apparence : elle corrige aussi le message, le parcours et les limites techniques du site existant.",
+    lead: "Repartez de votre site actuel. Remettez vos offres, vos contenus et les actions importantes dans le bon ordre.",
+    introAction: "Parler de ma refonte",
     audience: [
       "Entreprises dont le site ne reflète plus l’activité actuelle",
       "Sites difficiles à utiliser sur mobile ou trop lents",

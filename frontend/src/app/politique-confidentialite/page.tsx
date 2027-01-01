@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     <article className="legal-page container">
       <p className="eyebrow"><span /> Vos données</p>
       <h1>Politique de confidentialité</h1>
-      <p className="legal-updated">Dernière mise à jour : 19 août 2026.</p>
+      <p className="legal-updated">Dernière mise à jour : 30 décembre 2026.</p>
 
       <section>
         <h2>Données collectées</h2>
@@ -33,8 +33,9 @@ export default function PrivacyPage() {
       <section>
         <h2>Destinataires et durée de conservation</h2>
         <p>
-          Les données sont accessibles à KORIX et transitent par FormSubmit, le prestataire technique chargé d’acheminer le message.
-          FormSubmit indique conserver les soumissions pendant 30 jours. KORIX supprime ensuite les échanges au plus tard trois ans après
+          Les données sont accessibles à KORIX après l’envoi du message. Quand le formulaire prépare un courriel, votre logiciel ou service de messagerie
+          l’achemine une fois que vous avez confirmé son envoi. Si l’envoi direct depuis le site est activé, le message transite par Resend.
+          KORIX supprime les échanges au plus tard trois ans après
           le dernier contact, sauf obligation légale ou relation contractuelle en cours. Ces informations ne sont ni revendues ni utilisées
           pour une inscription automatique à une newsletter.
         </p>
@@ -59,8 +60,8 @@ export default function PrivacyPage() {
       <section>
         <h2>Sécurité</h2>
         <p>
-          Le formulaire applique une validation dans le navigateur, un champ-piège anti-spam, un délai minimal de saisie et un blocage des doubles envois.
-          Les données sont transmises directement à FormSubmit par une connexion chiffrée. L’adresse de contact utilisée pour l’acheminement est une information publique ; aucun mot de passe ni secret technique n’est envoyé au navigateur.
+          Le formulaire valide la saisie dans le navigateur. La préparation du courriel se fait sur votre appareil.
+          En mode d’envoi direct, le site sécurise et vérifie la demande côté serveur par une connexion chiffrée.
         </p>
       </section>
     </article>

@@ -1,11 +1,20 @@
 import Image from "next/image";
-import { projects } from "@/lib/projects";
+import { projects, type Format } from "@/lib/projects";
 import { getProjectDemo } from "@/lib/demos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { getService, services } from "@/lib/services";
+import styles from "../../DetailProof.module.css";
+import { ServiceIntro } from "./ServiceIntro";
+
+const exampleHeadings: Record<Format, string> = {
+  "site-vitrine-sur-mesure": "Trois métiers à découvrir",
+  "site-e-commerce": "Trois catalogues à essayer",
+  "landing-page": "Deux façons de faire essayer un produit",
+  "refonte-strategique": "Deux sites avant et après",
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,17 +38,48 @@ export default async function ServicePage({ params }: Props) {
   const service = getService(slug);
   if (!service) notFound();
   const examples = projects.filter(project => project.service === slug);
+  const isCampaign = slug === "landing-page";
 
   return (
     <article className="content-page studio-page service-page">
-      <header className="container studio-service-intro">
-        <Link className="back-link" href="/services"><ArrowLeft aria-hidden="true" size={17} /> Tous les services</Link>
-        <h1>{service.title}</h1>
+      <ServiceIntro service={service} />
+
+      <section className={`container service-samples ${styles.samples}${isCampaign ? " " + styles.campaignSamples : ""}`} aria-labelledby="service-example-title">
+        <h2 className={isCampaign ? "sr-only" : undefined} id="service-example-title">{exampleHeadings[service.slug]}</h2>
+        <p className={styles.sampleNote}>Démonstrations fictives, accessibles en ligne.</p>
         <div>
-          <p className="content-lead">{service.lead}</p>
-          <Link className="button button--primary" href="/contact">Parler de ce projet <ArrowRight aria-hidden="true" size={18} /></Link>
+          {examples.map((project) => {
+            const demo = getProjectDemo(project.slug)!;
+            const campaignAction = isCampaign ? project.visit : undefined;
+            const preview = project.slug === "pistonelle" ? undefined : project.detailPreview;
+            return (
+              <article key={project.slug}>
+                <Link className={styles.sampleLink} href={`/demo/${demo.site}${campaignAction?.path ?? ""}`}>
+                  {project.initialImage && project.slug !== "ansebrune" ? (
+                    <div className={styles.versions}>
+                      <figure>
+                        <Image src={project.initialImage} alt={`Capture de la version initiale fictive de ${project.title}`} width={1408} height={768} sizes="(max-width: 760px) 45vw, 23vw" />
+                        <figcaption>Avant</figcaption>
+                      </figure>
+                      <figure>
+                        <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 45vw, 23vw" />
+                        <figcaption>Après</figcaption>
+                      </figure>
+                    </div>
+                  ) : <Image src={preview?.image ?? project.image} alt={preview?.alt ?? project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 46vw" />}
+                  <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
+                  {campaignAction && <span className={styles.campaignAction}>{campaignAction.label}</span>}
+                </Link>
+                <p>{project.summary}</p>
+                <Link className="text-link" href={`/realisations/${project.slug}`}>
+                  {project.initialImage ? "Comparer avant et après" : "Voir le concept"}
+                  <span className="sr-only"> · {project.title}</span>
+                </Link>
+              </article>
+            );
+          })}
         </div>
-      </header>
+      </section>
 
       <div className="container service-detail-grid">
         <section>
@@ -61,24 +101,6 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </section>
       </div>
-
-      <section className="container service-samples" aria-labelledby="service-example-title">
-        <h2 id="service-example-title">Projets fictifs à explorer</h2>
-        <div>
-          {examples.map(project => (
-            <article key={project.slug}>
-              <Link href={`/demo/${getProjectDemo(project.slug)!.site}`}>
-                <Image src={project.image} alt={project.alt} width={1408} height={768} sizes="(max-width: 760px) 90vw, 35vw" />
-                <h3>{project.title} <ArrowUpRight aria-hidden="true" size={20} /></h3>
-              </Link>
-              <p>{project.summary}</p>
-              <Link className="text-link" href={`/realisations/${project.slug}`}>
-                {project.service === "refonte-strategique" ? "Comparer avant et après" : "Voir le concept"}
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="container case-cta content-cta">
         <div>

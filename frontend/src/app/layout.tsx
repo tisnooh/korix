@@ -58,7 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="fr">
       <body>
         <a className="skip-link" href="#main-content">Aller au contenu</a>
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome year={new Date().getUTCFullYear()}>{children}</SiteChrome>
       </body>
     </html>
   );

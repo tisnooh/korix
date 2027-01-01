@@ -1,3 +1,4 @@
+import { isIP } from "node:net";
 import { NextResponse } from "next/server";
 import { validateContactPayload } from "@/lib/contact";
 import { sendContactLead } from "@/lib/email";
@@ -14,12 +15,36 @@ function json(body: unknown, status = 200, headers?: Record<string, string>) {
   });
 }
 
+const maxBodyBytes = 25_000;
+
 function getClientIp(request: Request) {
-  return (
-    request.headers.get("x-vercel-forwarded-for") ||
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "local"
-  );
+  const ip = request.headers.get("x-vercel-forwarded-for")?.trim();
+  return process.env.VERCEL === "1" && ip && isIP(ip) ? ip : "local";
+}
+
+async function readJsonBody(body: ReadableStream<Uint8Array> | null) {
+  if (!body) throw new Error("Missing request body");
+
+  const reader = body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let json = "";
+
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) return { tooLarge: false, value: JSON.parse(json + decoder.decode()) } as const;
+
+      bytes += value.byteLength;
+      if (bytes > maxBodyBytes) {
+        void reader.cancel().catch(() => undefined);
+        return { tooLarge: true } as const;
+      }
+      json += decoder.decode(value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }
 
 export async function POST(request: Request) {
@@ -32,12 +57,12 @@ export async function POST(request: Request) {
   }
 
   const contentType = request.headers.get("content-type") || "";
-  if (!contentType.toLowerCase().startsWith("application/json")) {
+  if (contentType.split(";", 1)[0].trim().toLowerCase() !== "application/json") {
     return json({ message: "Format de requête non pris en charge." }, 415);
   }
 
   const contentLength = Number(request.headers.get("content-length") || 0);
-  if (contentLength > 25_000) {
+  if (contentLength > maxBodyBytes) {
     return json({ message: "La demande est trop volumineuse." }, 413);
   }
 
@@ -52,11 +77,9 @@ export async function POST(request: Request) {
 
   let body: unknown;
   try {
-    const rawBody = await request.text();
-    if (new TextEncoder().encode(rawBody).byteLength > 25_000) {
-      return json({ message: "La demande est trop volumineuse." }, 413);
-    }
-    body = JSON.parse(rawBody);
+    const parsed = await readJsonBody(request.body);
+    if (parsed.tooLarge) return json({ message: "La demande est trop volumineuse." }, 413);
+    body = parsed.value;
   } catch {
     return json({ message: "Le formulaire transmis est invalide." }, 400);
   }
@@ -72,15 +95,15 @@ export async function POST(request: Request) {
   }
 
   // A real visitor cannot complete this form in under three seconds.
-  if (!result.data.startedAt || Date.now() - result.data.startedAt < 3_000) {
+  if (!Number.isFinite(result.data.startedAt) || result.data.startedAt <= 0 || Date.now() - result.data.startedAt < 3_000) {
     return json({ message: "La demande a été envoyée trop rapidement." }, 400);
   }
 
   try {
     const delivery = await sendContactLead(result.data);
     return json({ message: "Votre demande a bien été envoyée.", id: delivery.id });
-  } catch (error) {
-    console.error("[KORIX contact] delivery failed", error);
+  } catch {
+    console.error("[KORIX contact] delivery failed");
     return json({ message: "L’envoi n’a pas abouti. Réessayez dans quelques instants." }, 503);
   }
 }

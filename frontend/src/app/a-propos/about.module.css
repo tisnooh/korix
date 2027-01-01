@@ -1,0 +1,83 @@
+.intro {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 0.9fr);
+  gap: clamp(16px, 5vw, 72px);
+  margin-bottom: clamp(36px, 6vw, 80px);
+}
+
+.intro h1 {
+  max-width: 14ch;
+  color: var(--studio-accent);
+}
+
+.work {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 78px);
+  margin-bottom: clamp(36px, 7vw, 90px);
+}
+
+.work h2 {
+  margin-bottom: 20px;
+  max-width: 23ch;
+  font-size: clamp(1.45rem, 3vw, 2.5rem);
+  line-height: 1.08;
+}
+
+.work :global(.studio-method) h3 {
+  margin-inline-start: 0.35em;
+}
+
+.example {
+  margin: 0;
+  background: var(--studio-panel);
+}
+
+.example img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.example figcaption {
+  padding: clamp(16px, 3.2vw, 36px);
+}
+
+.example p {
+  margin-bottom: 0.75rem;
+  color: var(--studio-muted);
+}
+
+.example .exampleName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 14px;
+  color: var(--studio-text);
+  font-weight: 700;
+}
+
+.exampleName span {
+  color: var(--studio-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.example a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--studio-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 760px) {
+  .intro,
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

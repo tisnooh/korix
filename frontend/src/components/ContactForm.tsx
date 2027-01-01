@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
 import { ArrowRight, CheckCircle2, LoaderCircle } from "lucide-react";
 import {
   budgetRanges,
@@ -14,19 +15,42 @@ import {
 
 type Status = "idle" | "sending" | "success" | "error";
 
-class SubmissionError extends Error {}
+type ContactDraft = { href: string; body: string };
 
-const contactRecipient = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "korixagency@gmail.com";
-const formSubmitEndpoint = `https://formsubmit.co/ajax/${encodeURIComponent(contactRecipient)}`;
+function prepareDraft(data: ContactPayload): ContactDraft {
+  const subject = `Demande de projet KORIX · ${data.projectType}`;
+  const body = [
+    `Nom : ${data.name}`,
+    `Entreprise ou activité : ${data.company}`,
+    `E-mail : ${data.email}`,
+    `Téléphone : ${data.phone || "Non renseigné"}`,
+    `Projet : ${data.projectType}`,
+    `Budget : ${data.budget}`,
+    `Délai : ${data.timeline}`,
+    "",
+    data.description,
+  ].join("\r\n");
 
-export function ContactForm() {
+  return {
+    href: `mailto:${siteConfig.publicEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    body,
+  };
+}
+
+export function ContactForm({ deliveryEnabled }: { deliveryEnabled: boolean }) {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const draftRef = useRef<HTMLAnchorElement>(null);
   const submittingRef = useRef(false);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<ContactErrors>({});
   const [message, setMessage] = useState("");
+  const [draft, setDraft] = useState<ContactDraft | null>(null);
+
+  useEffect(() => {
+    if (draft) draftRef.current?.focus();
+  }, [draft]);
 
   useEffect(() => {
     if (status !== "success") return;
@@ -46,6 +70,7 @@ export function ContactForm() {
     if (submittingRef.current) return;
     const formElement = event.currentTarget;
     setMessage("");
+    setDraft(null);
     const form = new FormData(formElement);
     const payload: ContactPayload = {
       name: String(form.get("name") || ""),
@@ -71,52 +96,34 @@ export function ContactForm() {
     }
 
     setErrors({});
+    if (!deliveryEnabled) {
+      setStatus("idle");
+      setDraft(prepareDraft(validation.data));
+      return;
+    }
+
     submittingRef.current = true;
     setStatus("sending");
     try {
-      const formSubmitPayload = new URLSearchParams({
-        name: validation.data.name,
-        company: validation.data.company,
-        email: validation.data.email,
-        phone: validation.data.phone || "Non renseigné",
-        projectType: validation.data.projectType,
-        budget: validation.data.budget,
-        timeline: validation.data.timeline,
-        description: validation.data.description,
-        _subject: `Nouvelle demande KORIX — ${validation.data.projectType}`,
-        _template: "table",
-        _captcha: "false",
-        _honey: validation.data.website,
-      });
-      const response = await fetch(formSubmitEndpoint, {
+      const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: formSubmitPayload,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(validation.data),
         signal: AbortSignal.timeout(15_000),
       });
-      const result = (await response.json().catch(() => null)) as {
-        message?: string;
-        success?: boolean | string;
-      } | null;
-
-      if (!response.ok || !result || (result.success !== true && result.success !== "true")) {
-        throw new SubmissionError(result?.message || "L’envoi n’a pas abouti. Réessayez dans quelques instants.");
+      const result = await response.json().catch(() => null) as { id?: unknown } | null;
+      if (!response.ok || typeof result?.id !== "string" || !result.id) {
+        throw new Error("Contact delivery unconfirmed");
       }
 
       formElement.reset();
       setStatus("success");
       setMessage("Le service d’envoi a accepté votre demande. Nous reviendrons vers vous avec une réponse personnalisée.");
       window.dispatchEvent(new CustomEvent("korix:conversion", { detail: { event: "contact_form_sent" } }));
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setMessage(
-        error instanceof SubmissionError
-          ? error.message
-          : "Une erreur empêche momentanément l’envoi. Vérifiez votre connexion puis réessayez.",
-      );
+      setMessage("L’envoi n’a pas abouti. Réessayez dans quelques instants.");
+      setDraft(prepareDraft(validation.data));
     } finally {
       submittingRef.current = false;
     }
@@ -148,7 +155,16 @@ export function ContactForm() {
     errors[field] ? <span className="field-error" id={`${field}-error`}>{errors[field]}</span> : null;
 
   return (
-    <form ref={formRef} className="contact-form" method="post" onSubmit={onSubmit} noValidate data-testid="contact-form" aria-busy={status === "sending"}>
+    <form
+      ref={formRef}
+      className="contact-form"
+      method="post"
+      onSubmit={onSubmit}
+      onChange={() => { if (draft) setDraft(null); }}
+      noValidate
+      data-testid="contact-form"
+      aria-busy={status === "sending"}
+    >
       <div className="form-grid">
         <label>
           <span>Nom</span>
@@ -227,9 +243,23 @@ export function ContactForm() {
 
       {message ? <p className={`form-message form-message--${status}`} role="alert">{message}</p> : null}
       <button className="button button--primary form-submit" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? <><LoaderCircle className="spinner" aria-hidden="true" /> Envoi en cours…</> : <>Envoyer ma demande <ArrowRight aria-hidden="true" size={18} /></>}
+        {status === "sending"
+          ? <><LoaderCircle className="spinner" aria-hidden="true" /> Envoi en cours…</>
+          : <>{deliveryEnabled ? "Envoyer ma demande" : "Préparer mon e-mail"} <ArrowRight aria-hidden="true" size={18} /></>}
       </button>
-      <p className="form-note">Aucune inscription automatique à une newsletter. Vos informations ne sont pas revendues.</p>
+      {draft && (
+        <div className="form-draft">
+          <p>Votre texte est prêt. Envoyez-le depuis votre messagerie à {siteConfig.publicEmail}.</p>
+          <a className="text-link" href={draft.href} ref={draftRef}>Ouvrir mon application e-mail <ArrowRight aria-hidden="true" size={16} /></a>
+          <details>
+            <summary>Voir le texte à copier</summary>
+            <textarea aria-label="Message à copier" value={draft.body} readOnly rows={7} />
+          </details>
+        </div>
+      )}
+      <p className="form-note">{deliveryEnabled
+        ? "Aucune inscription automatique à une newsletter."
+        : "Le formulaire prépare votre message. Vous confirmez l’envoi dans votre messagerie."}</p>
     </form>
   );
 }

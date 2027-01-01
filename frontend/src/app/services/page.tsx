@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/services";
+import { projects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Services de création de sites internet",
@@ -20,13 +22,19 @@ export default function ServicesPage() {
       <section className="container content-section" aria-labelledby="service-list-title">
         <h2 className="sr-only" id="service-list-title">Les quatre formats</h2>
         <div className="studio-service-catalog">
-          {services.map((service) => (
-            <Link className="studio-service-entry" href={`/services/${service.slug}`} key={service.slug}>
-              <h3>{service.title}</h3>
-              <p>{service.summary}</p>
-              <ArrowRight aria-hidden="true" size={26} />
-            </Link>
-          ))}
+          {services.map((service) => {
+            const example = projects.find((project) => project.service === service.slug);
+            return (
+              <Link className="studio-service-entry" href={`/services/${service.slug}`} key={service.slug}>
+                <span className="studio-service-thumbnail" aria-hidden="true">
+                  {example && <Image src={example.image} alt="" width={1408} height={768} sizes="(max-width: 760px) 96px, 220px" />}
+                </span>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
+                <ArrowRight aria-hidden="true" size={26} />
+              </Link>
+            );
+          })}
         </div>
       </section>
 

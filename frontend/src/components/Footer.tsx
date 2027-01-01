@@ -5,7 +5,7 @@ import { ConsentPreferences } from "@/components/ConsentPreferences";
 import { services } from "@/lib/services";
 import { navigation, siteConfig, whatsappUrl } from "@/lib/site-config";
 
-export function Footer() {
+export function Footer({ year }: { year: number }) {
   return (
     <footer className="site-footer">
       <div className="container footer-signature">
@@ -44,7 +44,7 @@ export function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} KORIX</span>
+        <span>© {year} KORIX</span>
         <Link href="/mentions-legales">Mentions légales</Link>
         <Link href="/politique-confidentialite">Politique de confidentialité</Link>
         <ConsentPreferences />

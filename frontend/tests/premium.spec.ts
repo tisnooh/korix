@@ -43,6 +43,23 @@ test.describe("gabarits de la vitrine", () => {
     await expect(horizon.locator(".studio-horizon-surface")).toHaveCSS("display", "none");
   });
 
+  test("les exemples et les premiers champs sont accessibles dès l’ouverture sur mobile", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "chromium-mobile", "Cette vérification concerne le premier écran mobile.");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/services/site-e-commerce");
+    const example = page.getByRole("link", { name: "Filtrer les pièces" });
+    await expect(example).toBeInViewport();
+    await expect(example).toHaveAttribute("href", "/demo/pistonelle#pieces");
+
+    await page.goto("/realisations/immobilier-nocturne");
+    await expect(page.getByRole("link", { name: "Visiter la démo" })).toBeInViewport();
+
+    await page.goto("/contact");
+    const name = page.getByLabel("Nom", { exact: true });
+    await expect(name).toBeInViewport();
+    await expect(page.getByRole("link", { name: "Coordonnées directes" })).toHaveAttribute("href", "#coordonnees");
+  });
+
   test("l’horizon se lève une seule fois à l’approche du pied de page", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.addInitScript(() => localStorage.setItem("korix-analytics-consent", "refused"));

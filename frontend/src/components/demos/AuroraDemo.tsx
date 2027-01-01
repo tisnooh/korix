@@ -4,6 +4,7 @@ import { SimulationForm } from "./SimulationForm";
 
 /* eslint-disable @next/next/no-img-element */
 import { useState, type FormEvent } from "react";
+import { currentCalendarDate, useCurrentCalendarDate } from "./useCurrentCalendarDate";
 import Link from "next/link";
 import styles from "./AuroraDemo.module.css";
 
@@ -103,12 +104,11 @@ function Booking() {
   };
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
-  const today = new Date();
-  const minDate = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const minDate = useCurrentCalendarDate();
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    if (String(data.get("date")) < minDate) { setError("Choisissez aujourd’hui ou une date à venir."); return; }
+    if (String(data.get("date")) < currentCalendarDate()) { setError("Choisissez aujourd’hui ou une date à venir."); return; }
     setError("");
     setSubmitted(true);
   }
