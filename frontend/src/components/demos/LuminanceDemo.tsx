@@ -6,6 +6,7 @@ import { SimulationForm } from "./SimulationForm";
 import { ArrowUpRight, Check } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
+import { currentCalendarDate, useCurrentCalendarDate } from "./useCurrentCalendarDate";
 import styles from "./LuminanceDemo.module.css";
 
 const base = "/demo/aurora-luminance";
@@ -29,13 +30,13 @@ function Booking() {
   const [selectedTime, setSelectedTime] = useState("");
   const [error, setError] = useState("");
   const statusRef = useRef<HTMLDivElement>(null);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Paris" });
+  const minDate = useCurrentCalendarDate("Europe/Paris");
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const date = String(new FormData(form).get("date") || "");
     if (!selectedTime) { setError("Choisissez un horaire de démonstration."); return; }
-    if (date < today) { setError("Choisissez aujourd’hui ou une date future."); return; }
+    if (date < currentCalendarDate("Europe/Paris")) { setError("Choisissez aujourd’hui ou une date future."); return; }
     setError(""); setSubmitted(true);
     requestAnimationFrame(() => statusRef.current?.focus());
   }
@@ -43,7 +44,7 @@ function Booking() {
     <div><h1>Choisir votre soin.</h1><p>Sélectionnez une prestation, une date et un horaire pour essayer le parcours de réservation.</p><div className={styles.note}><strong>Vous êtes dans une démonstration.</strong><p>Aucun institut ne recevra ces informations. Aucun rendez-vous ne sera créé et aucun paiement ne sera demandé.</p></div><img src={photos.detail} alt="Flacons et accessoires de soin disposés sur une surface claire" width={900} height={700} /></div>
     {submitted ? <div ref={statusRef} className={styles.confirmation} role="status" tabIndex={-1}><Check aria-hidden="true" size={32} /><h2>Simulation terminée.</h2><p>Votre parcours de réservation a été testé. Aucun rendez-vous réel n’a été enregistré et vos coordonnées n’ont pas été envoyées.</p><button className={styles.button} onClick={() => { setSubmitted(false); setSelectedTime(""); }}>Essayer un autre soin</button></div> : <SimulationForm onSubmit={submit} className={styles.form}>
       <label>Soin souhaité<select name="soin" required defaultValue=""><option value="" disabled>Choisir une prestation</option>{treatments.map(item => <option key={item.name} value={item.name}>{item.name} — {item.duration}</option>)}</select></label>
-      <label>Date souhaitée<input type="date" name="date" min={today} required /></label>
+      <label>Date souhaitée<input type="date" name="date" min={minDate} required /></label>
       <fieldset><legend>Horaire de démonstration</legend><div className={styles.slots}>{["10:00", "11:30", "14:00", "15:30", "17:00"].map(time => <label key={time} className={selectedTime === time ? styles.selectedSlot : ""}><input type="radio" name="horaire" value={time} checked={selectedTime === time} onChange={() => { setSelectedTime(time); setError(""); }} required /><span>{time}</span></label>)}</div></fieldset>
       <label>Nom pour la simulation<input autoComplete="off" required minLength={2} maxLength={80} /></label>
       <label>E-mail pour la simulation<input type="email" autoComplete="off" defaultValue="camille@example.com" required maxLength={160} /></label>

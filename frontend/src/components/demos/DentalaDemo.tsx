@@ -6,6 +6,7 @@ import { SimulationForm } from "./SimulationForm";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { currentCalendarDate, useCurrentCalendarDate } from "./useCurrentCalendarDate";
 import s from "./DentalaDemo.module.css";
 
 const base = "/demo/dentala";
@@ -46,12 +47,12 @@ function Appointment() {
   const [dateError, setDateError] = useState("");
   const statusRef = useRef<HTMLDivElement>(null);
   useEffect(() => { if (sent) statusRef.current?.focus(); }, [sent]);
-  const today = () => new Date().toLocaleDateString("en-CA");
+  const minDate = useCurrentCalendarDate();
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const date = String(new FormData(form).get("date") || "");
-    if (date < today()) { setDateError("Choisissez une date à partir d’aujourd’hui."); form.querySelector<HTMLInputElement>('[name="date"]')?.focus(); return; }
+    if (date < currentCalendarDate()) { setDateError("Choisissez une date à partir d’aujourd’hui."); form.querySelector<HTMLInputElement>('[name="date"]')?.focus(); return; }
     setDateError(""); setSent(true);
   }
   return <section className={s.appointment} id="premiere-visite">
@@ -61,7 +62,7 @@ function Appointment() {
       <label>Votre nom<input autoComplete="off" defaultValue="Camille Exemple" required maxLength={100} placeholder="Camille Exemple" /></label>
       <label>Adresse e-mail<input type="email" autoComplete="off" defaultValue="camille@example.com" required placeholder="camille@example.com" /></label>
       <label>Objet de la demande<select name="reason" required defaultValue="" ref={field => { if (field && !field.value && location.hash === "#premiere-visite") field.value = "Première visite"; }}><option value="" disabled>Choisir un motif</option><option>Première visite</option><option>Consultation de suivi</option><option>Renseignement</option></select></label>
-      <div className={s.formRow}><label>Date souhaitée<input type="date" name="date" required min={today()} aria-describedby={dateError ? "dentala-date-error" : undefined} aria-invalid={Boolean(dateError)} onChange={() => setDateError("")} /></label><label>Préférence<select name="time" required defaultValue=""><option value="" disabled>Choisir</option><option>Matin</option><option>Après-midi</option><option>Sans préférence</option></select></label></div>
+      <div className={s.formRow}><label>Date souhaitée<input type="date" name="date" required min={minDate} aria-describedby={dateError ? "dentala-date-error" : undefined} aria-invalid={Boolean(dateError)} onChange={() => setDateError("")} /></label><label>Préférence<select name="time" required defaultValue=""><option value="" disabled>Choisir</option><option>Matin</option><option>Après-midi</option><option>Sans préférence</option></select></label></div>
       {dateError && <p id="dentala-date-error" role="alert">{dateError}</p>}
       <label className={s.checkbox}><input type="checkbox" required />Je comprends qu’il s’agit d’une simulation sans réservation.</label><button className={s.button} type="submit">Simuler ma demande <span aria-hidden="true"><ArrowUpRight aria-hidden="true" size={18} /></span></button>
     </SimulationForm>}
